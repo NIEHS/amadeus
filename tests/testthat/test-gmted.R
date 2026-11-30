@@ -368,6 +368,50 @@ testthat::test_that("process_gmted_codes (auxiliary)", {
 
 ################################################################################
 ##### calculate_gmted
+testthat::test_that(
+  "calculate_gmted(radius = 0/1000): preserves statistic and resolution",
+  {
+    locs <- sf::st_as_sf(
+      data.frame(site_id = "site", x = 0, y = 0),
+      coords = c("x", "y"), crs = 3857
+    )
+    cases <- expand.grid(
+      code = c("be75", "ds75", "be30", "ds30"),
+      radius = c(0, 1000),
+      stringsAsFactors = FALSE
+    )
+    columns <- c(
+      "be75_0", "ds75_0", "be30_0", "ds30_0",
+      "be75_1000", "ds75_1000", "be30_1000", "ds30_1000"
+    )
+    results <- lapply(seq_len(nrow(cases)), function(i) {
+      from <- terra::rast(
+        nrows = 1, ncols = 1,
+        xmin = -2000, xmax = 2000, ymin = -2000, ymax = 2000,
+        crs = "EPSG:3857"
+      )
+      terra::values(from) <- i
+      names(from) <- paste0("elevation_", cases$code[i], "_2010")
+      result <- calculate_gmted(
+        from, locs = locs, locs_id = "site_id", radius = cases$radius[i]
+      )
+      testthat::expect_named(result, c("site_id", "time", columns[i]))
+      testthat::expect_equal(result[[columns[i]]], as.numeric(i))
+      testthat::expect_identical(result$time, 2010L)
+      result
+    })
+
+    merged <- Reduce(
+      function(x, y) merge(x, y, by = c("site_id", "time")), results
+    )
+    testthat::expect_named(merged, c("site_id", "time", columns))
+    testthat::expect_equal(nrow(merged), 1L)
+    testthat::expect_equal(
+      unname(unlist(merged[columns])), as.numeric(seq_len(nrow(cases)))
+    )
+  }
+)
+
 testthat::test_that("calculate_gmted", {
   withr::local_package("terra")
   statistics <- c(
@@ -408,8 +452,12 @@ testthat::test_that("calculate_gmted", {
             radius = radii[a],
             fun = "mean"
           )
-        testthat::expect_true(
-          paste0("gmted_", radii[a]) %in% names(gmted_covariate)
+        testthat::expect_named(
+          gmted_covariate,
+          c(
+            "site_id", "time",
+            paste0(c("be", "ds")[s], c("75", "15", "30")[r], "_", radii[a])
+          )
         )
         # set column names
         gmted_covariate <- calc_setcolumns(
@@ -459,6 +507,9 @@ testthat::test_that("calculate_gmted", {
   testthat::expect_true(
     "SpatVector" %in% class(gmted_terra)
   )
+  testthat::expect_named(
+    as.data.frame(gmted_terra), c("site_id", "time", "be75_0")
+  )
 
   testthat::expect_no_error(
     gmted_sf <- calculate_gmted(
@@ -474,6 +525,9 @@ testthat::test_that("calculate_gmted", {
   )
   testthat::expect_true(
     "sf" %in% class(gmted_sf)
+  )
+  testthat::expect_named(
+    sf::st_drop_geometry(gmted_sf), c("site_id", "time", "be75_0")
   )
 
   testthat::expect_error(

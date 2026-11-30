@@ -46,7 +46,19 @@ a data.frame or SpatVector object
 Extract elevation values at point locations. Returns a \code{data.frame}
 object containing \code{locs_id}, year of release, and elevation variable.
 Elevation variable column name follows the pattern
-\code{gmted_<radius>} (for example, \code{gmted_0} or \code{gmted_100}).
+\code{<statistic><resolution>_<radius>}, retaining the statistic and
+resolution codes from the processed raster. For example, \code{be75_0}
+identifies breakline emphasis at 7.5 arc-seconds without a buffer, and
+\code{ds30_1000} identifies systematic subsampling at 30 arc-seconds with
+a 1,000 m buffer.
+}
+\details{
+Statistic codes are \code{be} (breakline emphasis), \code{ds} (systematic subsample),
+\code{md} (median), \code{mi} (minimum), \code{mn} (mean), \code{mx} (maximum), and \code{sd}
+(standard deviation). Resolution codes \code{75}, \code{15}, and \code{30} represent
+7.5, 15, and 30 arc-seconds, respectively. The final suffix is the buffer
+radius in metres. These column names are retained for data.frame, sf,
+and SpatVector outputs.
 }
 \examples{
 ## NOTE: Example is wrapped in `\dontrun{}` as function requires a large

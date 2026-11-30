@@ -377,7 +377,11 @@ process_gmted_codes <-
 #' Extract elevation values at point locations. Returns a \code{data.frame}
 #' object containing \code{locs_id}, year of release, and elevation variable.
 #' Elevation variable column name follows the pattern
-#' \code{gmted_<radius>} (for example, \code{gmted_0} or \code{gmted_100}).
+#' \code{<statistic><resolution>_<radius>}, retaining the statistic and
+#' resolution codes from the processed raster. For example, \code{be75_0}
+#' identifies breakline emphasis at 7.5 arc-seconds without a buffer, and
+#' \code{ds30_1000} identifies systematic subsampling at 30 arc-seconds with
+#' a 1,000 m buffer.
 #' @param from SpatRaster(1). Output from \code{process_gmted()}.
 #' @param locs data.frame. character to file path, SpatVector, or sf object.
 #' @param locs_id character(1). Column within `locations` CSV file
@@ -393,6 +397,13 @@ process_gmted_codes <-
 #'   path. Optional weights raster for weighted extraction. If `NULL`
 #'   (default), unweighted extraction is performed.
 #' @param ... Placeholders
+#' @details
+#' Statistic codes are `be` (breakline emphasis), `ds` (systematic subsample),
+#' `md` (median), `mi` (minimum), `mn` (mean), `mx` (maximum), and `sd`
+#' (standard deviation). Resolution codes `75`, `15`, and `30` represent
+#' 7.5, 15, and 30 arc-seconds, respectively. The final suffix is the buffer
+#' radius in metres. These column names are retained for data.frame, sf,
+#' and SpatVector outputs.
 #' @author Mitchell Manware
 #' @seealso [`process_gmted()`]
 #' @return a data.frame or SpatVector object
@@ -451,8 +462,8 @@ calculate_gmted <- function(
     time_type = "year",
     weights = weights
   )
-  #### variable column name
-  variable_name <- paste0("gmted_", as.integer(radius))
+  #### retain the extracted statistic, resolution, and buffer radius
+  variable_name <- names(sites_extracted)[ncol(sites_extracted)]
   if (geom %in% c("sf", "terra")) {
     #### convert integer to numeric
     sites_extracted[, 4] <- as.numeric(sites_extracted[, 4])
