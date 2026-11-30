@@ -108,7 +108,9 @@ testthat::test_that(
     sequential <- lapply(layers, function(layer) {
       calculate_hrrr(layer, locs = locs, locs_id = "site_id")
     })
-    columns <- c("tmp_0", "rh_0", "dpt_0", "spfh_0", "apcp_0")
+    columns <- c(
+      "tmp_2magl_0", "rh_2magl_0", "dpt_2magl_0", "spfh_2magl_0", "apcp_sfc_0"
+    )
     for (i in seq_along(layers)) {
       testthat::expect_equal(
         sequential[[i]][[columns[i]]], terra::values(layers[[i]])[, 1]

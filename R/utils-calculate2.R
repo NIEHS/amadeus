@@ -322,8 +322,9 @@ calc_unwrap <- function(x) {
 #'   extraction. Defaults to `"mean"`. With weights, `"mean"` and `"sum"` are
 #'   mapped to their weighted equivalents by [amadeus::calc_weighted_fun()].
 #'   Unweighted point extraction returns cell values directly.
-#' @param variable integer(1). Position of the variable field after splitting
-#'   each layer name on underscores. Defaults to `1`.
+#' @param variable integer vector. Positions of the variable fields after
+#'   splitting each layer name on underscores. Selected fields are joined
+#'   with underscores. Defaults to `1`.
 #' @param time integer vector or NULL. Positions of time fields in the split
 #'   layer name. Use `NULL` with `time_type = "timeless"`.
 #' @param time_type character(1). Time representation: `"date"`, `"hour"`,
@@ -500,8 +501,9 @@ calc_worker_mirai <- function(
 #'   feature so extraction rows align with `locs_df`.
 #' @param locs_df data.frame. Location identifiers and optional WKT geometry,
 #'   with one row per feature in `locs_vector`, in the same order.
-#' @param variable integer(1). Position of the variable field after splitting
-#'   the layer name on underscores. Defaults to `1`.
+#' @param variable integer vector. Positions of the variable fields after
+#'   splitting the layer name on underscores. Selected fields are joined
+#'   with underscores. Defaults to `1`.
 #' @param time integer vector or NULL. Positions of the time fields in the
 #'   split layer name. Use `NULL` only for `time_type = "timeless"`.
 #' @param time_type character(1). One of `"date"`, `"hour"`, `"year"`,
@@ -570,7 +572,7 @@ calc_extract2 <- function(
   data_split <- strsplit(names(layer), "_")[[1]]
   # ----------------------------------------------------------------------------
   # Extract variable name.
-  data_name <- data_split[variable]
+  data_name <- paste(data_split[variable], collapse = "_")
   # ----------------------------------------------------------------------------
   # Extract time information.
   if (!is.null(time)) {

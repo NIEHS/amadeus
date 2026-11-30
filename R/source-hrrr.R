@@ -569,12 +569,13 @@ calculate_hrrr <- function(
   amadeus::check_by_time(.by_time)
   # ----------------------------------------------------------------------------
   # Perform extraction/zonal statistics.
+  # Retain the full short name and radius, e.g. ugrd_10magl_1000.
   sf_extracted <- calc_worker_mirai(
     dataset = "hrrr",
     from = from,
     locs = locs,
     locs_id = locs_id,
-    variable = 1,
+    variable = c(1, 2),
     level = 2,
     time = c(3, 4),
     time_type = "hour",

@@ -3,6 +3,67 @@
 
 ################################################################################
 testthat::test_that(
+  "calculate_hrrr(radius = 0/1000): retains short names when merging levels",
+  {
+    locs <- sf::st_as_sf(
+      data.frame(site_id = "site", x = 0, y = 0),
+      coords = c("x", "y"), crs = 3857
+    )
+    cases <- expand.grid(
+      level = c("10MAGL", "80MAGL"),
+      radius = c(0, 1000),
+      stringsAsFactors = FALSE
+    )
+    columns <- c(
+      "ugrd_10magl_0", "ugrd_80magl_0",
+      "ugrd_10magl_1000", "ugrd_80magl_1000"
+    )
+    times <- as.POSIXct(
+      c("2021-05-04 00:00:00", "2021-05-04 01:00:00"), tz = "UTC"
+    )
+
+    for (by_time in list(NULL, "day")) {
+      results <- lapply(seq_len(nrow(cases)), function(i) {
+        from <- terra::rast(
+          nrows = 2, ncols = 2, nlyrs = 2,
+          xmin = -2000, xmax = 2000, ymin = -2000, ymax = 2000,
+          crs = "EPSG:3857"
+        )
+        values <- c(2, 6) + if (cases$level[i] == "80MAGL") 10 else 0
+        terra::values(from) <- matrix(rep(values, each = 4), ncol = 2)
+        names(from) <- paste0(
+          "UGRD_", cases$level[i], "_20210504_", c("0000", "0100")
+        )
+        terra::time(from) <- times
+        result <- calculate_hrrr(
+          from, locs = locs, locs_id = "site_id", radius = cases$radius[i],
+          .by_time = by_time
+        )
+
+        expected <- if (is.null(by_time)) values else mean(values)
+        expected_times <- if (is.null(by_time)) times else times[1]
+        testthat::expect_named(
+          result, c("site_id", "time", "level", columns[i])
+        )
+        testthat::expect_equal(result[[columns[i]]], expected)
+        testthat::expect_identical(result$time, expected_times)
+        testthat::expect_identical(
+          result$level, rep(cases$level[i], length(expected))
+        )
+        result[, setdiff(names(result), "level"), drop = FALSE]
+      })
+
+      merged <- Reduce(
+        function(x, y) merge(x, y, by = c("site_id", "time")), results
+      )
+      testthat::expect_named(merged, c("site_id", "time", columns))
+      testthat::expect_equal(nrow(merged), if (is.null(by_time)) 2L else 1L)
+    }
+  }
+)
+
+################################################################################
+testthat::test_that(
   "process_hrrr(path = positional, accumulation = 1): preserves argument binding",
   {
     testthat::local_mocked_bindings(
