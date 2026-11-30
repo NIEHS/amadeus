@@ -12,12 +12,13 @@
 #' Multi-resolution Terrain Elevation Data (GMTED2010) from U.S. Geological
 #' Survey.
 #' @note GMTED data does not require authentication.
-#' @param statistic character(1). One of `"Breakline Emphasis"` (default),
+#' @param statistic character vector. One or more of `"Breakline Emphasis"`,
 #'   `"Systematic Subsample"`, `"Median Statistic"`, `"Minimum Statistic"`,
 #'   `"Mean Statistic"`, `"Maximum Statistic"`, or
-#'   `"Standard Deviation Statistic"`.
-#' @param resolution character(1). One of `"7.5 arc-seconds"` (default),
-#'   `"15 arc-seconds"`, or `"30 arc-seconds"`.
+#'   `"Standard Deviation Statistic"`. Defaults to all seven statistics.
+#' @param resolution character vector. One or more of `"7.5 arc-seconds"`,
+#'   `"15 arc-seconds"`, or `"30 arc-seconds"`. Defaults to all three
+#'   resolutions.
 #' @param directory_to_save character(1). Directory to save data.
 #' @param acknowledgement logical(1). Must be TRUE to proceed.
 #' @param download logical(1). DEPRECATED. Downloads happen automatically.
@@ -31,9 +32,18 @@
 #' @param max_tries integer(1). Maximum retry attempts (default 20)
 #' @inheritParams download_run rate_limit
 #' @details
-#' `statistic` and `resolution` each select one value. Matching is
-#' case-sensitive, and unambiguous abbreviations are accepted. If omitted,
-#' each argument uses its first listed choice.
+#' Every selected statistic is combined with every selected resolution.
+#' Repeated selections are removed after matching, so each distinct
+#' statistic-resolution combination is requested once. For example, two
+#' statistics and three resolutions produce six archive requests. Omitting
+#' both arguments requests all 21 combinations; specify both arguments to
+#' request a single archive.
+#'
+#' Matching uses `match.arg(..., several.ok = TRUE)`: it is case-sensitive,
+#' and unambiguous abbreviations are accepted. Unmatched or ambiguous entries
+#' are discarded when at least one entry in that argument matches; an error
+#' is raised when none match. Different abbreviations that resolve to the
+#' same choice are treated as repeated selections.
 #' @author Mitchell Manware, Insang Song
 #' @return
 #' When `download = TRUE` and `hash = FALSE`, an invisible list containing
@@ -57,6 +67,14 @@
 #' download_gmted(
 #'   statistic = "Breakline Emphasis",
 #'   resolution = "7.5 arc-seconds",
+#'   directory_to_save = tempdir(),
+#'   acknowledgement = TRUE
+#' )
+#'
+#' # Download four archives: each statistic at each resolution.
+#' download_gmted(
+#'   statistic = c("Mean Statistic", "Maximum Statistic"),
+#'   resolution = c("15 arc-seconds", "30 arc-seconds"),
 #'   directory_to_save = tempdir(),
 #'   acknowledgement = TRUE
 #' )
@@ -102,8 +120,8 @@ download_gmted <- function(
   )
   # ----------------------------------------------------------------------------
   # Check source-specific arguments.
-  chr_statistic <- match.arg(statistic)
-  chr_resolution <- match.arg(resolution)
+  chr_statistic <- match.arg(statistic, several.ok = TRUE)
+  chr_resolution <- match.arg(resolution, several.ok = TRUE)
   # ----------------------------------------------------------------------------
   # Generate zip and data file directories.
   chr_directories <- download_setup_dir(directory_to_save, zip = TRUE)
@@ -117,43 +135,52 @@ download_gmted <- function(
   )
   # ----------------------------------------------------------------------------
   # Define GMTED-specific statistic and resolution.
-  chr_statistic <- amadeus::process_gmted_codes(
-    chr_statistic,
-    statistic = TRUE,
-    invert = FALSE
+  vprocess_gmted_codes <- Vectorize(amadeus::process_gmted_codes)
+  chr_statistic <- unique(
+    vprocess_gmted_codes(
+      chr_statistic,
+      statistic = TRUE,
+      invert = FALSE
+    )
   )
-  chr_resolution <- amadeus::process_gmted_codes(
-    chr_resolution,
-    resolution = TRUE,
-    invert = FALSE
-  )
-  # ----------------------------------------------------------------------------
-  # Generate download URLs.
-  chr_url <- paste0(
-    chr_base,
-    chr_statistic,
-    chr_resolution,
-    "_grd.zip"
+  chr_resolution <- unique(
+    vprocess_gmted_codes(
+      chr_resolution,
+      resolution = TRUE,
+      invert = FALSE
+    )
   )
   # ----------------------------------------------------------------------------
-  # Generate download file names.
-  chr_filename <- paste0(
-    chr_dir_to_download,
-    "gmted2010_",
-    chr_statistic,
-    chr_resolution,
-    "_grd.zip"
+  # Generate download URLs and destination files.
+  df_download <- expand.grid(
+    base = chr_base,
+    statistic = chr_statistic,
+    resolution = chr_resolution,
+    dir = chr_dir_to_download,
+    stringsAsFactors = FALSE
+  )
+  df_download$file <- with(
+    df_download,
+    paste0(statistic, resolution, "_grd.zip")
+  )
+  df_download$url <- with(df_download, paste0(base, file))
+  df_download$destfile <- with(
+    df_download,
+    paste0(dir, "gmted2010_", file)
   )
   # ----------------------------------------------------------------------------
   # Exit early if download = FALSE. !! INVESTIGATE FOR DEPRECATION. !!
   if (!isTRUE(download)) {
-    return(invisible(download_preview(chr_url, chr_filename)))
+    return(invisible(download_preview(
+      df_download$url,
+      df_download$destfile
+    )))
   }
   # ----------------------------------------------------------------------------
   # Run download.
   download_result <- download_run(
-    urls = chr_url,
-    destfiles = chr_filename,
+    urls = df_download$url,
+    destfiles = df_download$destfile,
     token = NULL,
     show_progress = show_progress,
     max_tries = max_tries,
@@ -162,7 +189,7 @@ download_gmted <- function(
   # ----------------------------------------------------------------------------
   # Unzip downloaded .zip files and remove if requested.
   download_unzip(
-    file_name = chr_filename,
+    file_name = df_download$destfile,
     directory_to_unzip = chr_dir_to_save,
     unzip = unzip,
     remove = remove_zip
