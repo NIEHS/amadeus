@@ -220,8 +220,10 @@ download_gmted <- function(
 #' @param ... Placeholders.
 #' @author Mitchell Manware
 #' @note
-#' `SpatRaster` layer name indicates selected variable and resolution, and year
-#' of release (2010).
+#' The `SpatRaster` layer name is constructed from the selected statistic,
+#' resolution, and release year (2010), for example `"elevation_be75_2010"`.
+#' Generic archive filenames such as `"w001001.adf"` do not determine the
+#' layer name.
 #' @return a `SpatRaster` object
 #' @importFrom terra rast
 #' @importFrom terra varnames
@@ -296,14 +298,11 @@ process_gmted <- function(
   data_path <- data_paths[grep("(_grd$|w001001.adf)", data_paths)]
   #### import data
   data <- terra::rast(data_path, win = extent)
-  #### layer name
+  #### derive the layer name from the selected field, not the archive filename
   names(data) <- paste0(
     "elevation_",
-    gsub(
-      "_grd",
-      "",
-      names(data)
-    ),
+    statistic_code,
+    resolution_code,
     "_2010"
   )
   #### varnames
@@ -374,8 +373,9 @@ process_gmted_codes <-
 ################################################################################
 #' Calculate elevation covariates
 #' @description
-#' Extract elevation values at point locations. Returns a \code{data.frame}
-#' object containing \code{locs_id}, year of release, and elevation variable.
+#' Extract timeless elevation covariates at point or polygon locations.
+#' Results contain \code{locs_id} and the elevation variable, with geometry
+#' when requested. No \code{time} column is generated.
 #' Elevation variable column name follows the pattern
 #' \code{<statistic><resolution>_<radius>}, retaining the statistic and
 #' resolution codes from the processed raster. For example, \code{be75_0}
@@ -404,9 +404,15 @@ process_gmted_codes <-
 #' 7.5, 15, and 30 arc-seconds, respectively. The final suffix is the buffer
 #' radius in metres. These column names are retained for data.frame, sf,
 #' and SpatVector outputs.
+#'
+#' The 2010 release year remains in the processed raster's layer name and
+#' metadata. It is not an observation time and is not included in calculated
+#' covariates. Results can be joined by the location identifier alone.
 #' @author Mitchell Manware
 #' @seealso [`process_gmted()`]
-#' @return a data.frame or SpatVector object
+#' @return A data.frame containing the location identifier and a numeric
+#'   elevation covariate, or an sf or SpatVector object when requested by
+#'   `geom`. No time column is returned.
 #' @importFrom terra vect
 #' @importFrom terra as.data.frame
 #' @importFrom terra time
@@ -458,21 +464,15 @@ calculate_gmted <- function(
     radius = radius,
     fun = fun,
     variable = 2,
-    time = 3,
-    time_type = "year",
+    time = NULL,
+    time_type = "timeless",
     weights = weights
   )
   #### retain the extracted statistic, resolution, and buffer radius
   variable_name <- names(sites_extracted)[ncol(sites_extracted)]
-  if (geom %in% c("sf", "terra")) {
-    #### convert integer to numeric
-    sites_extracted[, 4] <- as.numeric(sites_extracted[, 4])
-    names(sites_extracted) <- c(locs_id, "geometry", "time", variable_name)
-  } else {
-    #### convert integer to numeric
-    sites_extracted[, 3] <- as.numeric(sites_extracted[, 3])
-    names(sites_extracted) <- c(locs_id, "time", variable_name)
-  }
+  sites_extracted[[variable_name]] <- as.numeric(sites_extracted[[
+    variable_name
+  ]])
   sites_return <- amadeus::calc_return_locs(
     covar = sites_extracted,
     POSIXt = FALSE,

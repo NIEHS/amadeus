@@ -33,8 +33,10 @@ The \code{process_gmted()} function imports and cleans raw elevation data,
 returning a single \code{SpatRaster} object.
 }
 \note{
-\code{SpatRaster} layer name indicates selected variable and resolution, and year
-of release (2010).
+The \code{SpatRaster} layer name is constructed from the selected statistic,
+resolution, and release year (2010), for example \code{"elevation_be75_2010"}.
+Generic archive filenames such as \code{"w001001.adf"} do not determine the
+layer name.
 }
 \examples{
 ## NOTE: Example is wrapped in `\dontrun{}` as function requires a large

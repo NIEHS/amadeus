@@ -40,11 +40,14 @@ coordinate reference system of the \code{sf} or \code{SpatVector} is that of \co
 \item{...}{Placeholders}
 }
 \value{
-a data.frame or SpatVector object
+A data.frame containing the location identifier and a numeric
+elevation covariate, or an sf or SpatVector object when requested by
+\code{geom}. No time column is returned.
 }
 \description{
-Extract elevation values at point locations. Returns a \code{data.frame}
-object containing \code{locs_id}, year of release, and elevation variable.
+Extract timeless elevation covariates at point or polygon locations.
+Results contain \code{locs_id} and the elevation variable, with geometry
+when requested. No \code{time} column is generated.
 Elevation variable column name follows the pattern
 \code{<statistic><resolution>_<radius>}, retaining the statistic and
 resolution codes from the processed raster. For example, \code{be75_0}
@@ -59,6 +62,10 @@ Statistic codes are \code{be} (breakline emphasis), \code{ds} (systematic subsam
 7.5, 15, and 30 arc-seconds, respectively. The final suffix is the buffer
 radius in metres. These column names are retained for data.frame, sf,
 and SpatVector outputs.
+
+The 2010 release year remains in the processed raster's layer name and
+metadata. It is not an observation time and is not included in calculated
+covariates. Results can be joined by the location identifier alone.
 }
 \examples{
 ## NOTE: Example is wrapped in `\dontrun{}` as function requires a large

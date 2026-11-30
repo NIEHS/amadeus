@@ -252,6 +252,53 @@ testthat::test_that("download_gmted mock download with hash", {
 
 ################################################################################
 ##### process_gmted
+testthat::test_that(
+  "process_gmted(path = w001001.adf grid): names layers from selected fields",
+  {
+    path <- withr::local_tempdir()
+    cases <- data.frame(
+      statistic = c("Breakline Emphasis", "Systematic Subsample"),
+      resolution = c("30 arc-seconds", "7.5 arc-seconds"),
+      code = c("be30", "ds75")
+    )
+    for (i in seq_len(nrow(cases))) {
+      grid_name <- paste0(cases$code[i], "_grd")
+      grid_path <- file.path(path, grid_name)
+      dir.create(grid_path)
+      fixture <- testthat::test_path("..", "testdata", "gmted", grid_name)
+      # Use the archive's generic filename without the fixture's band label.
+      stopifnot(file.copy(
+        file.path(fixture, grid_name), file.path(grid_path, "w001001.adf")
+      ))
+      stopifnot(file.copy(
+        file.path(fixture, paste0(grid_name, ".prj")),
+        file.path(grid_path, "w001001.prj")
+      ))
+      raw <- terra::rast(file.path(grid_path, "w001001.adf"))
+      testthat::expect_identical(names(raw), "w001001")
+      raw_values <- terra::values(raw)
+
+      processed <- process_gmted(
+        variable = c(cases$statistic[i], cases$resolution[i]),
+        path = grid_path
+      )
+      testthat::expect_identical(
+        names(processed), paste0("elevation_", cases$code[i], "_2010")
+      )
+      testthat::expect_equal(unname(terra::values(processed)), unname(raw_values))
+      cell <- which(!is.na(raw_values[, 1L]))[1L]
+      locs <- sf::st_as_sf(
+        data.frame(site_id = "site", terra::xyFromCell(raw, cell)),
+        coords = c("x", "y"), crs = terra::crs(raw)
+      )
+      result <- calculate_gmted(processed, locs = locs, locs_id = "site_id")
+      column <- paste0(cases$code[i], "_0")
+      testthat::expect_named(result, c("site_id", column))
+      testthat::expect_equal(result[[column]], as.numeric(raw_values[cell, 1L]))
+    }
+  }
+)
+
 testthat::test_that("process_gmted (no errors)", {
   withr::local_package("terra")
   statistics <- c(
@@ -369,7 +416,7 @@ testthat::test_that("process_gmted_codes (auxiliary)", {
 ################################################################################
 ##### calculate_gmted
 testthat::test_that(
-  "calculate_gmted(radius = 0/1000): preserves statistic and resolution",
+  "calculate_gmted(radius = 0/1000): preserves timeless field names",
   {
     locs <- sf::st_as_sf(
       data.frame(site_id = "site", x = 0, y = 0),
@@ -392,19 +439,19 @@ testthat::test_that(
       )
       terra::values(from) <- i
       names(from) <- paste0("elevation_", cases$code[i], "_2010")
+      terra::time(from) <- as.Date("2010-01-01")
       result <- calculate_gmted(
         from, locs = locs, locs_id = "site_id", radius = cases$radius[i]
       )
-      testthat::expect_named(result, c("site_id", "time", columns[i]))
+      testthat::expect_named(result, c("site_id", columns[i]))
       testthat::expect_equal(result[[columns[i]]], as.numeric(i))
-      testthat::expect_identical(result$time, 2010L)
       result
     })
 
     merged <- Reduce(
-      function(x, y) merge(x, y, by = c("site_id", "time")), results
+      function(x, y) merge(x, y, by = "site_id"), results
     )
-    testthat::expect_named(merged, c("site_id", "time", columns))
+    testthat::expect_named(merged, c("site_id", columns))
     testthat::expect_equal(nrow(merged), 1L)
     testthat::expect_equal(
       unname(unlist(merged[columns])), as.numeric(seq_len(nrow(cases)))
@@ -455,7 +502,7 @@ testthat::test_that("calculate_gmted", {
         testthat::expect_named(
           gmted_covariate,
           c(
-            "site_id", "time",
+            "site_id",
             paste0(c("be", "ds")[s], c("75", "15", "30")[r], "_", radii[a])
           )
         )
@@ -471,13 +518,9 @@ testthat::test_that("calculate_gmted", {
           class(gmted_covariate) == "data.frame"
         )
         # expect 2 columns
-        testthat::expect_true(
-          ncol(gmted_covariate) == 3
-        )
+        testthat::expect_equal(ncol(gmted_covariate), 2L)
         # expect numeric value
-        testthat::expect_true(
-          class(gmted_covariate[, 3]) == "numeric"
-        )
+        testthat::expect_type(gmted_covariate[[2L]], "double")
       }
     }
   }
@@ -502,13 +545,13 @@ testthat::test_that("calculate_gmted", {
   )
   testthat::expect_equal(
     ncol(gmted_terra),
-    3
+    2
   )
   testthat::expect_true(
     "SpatVector" %in% class(gmted_terra)
   )
   testthat::expect_named(
-    as.data.frame(gmted_terra), c("site_id", "time", "be75_0")
+    as.data.frame(gmted_terra), c("site_id", "be75_0")
   )
 
   testthat::expect_no_error(
@@ -521,13 +564,13 @@ testthat::test_that("calculate_gmted", {
   )
   testthat::expect_equal(
     ncol(gmted_sf),
-    4
+    3
   )
   testthat::expect_true(
     "sf" %in% class(gmted_sf)
   )
   testthat::expect_named(
-    sf::st_drop_geometry(gmted_sf), c("site_id", "time", "be75_0")
+    sf::st_drop_geometry(gmted_sf), c("site_id", "be75_0")
   )
 
   testthat::expect_error(

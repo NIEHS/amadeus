@@ -100,6 +100,10 @@ processed_data <- process_covariates(
 
 ## Calculate covariates at points
 
+GMTED covariates are timeless. Results contain the location identifier and
+elevation covariate, plus geometry when requested. Join GMTED results by
+`site_id`; the 2010 product release year is not returned as a time column.
+
 ```{r calculate-points, eval = live_run}
 
 domain_x <- c(terra::xmin(processed_data), terra::xmax(processed_data))
