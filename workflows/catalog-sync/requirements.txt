@@ -1,0 +1,4 @@
+# Same JSON Schema validator version as the existing catalog toolchain.
+jsonschema[format-nongpl]==4.26.0
+# Workflow contract tests only; matches the existing toolchain pin.
+PyYAML==6.0.3

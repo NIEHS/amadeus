@@ -1,0 +1,143 @@
+name: Validate and synchronize schema-repository catalogs
+
+on:
+  push:
+    paths:
+      - '.github/workflows/catalog-sync.yaml'
+      - 'workflows/catalog-sync/**'
+  pull_request:
+    paths:
+      - '.github/workflows/catalog-sync.yaml'
+      - 'workflows/catalog-sync/**'
+  repository_dispatch:
+    types: [schema-catalogs-changed]
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Source ref to validate; publication accepts only the configured source branch
+        type: string
+        default: ''
+      publish:
+        description: Publish the latest configured source branch after validation
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  CATALOG_SOURCE_REPOSITORY: ${{ vars.CATALOG_SOURCE_REPOSITORY || 'NIEHS/amadeus_schema' }}
+  CATALOG_SOURCE_BRANCH: ${{ vars.CATALOG_SOURCE_BRANCH || 'validated_global_dataset_catalogs' }}
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: workflows/catalog-sync/requirements.txt
+      - run: python -m pip install -r workflows/catalog-sync/requirements.txt
+      - name: Test strict validation, publication and dispatch policy
+        run: python -m unittest discover -s workflows/catalog-sync/tests -v
+      - name: Identify the authoritative source ref and publication policy
+        id: plan
+        run: python workflows/catalog-sync/plan.py
+      - name: Retrieve only the schema repository's committed catalog build
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CATALOG_SOURCE_REPOSITORY }}
+          ref: ${{ steps.plan.outputs.source_ref }}
+          path: _schema_catalog_source
+          sparse-checkout: build/catalog
+          persist-credentials: false
+      - name: Validate every source JSON catalog and atomically stage under inst
+        run: >-
+          python workflows/catalog-sync/sync.py
+          --source-checkout _schema_catalog_source
+          --amadeus-checkout .
+          --source-repository "$CATALOG_SOURCE_REPOSITORY"
+          --diagnostics "$RUNNER_TEMP/catalog-sync-validation.json"
+      - name: Retain validation diagnostics on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-sync-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-sync-validation*
+          if-no-files-found: warn
+      - name: Retain the exact validated schema, catalogs and receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: schema-catalog-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: inst/schema-catalog/
+          if-no-files-found: error
+
+  publish:
+    needs: validate
+    # Neither destination PRs nor source PR dispatches may acquire write access.
+    if: >-
+      needs.validate.outputs.publish == 'true' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      github.event_name != 'pull_request' &&
+      (github.event_name != 'repository_dispatch' || github.event.client_payload.source_event == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: schema-catalog-inst-publication
+      cancel-in-progress: false
+    steps:
+      - name: Check out the trusted destination default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: workflows/catalog-sync/requirements.txt
+      - run: python -m pip install -r workflows/catalog-sync/requirements.txt
+      - name: Retrieve the latest applicable source after acquiring the publication lock
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CATALOG_SOURCE_REPOSITORY }}
+          ref: ${{ env.CATALOG_SOURCE_BRANCH }}
+          path: _schema_catalog_source
+          sparse-checkout: build/catalog
+          persist-credentials: false
+      - name: Revalidate the complete latest source set before publication
+        run: >-
+          python workflows/catalog-sync/sync.py
+          --source-checkout _schema_catalog_source
+          --amadeus-checkout .
+          --source-repository "$CATALOG_SOURCE_REPOSITORY"
+          --diagnostics "$RUNNER_TEMP/catalog-sync-publication.json"
+      - name: Commit only validated inst files with a non-forced atomic Git update
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+        run: >-
+          python workflows/catalog-sync/commit.py
+          --amadeus-checkout . --branch "$TARGET_BRANCH"
+          --diagnostics "$RUNNER_TEMP/catalog-sync-git.json"
+      - name: Preserve publication diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-sync-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/catalog-sync-publication.json
+            ${{ runner.temp }}/catalog-sync-publication.schema.json
+            ${{ runner.temp }}/catalog-sync-git.json
+            inst/schema-catalog/catalog_validation_manifest.json
+            inst/schema-catalog/catalog_validation_report.json
+          if-no-files-found: warn
