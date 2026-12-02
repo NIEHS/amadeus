@@ -1,0 +1,11 @@
+{
+  "bindings_reviewed": 48,
+  "daily_native_scope": 16,
+  "continuous_index_sources_not_cached": 16,
+  "categories_without_Amadeus_code": 16,
+  "new_regenerated_schema_catalog_errors": 0,
+  "old_boundary_schema_catalog_errors": 49,
+  "metadata_cases": 144,
+  "all_metadata_expected_outcomes_passed": true,
+  "new_runtime_acceptance_claimed": false
+}

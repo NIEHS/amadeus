@@ -1,0 +1,17 @@
+code,source_binding,native_unit,canonical_unit,all_projection_fields_match_source,scientific_authority_approved
+tmmx,amadeus:pvar/gridmet.tmmx,K,Cel,True,False
+tmmn,amadeus:pvar/gridmet.tmmn,K,Cel,True,False
+pr,amadeus:pvar/gridmet.pr,mm,mm,True,False
+pet,amadeus:pvar/gridmet.pet,mm,mm,True,False
+etr,amadeus:pvar/gridmet.etr,mm,mm,True,False
+rmax,amadeus:pvar/gridmet.rmax,%,%,True,False
+rmin,amadeus:pvar/gridmet.rmin,%,%,True,False
+sph,amadeus:pvar/gridmet.sph,kg/kg,kg/kg,True,False
+vpd,amadeus:pvar/gridmet.vpd,kPa,kPa,True,False
+srad,amadeus:pvar/gridmet.srad,W/m2,W/m2,True,False
+vs,amadeus:pvar/gridmet.vs,m/s,m/s,True,False
+th,amadeus:pvar/gridmet.th,deg,deg,True,False
+erc,amadeus:pvar/gridmet.erc,1,1,True,False
+bi,amadeus:pvar/gridmet.bi,1,1,True,False
+fm100,amadeus:pvar/gridmet.fm100,%,%,True,False
+fm1000,amadeus:pvar/gridmet.fm1000,%,%,True,False

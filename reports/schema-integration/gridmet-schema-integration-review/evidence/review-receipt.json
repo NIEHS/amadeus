@@ -1,0 +1,16 @@
+{
+  "review_date": "2026-11-30",
+  "executed_utc": "2026-12-01T14:32:33Z",
+  "input_files_verified": 74,
+  "structural_cases": 4,
+  "unit_SQL_cases": 2,
+  "query_records": 6,
+  "parquet_columns": 32,
+  "all_expected_outcomes": true,
+  "accepted_inputs_modified": false,
+  "native_science_rerun": false,
+  "new_provider_downloads": false,
+  "complete72or142suite_replayed": false,
+  "production_approval": false,
+  "format": "revealjs"
+}

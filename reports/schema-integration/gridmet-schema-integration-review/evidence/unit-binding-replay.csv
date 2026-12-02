@@ -1,0 +1,3 @@
+"Case","violations","expected","passed"
+"Accepted Parquet rows",0,0,TRUE
+"One pr row changed from mm to m",1,1,TRUE

@@ -1,0 +1,7 @@
+"variable","site","date","native_value","native_unit","value","stored_unit"
+"pr","raleigh",2025-02-04,0,"mm",0,"mm"
+"pr","raleigh",2025-02-05,0,"mm",0,"mm"
+"pr","raleigh",2025-02-06,0.400000005960464,"mm",0.400000005960464,"mm"
+"tmmx","raleigh",2025-02-04,296.700012207031,"K",23.5499992370605,"Cel"
+"tmmx","raleigh",2025-02-05,281.299987792969,"K",8.14999961853027,"Cel"
+"tmmx","raleigh",2025-02-06,290,"K",16.8500003814697,"Cel"

@@ -1,0 +1,18 @@
+{
+  "engine": "duckdb",
+  "engine_version": "v1.1.3-dev165",
+  "records": 96,
+  "inserted_rows": 587,
+  "integrity_queries": 142,
+  "all_within_declared_tolerances": true,
+  "maximum_numeric_storage_difference": 3.05175781534217e-06,
+  "accepted_instance_sha256": "36970a6486160c08eacbc147b4fd872b40a2e017fc51f0aad8b730db9d68c4fd",
+  "persistent_reopen_passed": true,
+  "storage_route": "parquet",
+  "execution_profile": "operational",
+  "parquet_sha256": "64214a67be87ad9548aeb7cfc332bd059dd6a56600a6d3ca5af7644fbdd8ffcd",
+  "storage_mapping_revision": "upstream-new-model-native-canonical-shadow-v1",
+  "storage_mapping_sha256": "dcceefe0d16c647a2e5170939a107e0c1dd089861764bbab74794fc174b49184",
+  "profile": "Core SQL/WKT",
+  "production_approved": false
+}

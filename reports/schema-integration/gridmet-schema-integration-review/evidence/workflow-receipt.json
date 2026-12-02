@@ -1,0 +1,28 @@
+{
+  "completed": true,
+  "integration_revision": "direct-output-option-A-v1",
+  "schema_accepted": true,
+  "selected_engine": "duckdb",
+  "selected_storage": "parquet",
+  "publication_manifest_sha256": "14eab865a161c5d814bfaf1c573ad7418d99d577952c3416eb08c9e209b2e65c",
+  "publication_policy": "verify bytes at each store open; no trusted stat-only cache",
+  "direct_output_context": {
+    "recorded_context_integrity_verified": true,
+    "recording_seal_sha256": "b98c8e3d153c576276a42394cba3eebff184cff8b5d12a6445d5dd205d1a1a58",
+    "observer_trust": "Unkeyed local evidence; not independent execution attestation",
+    "interface": "recorded-direct-output-v1",
+    "execution_context": "explicit external start/finish brackets; not independently attested",
+    "source_identity_scope": "recorded_at_explicit_input_observation_points; not independently attested",
+    "source_unchanged_during_science_established": false,
+    "scientific_calls_performed_by_writer": false,
+    "serialization_performed_after_calculation": true,
+    "call_package_version": "2.0.4",
+    "provenance_complete": false,
+    "production_approved": false
+  },
+  "dataset_catalog_sha256": "2f5e991a53b538d349ddaef851d9e40e06c0dd5d6def3bfc0ba0c8e27146f103",
+  "accepted_records": 96,
+  "instance_sha256": "36970a6486160c08eacbc147b4fd872b40a2e017fc51f0aad8b730db9d68c4fd",
+  "runtime_contract_sha256": "c9ad40c9a7a24fccca70380846f4317f5f153d270ca96372c89e838736588d81",
+  "production_approved": false
+}

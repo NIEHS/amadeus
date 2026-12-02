@@ -1,0 +1,4 @@
+"case","rejected","message"
+"canonical_changed",TRUE,"Published snapshot changed: canonical-1.json"
+"canonical_removed",TRUE,"Incomplete/unknown publication file coverage"
+"parquet_changed",TRUE,"Published snapshot changed: database/duckdb/accepted-values.parquet"

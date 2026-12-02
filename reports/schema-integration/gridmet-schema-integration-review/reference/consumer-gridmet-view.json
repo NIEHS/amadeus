@@ -1,0 +1,119 @@
+{
+  "revision": "upstream-ced70ce-candidate-shadow-v1",
+  "upstream_catalog_sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275",
+  "metadata_authority": "Pinned upstream catalog only; no factual metadata fallback",
+  "variables": [
+    {
+      "code": "tmmx",
+      "label": "Daily Maximum Temperature (2m)",
+      "native_units_ucum": "K",
+      "canonical_units_ucum": "Cel",
+      "product_variable_id": "amadeus:pvar/gridmet.tmmx"
+    },
+    {
+      "code": "tmmn",
+      "label": "Daily Minimum Temperature (2m)",
+      "native_units_ucum": "K",
+      "canonical_units_ucum": "Cel",
+      "product_variable_id": "amadeus:pvar/gridmet.tmmn"
+    },
+    {
+      "code": "pr",
+      "label": "Daily Accumulated Precipitation",
+      "native_units_ucum": "mm",
+      "canonical_units_ucum": "mm",
+      "product_variable_id": "amadeus:pvar/gridmet.pr"
+    },
+    {
+      "code": "pet",
+      "label": "Daily reference evapotranspiration (short grass)",
+      "native_units_ucum": "mm",
+      "canonical_units_ucum": "mm",
+      "product_variable_id": "amadeus:pvar/gridmet.pet"
+    },
+    {
+      "code": "etr",
+      "label": "Daily reference evapotranspiration (alfalfa)",
+      "native_units_ucum": "mm",
+      "canonical_units_ucum": "mm",
+      "product_variable_id": "amadeus:pvar/gridmet.etr"
+    },
+    {
+      "code": "rmax",
+      "label": "Daily Maximum Relative Humidity (2m)",
+      "native_units_ucum": "%",
+      "canonical_units_ucum": "%",
+      "product_variable_id": "amadeus:pvar/gridmet.rmax"
+    },
+    {
+      "code": "rmin",
+      "label": "Daily Minimum Relative Humidity (2m)",
+      "native_units_ucum": "%",
+      "canonical_units_ucum": "%",
+      "product_variable_id": "amadeus:pvar/gridmet.rmin"
+    },
+    {
+      "code": "sph",
+      "label": "Daily mean specific humidity (2m)",
+      "native_units_ucum": "kg/kg",
+      "canonical_units_ucum": "kg/kg",
+      "product_variable_id": "amadeus:pvar/gridmet.sph"
+    },
+    {
+      "code": "vpd",
+      "label": "mean vapor presure deficit",
+      "native_units_ucum": "kPa",
+      "canonical_units_ucum": "kPa",
+      "product_variable_id": "amadeus:pvar/gridmet.vpd"
+    },
+    {
+      "code": "srad",
+      "label": "Daily Mean downward shortwave radiation at surface",
+      "native_units_ucum": "W/m2",
+      "canonical_units_ucum": "W/m2",
+      "product_variable_id": "amadeus:pvar/gridmet.srad"
+    },
+    {
+      "code": "vs",
+      "label": "Daily Mean Wind Speed (10m)",
+      "native_units_ucum": "m/s",
+      "canonical_units_ucum": "m/s",
+      "product_variable_id": "amadeus:pvar/gridmet.vs"
+    },
+    {
+      "code": "th",
+      "label": "Daily mean wind direction (10m)",
+      "native_units_ucum": "deg",
+      "canonical_units_ucum": "deg",
+      "product_variable_id": "amadeus:pvar/gridmet.th"
+    },
+    {
+      "code": "erc",
+      "label": "ERC-G",
+      "native_units_ucum": "1",
+      "canonical_units_ucum": "1",
+      "product_variable_id": "amadeus:pvar/gridmet.erc"
+    },
+    {
+      "code": "bi",
+      "label": "BI-G",
+      "native_units_ucum": "1",
+      "canonical_units_ucum": "1",
+      "product_variable_id": "amadeus:pvar/gridmet.bi"
+    },
+    {
+      "code": "fm100",
+      "label": "100 hour fuel moisture",
+      "native_units_ucum": "%",
+      "canonical_units_ucum": "%",
+      "product_variable_id": "amadeus:pvar/gridmet.fm100"
+    },
+    {
+      "code": "fm1000",
+      "label": "1000 hour fuel moisture",
+      "native_units_ucum": "%",
+      "canonical_units_ucum": "%",
+      "product_variable_id": "amadeus:pvar/gridmet.fm1000"
+    }
+  ]
+}

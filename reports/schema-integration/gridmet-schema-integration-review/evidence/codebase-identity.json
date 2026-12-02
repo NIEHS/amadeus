@@ -1,0 +1,22 @@
+{
+  "review_date": "2026-11-30",
+  "scientific_execution_date": "2026-11-25",
+  "amadeus": {
+    "version": "2.0.4",
+    "source_commit": null,
+    "status": "Installed scientific package unchanged by candidate; selected API identities checked against observed execution separately"
+  },
+  "amadeus_schema": {
+    "repository": "NIEHS/amadeus_schema",
+    "commit": "ced70ce0559194708ad8d81dcdb61ef0c6f57205",
+    "catalog_sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275",
+    "model_version_label": "0.1.0",
+    "status": "Pinned upstream model/catalog; consumer artifacts generated in isolated build"
+  },
+  "external_integration": {
+    "revision": "gridmet-upstream-catalog-technical-shadow-2026-11-25-v1",
+    "runtime_contract_sha256": "c9ad40c9a7a24fccca70380846f4317f5f153d270ca96372c89e838736588d81",
+    "status": "External modified consumer; not an Amadeus namespace change or approved production release"
+  },
+  "scope": "Daily16 native /96records; all48 metadata bindings;32native notexecuted; no science rerun at presentation render"
+}

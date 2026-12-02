@@ -1,0 +1,5 @@
+"Case","structure_valid","expected","passed"
+"Full new catalog",TRUE,TRUE,TRUE
+"Accepted run instance",TRUE,TRUE,TRUE
+"One pr value changed to text",FALSE,FALSE,TRUE
+"One pr unit changed to m",TRUE,TRUE,TRUE

@@ -1,0 +1,17 @@
+{
+  "publication_guard": {
+    "verified": true,
+    "files": 25,
+    "bytes": 19818370,
+    "verification_elapsed_seconds": 0.189,
+    "scope": "Once per database open; raw source files not re-read; unsigned local receipt chain"
+  },
+  "records": 96,
+  "parquet_records": 96,
+  "all16_daily_passed": true,
+  "native_values_preserved_within_database_tolerance": true,
+  "canonical_temperature_formula": "native K -273.15",
+  "physical_time": "technical-shadow07UTC interpretation; human review pending",
+  "scientific_approval": false,
+  "production_approval": false
+}

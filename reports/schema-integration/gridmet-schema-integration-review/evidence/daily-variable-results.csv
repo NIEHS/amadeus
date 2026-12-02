@@ -1,0 +1,17 @@
+"variable","records","finite","native_unit","stored_unit","maximum_difference","tolerance","producer_role","passed"
+"bi",6,6,"1","1",0,1e-04,"calculate",TRUE
+"erc",6,6,"1","1",0,1e-04,"calculate",TRUE
+"etr",6,6,"mm","mm",3.81469726917771e-07,1e-04,"calculate",TRUE
+"fm100",6,6,"%","%",7.62939453835543e-07,1e-04,"calculate",TRUE
+"fm1000",6,6,"%","%",3.81469726917771e-07,1e-04,"calculate",TRUE
+"pet",6,6,"mm","mm",9.53674317294428e-08,1e-04,"calculate",TRUE
+"pr",6,6,"mm","mm",5.9604644553346e-09,1e-04,"calculate",TRUE
+"rmax",6,6,"%","%",3.05175781534217e-06,1e-04,"calculate",TRUE
+"rmin",6,6,"%","%",1.52587890767109e-06,1e-04,"calculate",TRUE
+"sph",6,6,"kg/kg","kg/kg",2.13384628543201e-10,1e-08,"calculate",TRUE
+"srad",6,6,"W/m2","W/m2",3.05175780113132e-06,1e-04,"calculate",TRUE
+"th",6,6,"deg","deg",0,1e-04,"calculate",TRUE
+"tmmn",6,6,"K","Cel",9.53673975345737e-08,1e-04,"harmonize",TRUE
+"tmmx",6,6,"K","Cel",7.62939464493684e-07,1e-04,"harmonize",TRUE
+"vpd",6,6,"kPa","kPa",5.72204590376657e-08,1e-06,"calculate",TRUE
+"vs",6,6,"m/s","m/s",1.90734863458886e-07,5e-06,"calculate",TRUE

@@ -1,0 +1,15 @@
+area,frozen_baseline,new_catalog_candidate,decision_or_limit
+Scientific input and outputs,Fresh cached-source Amadeus run;96native records,Same recorded native context;96native values retained,Paired actual values; no changed package implementation
+Factual metadata,Frozen custom metadata envelope/registry,Pinned new globalcatalog and daily projection,No silent fallback; explicit operational test policy still separate
+Model,Older frozen LinkML0.1.0,Newer source model also labeled0.1.0,Version collision requires governance
+Catalog compatibility,49errors for newcatalog under oldschema,0newcatalog structural errors with newcompanion,"Consumer model migration, not49catalog defects"
+Canonical temperatures,Stored/nativeK,NativeK + derived canonicalCel,12actual transformationruns/assets; human approval pending
+Specific humidity,Storedunit1,Stored/nativeunitkg/kg,Numerical identity technical interpretation; human equivalence pending
+Temporal interpretation,Nominal date convention,Explicit07UTCto07UTC intervals,Prose-derived technical test; machine-readable authority needed
+Boundary SQL,60rules in frozen baseline,72rules in coherent candidate,Counts differ with model/rules; not a correctness/performance score
+Persistent DuckDB,102generated integrity queries,142generated integrity queries,Some queries cover emptytables; inspecttable populations
+Parquet,Typed values + readback,Typed values + readback with new metadata mapping,Semantic checks still executed by SQL/R
+Publication,Frozen integrity profile,25ownedfiles incl12canonicalassets,"Read-only local hashed snapshot; unsigned, not independent attestation"
+Scope,Daily16 bounded evidence,Daily16native +48binding metadata suite,Native remaining32 notexecuted
+Performance,Historical bounded measurements only,Not a controlled runtime/RSS comparison here,No speed/scaling improvement asserted
+Status,Preserved comparison baseline,Isolated technical-shadow candidate,No production approval or push

@@ -1,0 +1,17 @@
+"variable","mutation","rejected","stage","code","message","completed_receipts"
+"tmmx","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"tmmn","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"pr","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"pet","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"etr","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"rmax","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"rmin","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"sph","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"vpd","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"srad","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"vs","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"th","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"erc","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"bi","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"fm100","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0
+"fm1000","NA in one actual calculated value; sealed history unchanged",TRUE,"provenance_validation","OUTPUT_BINDING_MISMATCH","Supplied output differs from recorded output",0

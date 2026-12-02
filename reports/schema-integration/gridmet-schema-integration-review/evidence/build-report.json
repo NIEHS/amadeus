@@ -1,0 +1,14 @@
+{
+  "scope": "Fresh isolated build; LinkML1.12.1; no runtime adapter or source-repository edit",
+  "generated": {
+    "amadeus_merged.yaml": "834dd222f6051b07bbec4234f62dc130ad19ec89a39a71dbcf8e13585334c584",
+    "amadeus.schema.json": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+    "amadeus_generic.sql": "d537ca02f6efe1c3ec9266c595d83d8d60438f00a421538befe766f5e40e54a7",
+    "amadeus_duckdb.sql": "5a005c3a8d8d0f67de6adfc8162fcac1b627fb2ef5f10abe657bf7b6846657a1",
+    "integrity.sql": "9c639c5cd6a2d716ed5f3525e57521f1654e6c5f8629a42ea74c11e69577fcef",
+    "contract.json": "6326b8d9a455e3dcee2ba567012d9f126dd58e3f2ae7dae6030f6bbdaa90dc08"
+  },
+  "source_catalog_sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275",
+  "source_commit": "ced70ce0559194708ad8d81dcdb61ef0c6f57205",
+  "scientific_or_production_approval": false
+}
