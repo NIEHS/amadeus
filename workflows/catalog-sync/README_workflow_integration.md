@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Validate and synchronize schema-repository catalogs
 
 This independent workflow retrieves committed JSON artifacts from
@@ -256,3 +257,88 @@ All 27 sync tests and 18 existing catalog workflow tests passed.
 
 Live GitHub dispatch, hosted Linux execution, and publication to
 `NIEHS/amadeus` remain pending deployment and secret configuration.
+=======
+# Synchronize published catalogs into Amadeus
+
+The Amadeus workflow copies files from the committed `build/catalog/` directory
+on the schema repository's publication branch. Catalog validation belongs to
+the upstream publishing process. The workflow uses Git and the standard shell
+tools on the Actions runner.
+
+## Files to push
+
+All paths below are relative to the root of the repository named in the heading.
+
+### `NIEHS/amadeus` → `main`
+
+| Path | Change | Purpose |
+| --- | --- | --- |
+| `.github/workflows/catalog-sync.yaml` | Update | Receives upstream notifications, retrieves the published build, and commits the copied files under `inst/schema-catalog/`. |
+| `workflows/catalog-sync/README_workflow_integration.md` | Update | Documents deployment and operation of the sync. |
+| `workflows/catalog-sync/sync.py` | Delete | Former JSON validation and copy helper. The workflow now copies the upstream files directly. |
+| `workflows/catalog-sync/plan.py` | Delete | Former event and branch policy helper. The workflow now filters events itself. |
+| `workflows/catalog-sync/commit.py` | Delete | Former Git publication helper. The workflow now commits and pushes directly. |
+| `workflows/catalog-sync/requirements.txt` | Delete | Python dependencies for the former validator and its tests. |
+| `workflows/catalog-sync/tests/test_sync.py` | Delete | Tests for the retired Python helpers. |
+
+Push these updates and deletions together. The sync workflow creates and commits
+`inst/schema-catalog/` on its first successful run. Keep `inst/catalog/` local.
+
+### `NIEHS/amadeus_schema` → `validated_global_dataset_catalogs`
+
+| Path | When to push | Purpose |
+| --- | --- | --- |
+| `build/catalog/amadeus_schema.schema.json` | With the initial validated build and whenever the schema changes | Provides the schema that ships with the catalog snapshot. |
+| `build/catalog/global_dataset_catalogs/*.json` | With the initial validated build and whenever the catalogs change | Provides the assembled `global_catalog.json` and the full per-dataset catalogs. Include deletions and renames in the same upstream update. |
+| `build/catalog/validated_catalog_handles/*.json` | When publishing or updating the companion catalog JSON | Provides the companion global catalog and the GOES discovery projection in the current build. |
+| `.github/workflows/notify-amadeus-catalogs.yaml` | When enabling automatic sync or updating the notifier | Sends `schema-catalogs-changed` to Amadeus when the publication branch changes. |
+
+Make sure the validated build is on the schema publication branch before the
+first Amadeus run. Deploy the Amadeus workflow to `main` before relying on
+notifications. If enabling automatic sync, copy the template from the Amadeus
+checkout into the schema checkout at the path above.
+[Notifier template](source-notifier.yaml)
+
+## Source and destination
+
+| Setting | Default |
+| --- | --- |
+| `CATALOG_SOURCE_REPOSITORY` | `NIEHS/amadeus_schema` |
+| `CATALOG_SOURCE_BRANCH` | `validated_global_dataset_catalogs` |
+| Amadeus publication branch | The repository's default branch, `main` on `NIEHS/amadeus` |
+| Managed package directory | `inst/schema-catalog/` |
+
+Set the first two values as Actions repository variables to override the
+defaults. The configured source branch must contain the already-validated
+catalog build. The workflow copies the committed JSON files byte for byte and
+preserves their paths relative to `build/catalog/`. This includes
+`amadeus_schema.schema.json`, the full global and dataset catalogs, and any
+published discovery projections. YAML, RDS, and the upstream root reports
+`catalog_build_manifest.json`, `catalog_validation.json`, and
+`metadata_gap_report.json` stay upstream.
+
+The first sync creates `inst/schema-catalog/`. Later syncs replace its contents
+so upstream removals and renames are reflected and prior sync-generated
+validation receipts are removed. An identical snapshot produces no commit.
+Sync commits record the source repository and commit in the message and stage
+only `inst/schema-catalog/`. Publication is serialized and uses ordinary Git
+pushes, with retries against the latest Amadeus default branch if a push fails.
+
+## Run and configure the workflow
+
+- For a manual sync, choose **Synchronize published schema-repository catalogs**
+  in Amadeus Actions and run it on the default branch. This publishes the latest
+  configured upstream snapshot.
+- For automatic sync, configure `AMADEUS_CATALOG_DISPATCH_TOKEN` in the schema
+  repository with Contents write access to the intended Amadeus repository.
+  The receiver accepts `schema-catalogs-changed` notifications for pushes to the
+  configured source repository and branch. The source checkout always follows
+  that branch.
+- A change to the sync workflow itself on the Amadeus default branch also
+  triggers publication. Pull requests and source PR notifications do not publish.
+
+Amadeus repository rules must allow the workflow's `GITHUB_TOKEN` to push to
+the default branch. If a push is rejected, check the publication step in the
+Actions run for the Git error. For the first successful run, verify that its
+commit adds `inst/schema-catalog/` and records the expected source revision.
+>>>>>>> dd2285d0 (workflow-sync to automate catalog validation and popuate inst)
