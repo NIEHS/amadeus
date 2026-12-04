@@ -280,12 +280,17 @@ calc_unwrap <- function(x) {
   # ----------------------------------------------------------------------------
   # Check reconstructed geometry before extracting any values.
   template <- terra::rast(
-    nrows = x$nrow, ncols = x$ncol,
-    extent = terra::ext(x$extent), crs = x$crs
+    nrows = x$nrow,
+    ncols = x$ncol,
+    extent = terra::ext(x$extent),
+    crs = x$crs
   )
   if (!terra::compareGeom(raster, template, res = TRUE, stopOnError = FALSE)) {
-    stop("Worker raster geometry differs from the original layer: ", x$source,
-         call. = FALSE)
+    stop(
+      "Worker raster geometry differs from the original layer: ",
+      x$source,
+      call. = FALSE
+    )
   }
   # ----------------------------------------------------------------------------
   # Restore the layer name and time metadata.
@@ -568,8 +573,8 @@ calc_extract2 <- function(
   # ----------------------------------------------------------------------------
   # Unwrap {terra} objects if daemons detected.
   if (mirai) {
-    layer <- amadeus:::calc_unwrap(layer)
-    weights_prepared <- amadeus:::calc_unwrap(weights_prepared)
+    layer <- calc_unwrap(layer)
+    weights_prepared <- calc_unwrap(weights_prepared)
   }
   # ----------------------------------------------------------------------------
   # Split layer names.

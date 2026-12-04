@@ -429,7 +429,7 @@ process_aqs <- function(
   )
   # ----------------------------------------------------------------------------
   # Clean/prepare dates and times.
-  date_sequence <- as.Date(amadeus:::sequence_dates(date, hyphen = TRUE))
+  date_sequence <- as.Date(sequence_dates(date, hyphen = TRUE))
   time_sequence <- sprintf("%02d:00", 0:23)
   # ----------------------------------------------------------------------------
   # Parse dates and times.
@@ -503,7 +503,7 @@ process_aqs <- function(
       # excluding site-time with multiple event types
       # sites_vdup will be "subtracted" from the original sites_v
       dt_sites_vdup <- dt_sites_v |>
-        dplyr::group_by(site_id, time) |>
+        dplyr::group_by(.data[["site_id"]], .data[["time"]]) |>
         dplyr::filter(dplyr::n() > 1) |>
         dplyr::filter(!!dplyr::sym("Event.Type") == "Excluded") |>
         dplyr::ungroup()
@@ -520,7 +520,9 @@ process_aqs <- function(
   dt_sites_v <- data.table::as.data.table(dt_sites_v)
   # ----------------------------------------------------------------------------
   # Subset to CONUS.
-  dt_sites_conus <- dt_sites_v[!grepl("^(02|15|72|78|6|80)", site_id), ]
+  dt_sites_conus <- dt_sites_v[
+    !grepl("^(02|15|72|78|6|80)", dt_sites_v$site_id),
+  ]
   # --------------------------------------------------------------------------
   # Transform sites with NAD83 Datum to WGS84 for consistency.
   dt_sites_nad <- dt_sites_conus[dt_sites_conus$Datum == "NAD83", ]
