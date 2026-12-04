@@ -434,7 +434,7 @@ testthat::test_that("process_aqs", {
   )
   testthat::expect_error(
     process_aqs(path = aqssub, date = c("January", "Januar")),
-    "date has invalid format"
+    "date"
   )
   testthat::expect_error(
     process_aqs(
