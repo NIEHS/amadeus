@@ -106,7 +106,8 @@
 #' <https://gdal.org/en/stable/drivers/raster/grib.html>.
 #'
 #' @author Mitchell Manware
-#' @seealso [download_hrrr()], [terra::rast()]
+#' @seealso [download_hrrr()], [process_hrrr()], [calculate_hrrr()],
+#'   [terra::rast()]
 #' @examples
 #' metadata_hrrr()
 #' metadata_hrrr(c("TMP", "DPT", "UGRD"))
@@ -499,6 +500,84 @@ download_hrrr <- function(
 ################################################################################
 # {process} tier
 ################################################################################
+#' Process local HRRR GRIB2 files
+#'
+#' @description
+#' Select one catalogued HRRR field and forecast lead from local GRIB2 files
+#' and combine the matching layers into a SpatRaster with time metadata.
+#'
+#' @param date character(1 or 2). One model initialization date or inclusive
+#'   range endpoints in `"YYYY-MM-DD"` format. Endpoints may be supplied in
+#'   either order. These dates filter filenames; forecast valid times can fall
+#'   outside the initialization-date range.
+#' @param variable character(1). Required full reference layer name from
+#'   [metadata_hrrr()]'s `layer_name` column. For example, use
+#'   `metadata_hrrr("TMP_2MAGL")$layer_name`. The default `NULL` must be replaced
+#'   with a catalogue label; short names and variable codes are not accepted
+#'   directly.
+#' @param forecast_hour numeric(1). Whole-number forecast lead from 0 through
+#'   48, inclusive. Defaults to 0. Only filenames with this lead are selected.
+#' @param path character. Directory or directories containing files named by
+#'   [download_hrrr()], such as `"hrrr.20180101.t00z.wrfsfcf00.grib2"`.
+#'   Supply the sector directory, for example `"data/hrrr/conus"`. Searches
+#'   are not recursive, and individual file paths are not accepted.
+#' @param extent NULL, numeric(4), or SpatExtent. Optional read window in the
+#'   files' coordinate reference system, ordered as `c(xmin, xmax, ymin, ymax)`.
+#'   The default `NULL` reads the full extent.
+#' @param daily_agg logical(1). Reserved argument, currently ignored. The
+#'   function retains the source time steps even when `TRUE`.
+#' @param fun character(1). Reserved argument, currently ignored. No temporal
+#'   aggregation is performed here.
+#' @param accumulation numeric(1) or NULL. Whole-hour precipitation accumulation
+#'   duration from 1 through 48, passed to [metadata_hrrr()]. Use the same value
+#'   when obtaining `variable` from the catalogue. This describes the APCP
+#'   interval independently of `forecast_hour`; `NULL` uses the unprefixed
+#'   reference label.
+#' @param ... Reserved arguments. Currently unused.
+#'
+#' @details
+#' Filename selection includes all matching initialization cycles and the
+#' `prs`, `nat`, `sfc`, and `subh` product codes at the requested lead. Use
+#' directories containing the intended product and sector to avoid mixing
+#' overlapping fields. An error is raised when no matching paths are found.
+#'
+#' Files are read with `terra::rast(..., md = FALSE)`. Within each file,
+#' `variable` is matched as a literal, case-insensitive substring of the raster
+#' layer labels. Those labels must be compatible with the catalogue entry;
+#' see [metadata_hrrr()] for GDAL label and unit differences.
+#'
+#' Layers retain file and band order. The function does not sort by valid time,
+#' remove duplicate times, reproject, or convert measurement units. Raster
+#' times are converted to POSIXct and used to form layer names, without setting
+#' an explicit time zone during formatting. Temporal summaries can be requested
+#' through `.by_time` in [calculate_hrrr()].
+#'
+#' @return A SpatRaster with the source CRS, decoded values and units, POSIXct
+#'   time metadata, and layer names of the form `"<short_name>_YYYYMMDD_HHMM"`,
+#'   for example `"TMP_2MAGL_20180101_0000"`.
+#' @author Mitchell Manware
+#' @seealso [metadata_hrrr()], [download_hrrr()], [calculate_hrrr()],
+#'   [resolve_paths()]
+#' @keywords internal
+#' @examples
+#' \dontrun{
+#' temperature <- metadata_hrrr("TMP_2MAGL")
+#' hrrr <- amadeus:::process_hrrr(
+#'   date = "2018-01-01",
+#'   variable = temperature$layer_name,
+#'   forecast_hour = 0,
+#'   path = "data/hrrr/conus"
+#' )
+#'
+#' precipitation <- metadata_hrrr("APCP_SFC", accumulation = 1)
+#' hrrr_precipitation <- amadeus:::process_hrrr(
+#'   date = "2018-01-01",
+#'   variable = precipitation$layer_name,
+#'   forecast_hour = 1,
+#'   accumulation = 1,
+#'   path = "data/hrrr/conus"
+#' )
+#' }
 process_hrrr <- function(
   date = c("2021-05-04", "2021-05-04"),
   variable = NULL,
@@ -552,6 +631,78 @@ process_hrrr <- function(
 ################################################################################
 # {calculate} tier
 ################################################################################
+#' Calculate covariates from processed HRRR layers
+#'
+#' @description
+#' Extract a processed HRRR field at points or summarize it over polygons,
+#' optionally apply weights, and optionally aggregate the resulting time series.
+#'
+#' @param from SpatRaster. A single HRRR field across one or more time steps,
+#'   as returned by [process_hrrr()]. Layer names must follow
+#'   `"<variable>_<level>_YYYYMMDD_HHMM"`, such as
+#'   `"TMP_2MAGL_20180101_0000"`.
+#' @param locs sf, SpatVector, or data.frame. Point, multipoint, or polygon
+#'   locations containing `locs_id`. Data frames must contain `lon` and `lat`
+#'   in longitude and latitude degrees (EPSG:4326). Spatial inputs use their
+#'   existing CRS and are transformed to the CRS of `from`.
+#' @param locs_id character(1). Required name of the location identifier column.
+#'   The default `NULL` must be replaced with a column present in `locs`.
+#' @param radius numeric(1). Non-negative buffer distance, default 0. Buffering
+#'   uses [terra::buffer()] after projection to the CRS of `from`: distances
+#'   are in map units for projected data and metres for longitude/latitude data.
+#' @param fun character(1). Spatial summary operation for polygon or weighted
+#'   extraction, default `"mean"`. With weights, `"mean"` and `"sum"` use their
+#'   weighted equivalents. Unweighted, unbuffered points return cell values
+#'   directly. This argument does not control temporal summaries.
+#' @param weights NULL, SpatRaster, polygon SpatVector or sf, or character(1).
+#'   Optional weights or a path to them, prepared against the first layer of
+#'   `from` by [calc_prepare_weights()]. Defaults to `NULL`.
+#' @param geom FALSE or character(1). `FALSE` (default) returns a data.frame;
+#'   `"sf"` or `"terra"` returns spatial output with the prepared, optionally
+#'   buffered geometry in the CRS of `from`.
+#' @param .by_time NULL or character(1). Optional temporal summary unit:
+#'   `"minute"`, `"hour"`, `"day"`, `"week"`, `"month"`, `"quarter"`, or
+#'   `"year"`; plural forms are also accepted. Defaults to `NULL`, retaining
+#'   individual layer results. Summaries use the mean with missing values
+#'   removed, grouped by location identifier, time bucket, and level.
+#' @param ... Additional arguments to the internal `calc_worker_mirai()`, such
+#'   as `max_cells` for exact extraction. The legacy `.by` argument is rejected.
+#'
+#' @details
+#' Unweighted points use [terra::extract()] with `method = "simple"`.
+#' Multipoint results repeat the parent feature's identifier for each extracted
+#' point. Polygons and weighted points use [exactextractr::exact_extract()].
+#' Spatial extraction uses the decoded values and units in `from`.
+#'
+#' Extraction runs sequentially unless a mirai daemon pool is already active.
+#' With daemons, raster source and band metadata are packed for each worker and
+#' prepared locations are shared through `mori::share()`. Workers must run on
+#' the same host, have access to the raster files, and load the same amadeus
+#' code and dependencies. The caller creates, initializes, and stops the pool.
+#'
+#' Output names retain both variable and level, followed by the buffer radius,
+#' for example `"tmp_2magl_0"` or `"ugrd_10magl_1000"`. These names are retained
+#' when `.by_time` is used. Temporal aggregation always uses a mean, including
+#' for precipitation and when `fun = "sum"` is used for spatial extraction.
+#'
+#' @return A data.frame, sf, or SpatVector according to `geom`, containing the
+#'   location identifier, POSIXct `time`, a `level` code such as `"2MAGL"`, and
+#'   a covariate column named `"<lowercase short_name>_<radius>"`.
+#' @author Mitchell Manware
+#' @seealso [process_hrrr()], [metadata_hrrr()], [calc_prepare_weights()],
+#'   [mirai::daemons()], [mirai::everywhere()]
+#' @keywords internal
+#' @examples
+#' # A small synthetic raster using the processed HRRR naming convention.
+#' from <- terra::rast(
+#'   nrows = 2, ncols = 2, xmin = -80, xmax = -78, ymin = 34, ymax = 36,
+#'   crs = "EPSG:4326"
+#' )
+#' terra::values(from) <- 1:4
+#' names(from) <- "TMP_2MAGL_20180101_0000"
+#' terra::time(from) <- as.POSIXct("2018-01-01", tz = "UTC")
+#' locs <- data.frame(site_id = "A", lon = -79.5, lat = 35.5)
+#' amadeus:::calculate_hrrr(from, locs, locs_id = "site_id")
 calculate_hrrr <- function(
   from,
   locs,

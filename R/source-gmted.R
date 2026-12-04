@@ -45,6 +45,7 @@
 #' is raised when none match. Different abbreviations that resolve to the
 #' same choice are treated as repeated selections.
 #' @author Mitchell Manware, Insang Song
+#' @seealso [process_gmted()], [calculate_gmted()]
 #' @return
 #' When `download = TRUE` and `hash = FALSE`, an invisible list containing
 #' `success`, `failed`, and `skipped` file counts. If all requested archives
@@ -206,7 +207,7 @@ download_gmted <- function(
 #' @description
 #' The \code{process_gmted()} function imports and cleans raw elevation data,
 #' returning a single `SpatRaster` object.
-#' @param variable vector(1). Vector containing the GMTED statistic first and
+#' @param variable character(2). Vector containing the GMTED statistic first and
 #' the resolution second. (Example: variable = c("Breakline Emphasis",
 #' "7.5 arc-seconds")).
 #' * Statistic options: "Breakline Emphasis", "Systematic Subsample",
@@ -215,10 +216,12 @@ download_gmted <- function(
 #' * Resolution options: "30 arc-seconds", "15 arc-seconds", "7.5 arc-seconds"
 #' @param path character(1). Directory with downloaded GMTED  "*_grd"
 #' folder containing .adf files.
-#' @param extent numeric(4) or SpatExtent giving the extent of the raster
-#'   if `NULL` (default), the entire raster is loaded
+#' @param extent NULL, numeric(4), or SpatExtent. Optional read window in the
+#'   raster CRS, ordered as `c(xmin, xmax, ymin, ymax)`. If `NULL` (default),
+#'   the entire raster is loaded.
 #' @param ... Placeholders.
 #' @author Mitchell Manware
+#' @seealso [download_gmted()], [calculate_gmted()]
 #' @note
 #' The `SpatRaster` layer name is constructed from the selected statistic,
 #' resolution, and release year (2010), for example `"elevation_be75_2010"`.
@@ -383,16 +386,18 @@ process_gmted_codes <-
 #' \code{ds30_1000} identifies systematic subsampling at 30 arc-seconds with
 #' a 1,000 m buffer.
 #' @param from SpatRaster(1). Output from \code{process_gmted()}.
-#' @param locs data.frame. character to file path, SpatVector, or sf object.
-#' @param locs_id character(1). Column within `locations` CSV file
-#' containing identifier for each unique coordinate location.
-#' @param radius integer(1). Circular buffer distance around site locations.
-#' (Default = 0).
-#' @param fun character(1). Function used to summarize multiple raster cells
-#' within sites location buffer (Default = `mean`).
-#' @param geom FALSE/"sf"/"terra".. Should the function return with geometry?
-#' Default is `FALSE`, options with geometry are "sf" or "terra". The
-#' coordinate reference system of the `sf` or `SpatVector` is that of `from.`
+#' @param locs data.frame, SpatVector, or sf. Extraction locations containing
+#'   `locs_id`. Data frames require `lon` and `lat` columns in EPSG:4326.
+#' @param locs_id character(1). Name of the location identifier column in `locs`.
+#' @param radius numeric(1). Non-negative buffer distance, default 0. Distances
+#'   are in metres for longitude/latitude rasters and map units for projected
+#'   rasters, after locations are transformed to the CRS of `from`.
+#' @param fun character(1). Spatial summary operation, default `"mean"`.
+#'   With weights, `"mean"` and `"sum"` use their weighted equivalents.
+#'   Unweighted, unbuffered points return cell values directly.
+#' @param geom FALSE or character(1). `FALSE` (default) returns a data.frame;
+#'   `"sf"` or `"terra"` retains the prepared, optionally buffered geometry in
+#'   the coordinate reference system of `from`.
 #' @param weights `NULL`, `SpatRaster`, polygon `SpatVector`/`sf`, or file
 #'   path. Optional weights raster for weighted extraction. If `NULL`
 #'   (default), unweighted extraction is performed.
@@ -402,8 +407,8 @@ process_gmted_codes <-
 #' `md` (median), `mi` (minimum), `mn` (mean), `mx` (maximum), and `sd`
 #' (standard deviation). Resolution codes `75`, `15`, and `30` represent
 #' 7.5, 15, and 30 arc-seconds, respectively. The final suffix is the buffer
-#' radius in metres. These column names are retained for data.frame, sf,
-#' and SpatVector outputs.
+#' radius in the units described above. These column names are retained for
+#' data.frame, sf, and SpatVector outputs.
 #'
 #' The 2010 release year remains in the processed raster's layer name and
 #' metadata. It is not an observation time and is not included in calculated

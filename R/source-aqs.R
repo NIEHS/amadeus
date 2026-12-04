@@ -272,48 +272,77 @@ download_normalize_aqs_unzip <- function(
 # {process} tier
 ################################################################################
 # nolint start
-#' Process U.S. EPA AQS daily CSV data
+#' Process U.S. EPA AQS daily or hourly CSV data
 #' @description
-#' The \code{process_aqs()} function cleans and imports raw air quality
-#' monitoring sites from pre-generated daily CSV files, returning a single
-#' `SpatVector` or `sf` object.
-#' `date` is used to filter the raw data read from csv files.
-#' Filtered rows are then processed according to `mode` argument.
-#' Some sites report multiple measurements per day with and without
-#' [exceptional events](https://www.epa.gov/sites/default/files/2016-10/documents/exceptional_events.pdf)
-#' the internal procedure of this function keeps "Included" if there
-#' are multiple event types per site-time.
-#' @param path character(1). Directory path to daily measurement data.
-#' @param date character(1 or 2). Date (1) or start and end dates (2).
-#'  Should be in `"YYYY-MM-DD"` format and sorted.
-#' @param mode character(1). One of
-#'   * "date-location" (all dates * all locations)
-#'   * "available-data" (date-location pairs with available data)
-#'   * "location" (unique locations).
-#' @param data_field character(1). Data field to extract.
-#' @param return_format character(1). `"terra"` or `"sf"` or `"data.table"`.
-#' @param resolution_temporal character(1). Daily or hourly data, must match
-#' `resolution_temporal` argument passed to `amadeus::download_aqs`
-#' @param tz character(1). "local" or "gmt" for time zone associated with hourly data.
-#' @param extent numeric(4). Spatial extent of the resulting object.
-#'   The order should be `c(xmin, xmax, ymin, ymax)`.
-#'   The coordinate system should be WGS84 (EPSG:4326).
-#' @param ... Placeholders.
+#' Import pre-generated AQS CSV files, filter observations by date and sample
+#' duration, and return measurement records or extraction locations. Spatial
+#' outputs and coordinate columns use WGS84 (EPSG:4326).
+#' @param path character. One directory containing CSV files, or one or more
+#'   CSV file paths. Directory searches are not recursive. Files must contain
+#'   the AQS columns required by the selected temporal resolution and mode.
+#' @param date character(1 or 2). A single date or inclusive range endpoints
+#'   in `"YYYY-MM-DD"` format. Endpoints may be supplied in either order.
+#'   Filtering uses the date column selected by `tz`.
+#' @param mode character(1). One of:
+#'   * `"date-location"` (default): each retained site and coordinate
+#'     combination at every requested date, or all 24 hours of each date for
+#'     hourly data. Measurement columns are omitted.
+#'   * `"available-data"`: distinct observed measurement records, including
+#'     time, `data_field`, and measurement and quality-control metadata.
+#'   * `"location"`: unique site and coordinate combinations, without time
+#'     or measurement columns.
+#' @param data_field character. Measurement column name(s), using the names
+#'   produced by [utils::read.csv()], such as `"Arithmetic.Mean"`. Used only
+#'   for `mode = "available-data"`. When omitted, defaults to
+#'   `"Arithmetic.Mean"` for daily data and `"Sample.Measurement"` for hourly
+#'   data. An explicitly supplied value is used unchanged.
+#' @param return_format character(1). `"terra"` (default), `"sf"`, or
+#'   `"data.table"`.
+#' @param resolution_temporal character(1). `"daily"` (default) or `"hourly"`.
+#'   Must match the files being read and the resolution requested from
+#'   [download_aqs()].
+#' @param tz character(1). `"local"` (default) selects `Date.Local` and
+#'   `Time.Local`; `"gmt"` selects `Date.GMT` and `Time.GMT` for hourly data.
+#'   This selects existing CSV fields rather than converting timestamps.
+#'   Daily data always use `Date.Local`; requesting `"gmt"` prints a message.
+#' @param extent NULL, numeric(4), or SpatExtent. Optional spatial subset in
+#'   WGS84, ordered as `c(xmin, xmax, ymin, ymax)`. Applied to `"terra"` and
+#'   `"sf"` results. Ignored with a warning for `"data.table"` results.
+#' @param ... Reserved arguments. Currently unused.
+#' @details
+#' Daily records are retained when `Sample.Duration` starts with `"24"` or,
+#' when present, `Observation.Count` equals 24. Hourly records are not filtered
+#' by sample duration. In daily available-data mode, `Event.Type = "Excluded"`
+#' rows are removed when multiple retained records share a `site_id` and time.
+#'
+#' The function filters out non-CONUS site-code prefixes, transforms NAD83
+#' coordinates to WGS84, and retains existing WGS84 records. Records with other
+#' datum labels are not retained. `site_id` concatenates zero-padded state,
+#' county, site, and parameter codes, so different parameters at one monitoring
+#' site have different identifiers.
+#'
+#' Available-data results retain `POC`, `Method.Code`, and `Units.of.Measure`.
+#' Hourly results also retain `Date.Local`, `Method.Type`, `Qualifier`, and
+#' `MDL`; daily results retain `Sample.Duration`, `Observation.Count`,
+#' `Event.Type`, and `Pollutant.Standard`. Multiple records per site and time
+#' can remain when these fields differ; measurements are not averaged.
 #' @seealso
 #' * [`download_aqs()`]
 #' * [EPA, n.d., _AQS Parameter Codes_](
 #'   https://aqs.epa.gov/aqsweb/documents/codetables/parameters.csv)
-#' @return a SpatVector, sf, or data.table object depending on the `return_format`
+#' @return A SpatVector, sf, or data.table according to `return_format`, with
+#'   `site_id`, `lon`, and `lat`. When present, `time` is a character column:
+#'   `"YYYY-MM-DD"` for daily data or `"YYYY-MM-DD HH:MM"` for hourly data.
+#'   Measurement columns retain their CSV names. The `Datum` column is removed.
+#' @author amadeus contributors
 #' @importFrom data.table as.data.table
 #' @importFrom utils read.csv
 #' @importFrom terra vect project
 #' @importFrom sf st_as_sf
 #' @importFrom dplyr group_by ungroup filter mutate select distinct
 #' @importFrom rlang .data
-#' @note Choose `date` and `mode` values with caution.
-#' The function may return a massive data.table depending on the time range,
-#' resulting in a long processing time or even a crash if data is too large
-#' for your computing environment to process.
+#' @note In `"date-location"` mode, output size grows with the number of
+#' locations and dates, with an additional factor of 24 for hourly data.
 #' AQS data are generally intended for use as dependent variables, so
 #' `process_aqs()` does not have a companion route in `calculate_covariates()`.
 #' @examples
@@ -325,6 +354,15 @@ download_normalize_aqs_unzip <- function(
 #'   date = c("2022-12-01", "2023-01-31"),
 #'   mode = "date-location",
 #'   return_format = "terra"
+#' )
+#'
+#' # Hourly measurements use Sample.Measurement when data_field is omitted.
+#' hourly <- process_aqs(
+#'   path = "./data/hourly_88101_2020.csv",
+#'   date = c("2020-01-01", "2020-01-31"),
+#'   mode = "available-data",
+#'   resolution_temporal = "hourly",
+#'   return_format = "data.table"
 #' )
 #' }
 #' @export

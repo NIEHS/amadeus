@@ -104,7 +104,8 @@ calc_prepare_locs2 <- function(
 #'   by [sf::st_transform()], such as an EPSG string, WKT, or sf CRS object.
 #' @param radius numeric(1). Non-negative buffer distance passed to
 #'   `process_locs_radius_sf()` after transformation. Zero skips buffering.
-#'   Units depend on the target CRS and the sf S2 setting.
+#'   Distances are in metres for longitude/latitude data and in map units for
+#'   projected data; buffering uses [terra::buffer()].
 #' @return An sf object in the requested CRS, buffered when `radius > 0`.
 #'   Unsupported input classes raise an error; conversion and transformation
 #'   errors are propagated from sf.
@@ -158,22 +159,21 @@ process_locs_sf <- function(
 ################################################################################
 #' Buffer sf extraction locations
 #' @description
-#' Retain locations for a zero radius, or apply [sf::st_buffer()] for a
-#' positive radius.
+#' Retain locations for a zero radius, or convert them to a SpatVector, apply
+#' [terra::buffer()], and convert the buffered geometries back to sf.
 #' @param locs sf. Locations with a defined CRS.
 #' @param radius numeric(1). Non-negative buffer distance. For projected
 #'   coordinates, distances use the CRS units. For longitude/latitude
-#'   coordinates, numeric distances use meters when S2 is enabled and degrees
-#'   when S2 is disabled.
+#'   coordinates, distances are in metres, independently of the sf S2 setting.
 #' @details
-#' The helper passes `nQuadSegs = 180L` to [sf::st_buffer()]. This controls
-#' curved boundaries for the GEOS backend; S2 uses its own buffering method.
+#' The helper passes `quadsegs = 180L` to [terra::buffer()] to approximate
+#' curved boundaries.
 #' The caller is responsible for validating the radius and selecting a
 #' suitable CRS and distance unit. The global S2 setting is not changed.
 #' @return An sf object: the input when `radius = 0`, or buffered locations
 #'   when `radius > 0`.
 #' @author Mitchell Manware
-#' @seealso `process_locs_sf()`, [sf::st_buffer()], [sf::sf_use_s2()]
+#' @seealso `process_locs_sf()`, [terra::buffer()], [sf::st_as_sf()]
 #' @keywords internal auxiliary
 #' @noRd
 process_locs_radius_sf <- function(
@@ -315,8 +315,8 @@ calc_unwrap <- function(x) {
 #'   fields at the positions selected by `variable`, `time`, and `level`.
 #' @param locs sf, SpatVector, or data.frame. Extraction locations containing
 #'   `locs_id`. Data frames also require `lon` and `lat` columns in EPSG:4326.
-#'   Unbuffered point inputs should contain one point per feature so that
-#'   extracted rows align with identifiers.
+#'   For unweighted multipoints, each extracted point retains its parent
+#'   feature's identifier and optional geometry.
 #' @param locs_id character(1). Name of the location identifier column.
 #' @param fun character(1). Single summary operation for polygon or weighted
 #'   extraction. Defaults to `"mean"`. With weights, `"mean"` and `"sum"` are
@@ -347,9 +347,12 @@ calc_unwrap <- function(x) {
 #' @param ... Reserved arguments. Currently not forwarded to extraction.
 #' @details
 #' Locations are prepared once by `calc_prepare_locs2()`, then `calc_extract2()`
-#' handles each layer. Results retain raster-layer order, with location rows
-#' within each layer. Temporal aggregation and final geometry conversion are
-#' performed by the calling calculate function.
+#' handles each layer. Results retain raster-layer order. Unweighted point
+#' results follow the extraction order, with location metadata matched using
+#' terra feature IDs; multipoints can produce several rows per feature.
+#' Polygon and weighted point results contain one row per location per layer.
+#' Temporal aggregation and final geometry conversion are performed by the
+#' calling calculate function.
 #'
 #' When [mirai::daemons_set()] is true, `calc_wrap()` records each
 #' file-backed layer's source, band, reading mode, and window for workers.
@@ -497,8 +500,8 @@ calc_worker_mirai <- function(
 #'   [amadeus::calc_time()] and [amadeus::calc_message()].
 #' @param locs_vector sf. Prepared locations in the layer CRS, including any
 #'   requested buffer. All features must belong to the polygon family or all
-#'   to the point family. Unweighted points should contain one coordinate per
-#'   feature so extraction rows align with `locs_df`.
+#'   to the point family. Unweighted multipoints may contain multiple
+#'   coordinates per feature.
 #' @param locs_df data.frame. Location identifiers and optional WKT geometry,
 #'   with one row per feature in `locs_vector`, in the same order.
 #' @param variable integer vector. Positions of the variable fields after
@@ -530,7 +533,9 @@ calc_worker_mirai <- function(
 #' Polygons use [exactextractr::exact_extract()]. Unweighted points use
 #' [terra::extract()] with `method = "simple"`. Weighted points are converted
 #' to polygons by [amadeus::calc_prepare_exact_geoms()] before exact extraction.
-#' Location metadata is attached by row position.
+#' For unweighted points, the feature IDs returned by terra select rows from
+#' `locs_df`, repeating metadata for each point of a multipoint feature.
+#' Polygon and weighted point metadata are attached by row position.
 #'
 #' Time parsing uses both the selected name fields and available raster time
 #' metadata. Timeless results omit time and level columns. Other results

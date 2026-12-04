@@ -7,7 +7,7 @@
 process_gmted(variable = NULL, path = NULL, extent = NULL, ...)
 }
 \arguments{
-\item{variable}{vector(1). Vector containing the GMTED statistic first and
+\item{variable}{character(2). Vector containing the GMTED statistic first and
 the resolution second. (Example: variable = c("Breakline Emphasis",
 "7.5 arc-seconds")).
 \itemize{
@@ -20,8 +20,9 @@ the resolution second. (Example: variable = c("Breakline Emphasis",
 \item{path}{character(1). Directory with downloaded GMTED  "*_grd"
 folder containing .adf files.}
 
-\item{extent}{numeric(4) or SpatExtent giving the extent of the raster
-if \code{NULL} (default), the entire raster is loaded}
+\item{extent}{NULL, numeric(4), or SpatExtent. Optional read window in the
+raster CRS, ordered as \code{c(xmin, xmax, ymin, ymax)}. If \code{NULL} (default),
+the entire raster is loaded.}
 
 \item{...}{Placeholders.}
 }
@@ -47,6 +48,9 @@ gmted <- process_gmted(
   path = "./data/be75_grd"
 )
 }
+}
+\seealso{
+\code{\link[=download_gmted]{download_gmted()}}, \code{\link[=calculate_gmted]{calculate_gmted()}}
 }
 \author{
 Mitchell Manware

@@ -552,6 +552,8 @@ process_parse_ncdf_day_codes <- function(
 #' The helper does not sort by time, remove duplicate timestamps, aggregate
 #' values, or reproject the data. Files should already be filtered to the
 #' intended product and forecast lead, where applicable.
+#' Files are opened with `md = FALSE` to use GDAL's classic raster reader;
+#' variable matching therefore uses that reader's layer labels and band order.
 #'
 #' Time metadata is converted with [base::as.POSIXct()]. Layer names use
 #' `short` followed by `"_YYYYMMDD_HHMM"`, formatted from the resulting times.

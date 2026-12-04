@@ -136,6 +136,9 @@ download_gmted(
 \references{
 \insertRef{danielson_global_2011}{amadeus}
 }
+\seealso{
+\code{\link[=process_gmted]{process_gmted()}}, \code{\link[=calculate_gmted]{calculate_gmted()}}
+}
 \author{
 Mitchell Manware, Insang Song
 }

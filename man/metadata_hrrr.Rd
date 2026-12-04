@@ -130,7 +130,8 @@ system.file("extdata", "df_hrrr.csv", package = "amadeus")
 
 }
 \seealso{
-\code{\link[=download_hrrr]{download_hrrr()}}, \code{\link[terra:rast]{terra::rast()}}
+\code{\link[=download_hrrr]{download_hrrr()}}, \code{\link[=process_hrrr]{process_hrrr()}}, \code{\link[=calculate_hrrr]{calculate_hrrr()}},
+\code{\link[terra:rast]{terra::rast()}}
 }
 \author{
 Mitchell Manware
