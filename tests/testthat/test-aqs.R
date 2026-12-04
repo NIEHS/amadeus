@@ -619,6 +619,19 @@ testthat::test_that("process_aqs(resolution_temporal = 'hourly')", {
   # ensure all rows are retained when mode = "available-data"
   testthat::expect_equal(nrow(dt_aqs1), 100L)
 
+  # Omitting data_field uses Sample.Measurement for hourly data.
+  testthat::expect_equal(
+    as.data.frame(process_aqs(
+      path = testthat::test_path(
+        "..", "testdata", "aqs", "hourly_88101_2020.csv"
+      ),
+      date = c("2020-01-01", "2020-12-31"),
+      mode = "available-data",
+      resolution_temporal = "hourly"
+    )),
+    as.data.frame(dt_aqs1)
+  )
+
   testthat::expect_no_error(
     dt_aqs2 <- process_aqs(
       path = testthat::test_path(
