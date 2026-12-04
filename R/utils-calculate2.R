@@ -586,6 +586,10 @@ calc_extract2 <- function(
   # ----------------------------------------------------------------------------
   # Extract time information.
   if (!is.null(time)) {
+    if (identical(time_type, "hour") && length(time) == 2L &&
+      isTRUE(grepl("^[0-9]{4}$", data_split[time[2L]]))) {
+      data_split[time[2L]] <- paste0(data_split[time[2L]], "00")
+    }
     layer_time <- try(terra::time(layer), silent = TRUE)
     if (inherits(layer_time, "try-error")) {
       layer_time <- NULL
