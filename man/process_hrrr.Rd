@@ -24,9 +24,9 @@ outside the initialization-date range.}
 
 \item{variable}{character(1). Required full reference layer name from
 \code{\link[=metadata_hrrr]{metadata_hrrr()}}'s \code{layer_name} column. For example, use
-\code{metadata_hrrr("TMP_2MAGL")$layer_name}. The default \code{NULL} must be replaced
-with a catalogue label; short names and variable codes are not accepted
-directly.}
+\code{metadata_hrrr("TMP_2MAGL")$layer_name}. The default \code{NULL} must be
+replaced with a catalogue label; short names and variable codes are not
+accepted directly.}
 
 \item{forecast_hour}{numeric(1). Whole-number forecast lead from 0 through
 48, inclusive. Defaults to 0. Only filenames with this lead are selected.}

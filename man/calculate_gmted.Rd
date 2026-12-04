@@ -21,7 +21,8 @@ calculate_gmted(
 \item{locs}{data.frame, SpatVector, or sf. Extraction locations containing
 \code{locs_id}. Data frames require \code{lon} and \code{lat} columns in EPSG:4326.}
 
-\item{locs_id}{character(1). Name of the location identifier column in \code{locs}.}
+\item{locs_id}{character(1). Name of the location identifier column in
+\code{locs}.}
 
 \item{radius}{numeric(1). Non-negative buffer distance, default 0. Distances
 are in metres for longitude/latitude rasters and map units for projected

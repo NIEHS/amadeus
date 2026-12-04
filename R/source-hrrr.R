@@ -512,9 +512,9 @@ download_hrrr <- function(
 #'   outside the initialization-date range.
 #' @param variable character(1). Required full reference layer name from
 #'   [metadata_hrrr()]'s `layer_name` column. For example, use
-#'   `metadata_hrrr("TMP_2MAGL")$layer_name`. The default `NULL` must be replaced
-#'   with a catalogue label; short names and variable codes are not accepted
-#'   directly.
+#'   `metadata_hrrr("TMP_2MAGL")$layer_name`. The default `NULL` must be
+#'   replaced with a catalogue label; short names and variable codes are not
+#'   accepted directly.
 #' @param forecast_hour numeric(1). Whole-number forecast lead from 0 through
 #'   48, inclusive. Defaults to 0. Only filenames with this lead are selected.
 #' @param path character. Directory or directories containing files named by

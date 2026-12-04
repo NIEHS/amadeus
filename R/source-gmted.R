@@ -388,7 +388,8 @@ process_gmted_codes <-
 #' @param from SpatRaster(1). Output from \code{process_gmted()}.
 #' @param locs data.frame, SpatVector, or sf. Extraction locations containing
 #'   `locs_id`. Data frames require `lon` and `lat` columns in EPSG:4326.
-#' @param locs_id character(1). Name of the location identifier column in `locs`.
+#' @param locs_id character(1). Name of the location identifier column in
+#' `locs`.
 #' @param radius numeric(1). Non-negative buffer distance, default 0. Distances
 #'   are in metres for longitude/latitude rasters and map units for projected
 #'   rasters, after locations are transformed to the CRS of `from`.
