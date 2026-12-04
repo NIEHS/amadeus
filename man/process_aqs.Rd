@@ -2,7 +2,7 @@
 % Please edit documentation in R/source-aqs.R
 \name{process_aqs}
 \alias{process_aqs}
-\title{Process U.S. EPA AQS daily CSV data}
+\title{Process U.S. EPA AQS daily or hourly CSV data}
 \usage{
 process_aqs(
   path = NULL,
@@ -17,52 +17,81 @@ process_aqs(
 )
 }
 \arguments{
-\item{path}{character(1). Directory path to daily measurement data.}
+\item{path}{character. One directory containing CSV files, or one or more
+CSV file paths. Directory searches are not recursive. Files must contain
+the AQS columns required by the selected temporal resolution and mode.}
 
-\item{date}{character(1 or 2). Date (1) or start and end dates (2).
-Should be in \code{"YYYY-MM-DD"} format and sorted.}
+\item{date}{character(1 or 2). A single date or inclusive range endpoints
+in \code{"YYYY-MM-DD"} format. Endpoints may be supplied in either order.
+Filtering uses the date column selected by \code{tz}.}
 
-\item{mode}{character(1). One of
+\item{mode}{character(1). One of:
 \itemize{
-\item "date-location" (all dates * all locations)
-\item "available-data" (date-location pairs with available data)
-\item "location" (unique locations).
+\item \code{"date-location"} (default): each retained site and coordinate
+combination at every requested date, or all 24 hours of each date for
+hourly data. Measurement columns are omitted.
+\item \code{"available-data"}: distinct observed measurement records, including
+time, \code{data_field}, and measurement and quality-control metadata.
+\item \code{"location"}: unique site and coordinate combinations, without time
+or measurement columns.
 }}
 
-\item{data_field}{character(1). Data field to extract.}
+\item{data_field}{character. Measurement column name(s), using the names
+produced by \code{\link[utils:read.csv]{utils::read.csv()}}, such as \code{"Arithmetic.Mean"}. Used only
+for \code{mode = "available-data"}. When omitted, defaults to
+\code{"Arithmetic.Mean"} for daily data and \code{"Sample.Measurement"} for hourly
+data. An explicitly supplied value is used unchanged.}
 
-\item{return_format}{character(1). \code{"terra"} or \code{"sf"} or \code{"data.table"}.}
+\item{return_format}{character(1). \code{"terra"} (default), \code{"sf"}, or
+\code{"data.table"}.}
 
-\item{extent}{numeric(4). Spatial extent of the resulting object.
-The order should be \code{c(xmin, xmax, ymin, ymax)}.
-The coordinate system should be WGS84 (EPSG:4326).}
+\item{extent}{NULL, numeric(4), or SpatExtent. Optional spatial subset in
+WGS84, ordered as \code{c(xmin, xmax, ymin, ymax)}. Applied to \code{"terra"} and
+\code{"sf"} results. Ignored with a warning for \code{"data.table"} results.}
 
-\item{resolution_temporal}{character(1). Daily or hourly data, must match
-\code{resolution_temporal} argument passed to \code{amadeus::download_aqs}}
+\item{resolution_temporal}{character(1). \code{"daily"} (default) or \code{"hourly"}.
+Must match the files being read and the resolution requested from
+\code{\link[=download_aqs]{download_aqs()}}.}
 
-\item{tz}{character(1). "local" or "gmt" for time zone associated with hourly data.}
+\item{tz}{character(1). \code{"local"} (default) selects \code{Date.Local} and
+\code{Time.Local}; \code{"gmt"} selects \code{Date.GMT} and \code{Time.GMT} for hourly data.
+This selects existing CSV fields rather than converting timestamps.
+Daily data always use \code{Date.Local}; requesting \code{"gmt"} prints a message.}
 
-\item{...}{Placeholders.}
+\item{...}{Reserved arguments. Currently unused.}
 }
 \value{
-a SpatVector, sf, or data.table object depending on the \code{return_format}
+A SpatVector, sf, or data.table according to \code{return_format}, with
+\code{site_id}, \code{lon}, and \code{lat}. When present, \code{time} is a character column:
+\code{"YYYY-MM-DD"} for daily data or \code{"YYYY-MM-DD HH:MM"} for hourly data.
+Measurement columns retain their CSV names. The \code{Datum} column is removed.
 }
 \description{
-The \code{process_aqs()} function cleans and imports raw air quality
-monitoring sites from pre-generated daily CSV files, returning a single
-\code{SpatVector} or \code{sf} object.
-\code{date} is used to filter the raw data read from csv files.
-Filtered rows are then processed according to \code{mode} argument.
-Some sites report multiple measurements per day with and without
-\href{https://www.epa.gov/sites/default/files/2016-10/documents/exceptional_events.pdf}{exceptional events}
-the internal procedure of this function keeps "Included" if there
-are multiple event types per site-time.
+Import pre-generated AQS CSV files, filter observations by date and sample
+duration, and return measurement records or extraction locations. Spatial
+outputs and coordinate columns use WGS84 (EPSG:4326).
+}
+\details{
+Daily records are retained when \code{Sample.Duration} starts with \code{"24"} or,
+when present, \code{Observation.Count} equals 24. Hourly records are not filtered
+by sample duration. In daily available-data mode, \code{Event.Type = "Excluded"}
+rows are removed when multiple retained records share a \code{site_id} and time.
+
+The function filters out non-CONUS site-code prefixes, transforms NAD83
+coordinates to WGS84, and retains existing WGS84 records. Records with other
+datum labels are not retained. \code{site_id} concatenates zero-padded state,
+county, site, and parameter codes, so different parameters at one monitoring
+site have different identifiers.
+
+Available-data results retain \code{POC}, \code{Method.Code}, and \code{Units.of.Measure}.
+Hourly results also retain \code{Date.Local}, \code{Method.Type}, \code{Qualifier}, and
+\code{MDL}; daily results retain \code{Sample.Duration}, \code{Observation.Count},
+\code{Event.Type}, and \code{Pollutant.Standard}. Multiple records per site and time
+can remain when these fields differ; measurements are not averaged.
 }
 \note{
-Choose \code{date} and \code{mode} values with caution.
-The function may return a massive data.table depending on the time range,
-resulting in a long processing time or even a crash if data is too large
-for your computing environment to process.
+In \code{"date-location"} mode, output size grows with the number of
+locations and dates, with an additional factor of 24 for hourly data.
 AQS data are generally intended for use as dependent variables, so
 \code{process_aqs()} does not have a companion route in \code{calculate_covariates()}.
 }
@@ -76,6 +105,15 @@ aqs <- process_aqs(
   mode = "date-location",
   return_format = "terra"
 )
+
+# Hourly measurements use Sample.Measurement when data_field is omitted.
+hourly <- process_aqs(
+  path = "./data/hourly_88101_2020.csv",
+  date = c("2020-01-01", "2020-01-31"),
+  mode = "available-data",
+  resolution_temporal = "hourly",
+  return_format = "data.table"
+)
 }
 }
 \seealso{
@@ -83,4 +121,7 @@ aqs <- process_aqs(
 \item \code{\link[=download_aqs]{download_aqs()}}
 \item \href{https://aqs.epa.gov/aqsweb/documents/codetables/parameters.csv}{EPA, n.d., \emph{AQS Parameter Codes}}
 }
+}
+\author{
+amadeus contributors
 }

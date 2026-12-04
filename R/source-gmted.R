@@ -12,12 +12,13 @@
 #' Multi-resolution Terrain Elevation Data (GMTED2010) from U.S. Geological
 #' Survey.
 #' @note GMTED data does not require authentication.
-#' @param statistic character(1). One of `"Breakline Emphasis"` (default),
+#' @param statistic character vector. One or more of `"Breakline Emphasis"`,
 #'   `"Systematic Subsample"`, `"Median Statistic"`, `"Minimum Statistic"`,
 #'   `"Mean Statistic"`, `"Maximum Statistic"`, or
-#'   `"Standard Deviation Statistic"`.
-#' @param resolution character(1). One of `"7.5 arc-seconds"` (default),
-#'   `"15 arc-seconds"`, or `"30 arc-seconds"`.
+#'   `"Standard Deviation Statistic"`. Defaults to all seven statistics.
+#' @param resolution character vector. One or more of `"7.5 arc-seconds"`,
+#'   `"15 arc-seconds"`, or `"30 arc-seconds"`. Defaults to all three
+#'   resolutions.
 #' @param directory_to_save character(1). Directory to save data.
 #' @param acknowledgement logical(1). Must be TRUE to proceed.
 #' @param download logical(1). DEPRECATED. Downloads happen automatically.
@@ -31,10 +32,20 @@
 #' @param max_tries integer(1). Maximum retry attempts (default 20)
 #' @inheritParams download_run rate_limit
 #' @details
-#' `statistic` and `resolution` each select one value. Matching is
-#' case-sensitive, and unambiguous abbreviations are accepted. If omitted,
-#' each argument uses its first listed choice.
+#' Every selected statistic is combined with every selected resolution.
+#' Repeated selections are removed after matching, so each distinct
+#' statistic-resolution combination is requested once. For example, two
+#' statistics and three resolutions produce six archive requests. Omitting
+#' both arguments requests all 21 combinations; specify both arguments to
+#' request a single archive.
+#'
+#' Matching uses `match.arg(..., several.ok = TRUE)`: it is case-sensitive,
+#' and unambiguous abbreviations are accepted. Unmatched or ambiguous entries
+#' are discarded when at least one entry in that argument matches; an error
+#' is raised when none match. Different abbreviations that resolve to the
+#' same choice are treated as repeated selections.
 #' @author Mitchell Manware, Insang Song
+#' @seealso [process_gmted()], [calculate_gmted()]
 #' @return
 #' When `download = TRUE` and `hash = FALSE`, an invisible list containing
 #' `success`, `failed`, and `skipped` file counts. If all requested archives
@@ -57,6 +68,14 @@
 #' download_gmted(
 #'   statistic = "Breakline Emphasis",
 #'   resolution = "7.5 arc-seconds",
+#'   directory_to_save = tempdir(),
+#'   acknowledgement = TRUE
+#' )
+#'
+#' # Download four archives: each statistic at each resolution.
+#' download_gmted(
+#'   statistic = c("Mean Statistic", "Maximum Statistic"),
+#'   resolution = c("15 arc-seconds", "30 arc-seconds"),
 #'   directory_to_save = tempdir(),
 #'   acknowledgement = TRUE
 #' )
@@ -102,8 +121,8 @@ download_gmted <- function(
   )
   # ----------------------------------------------------------------------------
   # Check source-specific arguments.
-  chr_statistic <- match.arg(statistic)
-  chr_resolution <- match.arg(resolution)
+  chr_statistic <- match.arg(statistic, several.ok = TRUE)
+  chr_resolution <- match.arg(resolution, several.ok = TRUE)
   # ----------------------------------------------------------------------------
   # Generate zip and data file directories.
   chr_directories <- download_setup_dir(directory_to_save, zip = TRUE)
@@ -117,43 +136,52 @@ download_gmted <- function(
   )
   # ----------------------------------------------------------------------------
   # Define GMTED-specific statistic and resolution.
-  chr_statistic <- amadeus::process_gmted_codes(
-    chr_statistic,
-    statistic = TRUE,
-    invert = FALSE
+  vprocess_gmted_codes <- Vectorize(amadeus::process_gmted_codes)
+  chr_statistic <- unique(
+    vprocess_gmted_codes(
+      chr_statistic,
+      statistic = TRUE,
+      invert = FALSE
+    )
   )
-  chr_resolution <- amadeus::process_gmted_codes(
-    chr_resolution,
-    resolution = TRUE,
-    invert = FALSE
-  )
-  # ----------------------------------------------------------------------------
-  # Generate download URLs.
-  chr_url <- paste0(
-    chr_base,
-    chr_statistic,
-    chr_resolution,
-    "_grd.zip"
+  chr_resolution <- unique(
+    vprocess_gmted_codes(
+      chr_resolution,
+      resolution = TRUE,
+      invert = FALSE
+    )
   )
   # ----------------------------------------------------------------------------
-  # Generate download file names.
-  chr_filename <- paste0(
-    chr_dir_to_download,
-    "gmted2010_",
-    chr_statistic,
-    chr_resolution,
-    "_grd.zip"
+  # Generate download URLs and destination files.
+  df_download <- expand.grid(
+    base = chr_base,
+    statistic = chr_statistic,
+    resolution = chr_resolution,
+    dir = chr_dir_to_download,
+    stringsAsFactors = FALSE
+  )
+  df_download$file <- with(
+    df_download,
+    paste0(statistic, resolution, "_grd.zip")
+  )
+  df_download$url <- with(df_download, paste0(base, file))
+  df_download$destfile <- with(
+    df_download,
+    paste0(dir, "gmted2010_", file)
   )
   # ----------------------------------------------------------------------------
   # Exit early if download = FALSE. !! INVESTIGATE FOR DEPRECATION. !!
   if (!isTRUE(download)) {
-    return(invisible(download_preview(chr_url, chr_filename)))
+    return(invisible(download_preview(
+      df_download$url,
+      df_download$destfile
+    )))
   }
   # ----------------------------------------------------------------------------
   # Run download.
   download_result <- download_run(
-    urls = chr_url,
-    destfiles = chr_filename,
+    urls = df_download$url,
+    destfiles = df_download$destfile,
     token = NULL,
     show_progress = show_progress,
     max_tries = max_tries,
@@ -162,7 +190,7 @@ download_gmted <- function(
   # ----------------------------------------------------------------------------
   # Unzip downloaded .zip files and remove if requested.
   download_unzip(
-    file_name = chr_filename,
+    file_name = df_download$destfile,
     directory_to_unzip = chr_dir_to_save,
     unzip = unzip,
     remove = remove_zip
@@ -179,7 +207,7 @@ download_gmted <- function(
 #' @description
 #' The \code{process_gmted()} function imports and cleans raw elevation data,
 #' returning a single `SpatRaster` object.
-#' @param variable vector(1). Vector containing the GMTED statistic first and
+#' @param variable character(2). Vector containing the GMTED statistic first and
 #' the resolution second. (Example: variable = c("Breakline Emphasis",
 #' "7.5 arc-seconds")).
 #' * Statistic options: "Breakline Emphasis", "Systematic Subsample",
@@ -188,13 +216,17 @@ download_gmted <- function(
 #' * Resolution options: "30 arc-seconds", "15 arc-seconds", "7.5 arc-seconds"
 #' @param path character(1). Directory with downloaded GMTED  "*_grd"
 #' folder containing .adf files.
-#' @param extent numeric(4) or SpatExtent giving the extent of the raster
-#'   if `NULL` (default), the entire raster is loaded
+#' @param extent NULL, numeric(4), or SpatExtent. Optional read window in the
+#'   raster CRS, ordered as `c(xmin, xmax, ymin, ymax)`. If `NULL` (default),
+#'   the entire raster is loaded.
 #' @param ... Placeholders.
 #' @author Mitchell Manware
+#' @seealso [download_gmted()], [calculate_gmted()]
 #' @note
-#' `SpatRaster` layer name indicates selected variable and resolution, and year
-#' of release (2010).
+#' The `SpatRaster` layer name is constructed from the selected statistic,
+#' resolution, and release year (2010), for example `"elevation_be75_2010"`.
+#' Generic archive filenames such as `"w001001.adf"` do not determine the
+#' layer name.
 #' @return a `SpatRaster` object
 #' @importFrom terra rast
 #' @importFrom terra varnames
@@ -269,14 +301,11 @@ process_gmted <- function(
   data_path <- data_paths[grep("(_grd$|w001001.adf)", data_paths)]
   #### import data
   data <- terra::rast(data_path, win = extent)
-  #### layer name
+  #### derive the layer name from the selected field, not the archive filename
   names(data) <- paste0(
     "elevation_",
-    gsub(
-      "_grd",
-      "",
-      names(data)
-    ),
+    statistic_code,
+    resolution_code,
     "_2010"
   )
   #### varnames
@@ -347,28 +376,49 @@ process_gmted_codes <-
 ################################################################################
 #' Calculate elevation covariates
 #' @description
-#' Extract elevation values at point locations. Returns a \code{data.frame}
-#' object containing \code{locs_id}, year of release, and elevation variable.
+#' Extract timeless elevation covariates at point or polygon locations.
+#' Results contain \code{locs_id} and the elevation variable, with geometry
+#' when requested. No \code{time} column is generated.
 #' Elevation variable column name follows the pattern
-#' \code{gmted_<radius>} (for example, \code{gmted_0} or \code{gmted_100}).
+#' \code{<statistic><resolution>_<radius>}, retaining the statistic and
+#' resolution codes from the processed raster. For example, \code{be75_0}
+#' identifies breakline emphasis at 7.5 arc-seconds without a buffer, and
+#' \code{ds30_1000} identifies systematic subsampling at 30 arc-seconds with
+#' a 1,000 m buffer.
 #' @param from SpatRaster(1). Output from \code{process_gmted()}.
-#' @param locs data.frame. character to file path, SpatVector, or sf object.
-#' @param locs_id character(1). Column within `locations` CSV file
-#' containing identifier for each unique coordinate location.
-#' @param radius integer(1). Circular buffer distance around site locations.
-#' (Default = 0).
-#' @param fun character(1). Function used to summarize multiple raster cells
-#' within sites location buffer (Default = `mean`).
-#' @param geom FALSE/"sf"/"terra".. Should the function return with geometry?
-#' Default is `FALSE`, options with geometry are "sf" or "terra". The
-#' coordinate reference system of the `sf` or `SpatVector` is that of `from.`
+#' @param locs data.frame, SpatVector, or sf. Extraction locations containing
+#'   `locs_id`. Data frames require `lon` and `lat` columns in EPSG:4326.
+#' @param locs_id character(1). Name of the location identifier column in
+#' `locs`.
+#' @param radius numeric(1). Non-negative buffer distance, default 0. Distances
+#'   are in metres for longitude/latitude rasters and map units for projected
+#'   rasters, after locations are transformed to the CRS of `from`.
+#' @param fun character(1). Spatial summary operation, default `"mean"`.
+#'   With weights, `"mean"` and `"sum"` use their weighted equivalents.
+#'   Unweighted, unbuffered points return cell values directly.
+#' @param geom FALSE or character(1). `FALSE` (default) returns a data.frame;
+#'   `"sf"` or `"terra"` retains the prepared, optionally buffered geometry in
+#'   the coordinate reference system of `from`.
 #' @param weights `NULL`, `SpatRaster`, polygon `SpatVector`/`sf`, or file
 #'   path. Optional weights raster for weighted extraction. If `NULL`
 #'   (default), unweighted extraction is performed.
 #' @param ... Placeholders
+#' @details
+#' Statistic codes are `be` (breakline emphasis), `ds` (systematic subsample),
+#' `md` (median), `mi` (minimum), `mn` (mean), `mx` (maximum), and `sd`
+#' (standard deviation). Resolution codes `75`, `15`, and `30` represent
+#' 7.5, 15, and 30 arc-seconds, respectively. The final suffix is the buffer
+#' radius in the units described above. These column names are retained for
+#' data.frame, sf, and SpatVector outputs.
+#'
+#' The 2010 release year remains in the processed raster's layer name and
+#' metadata. It is not an observation time and is not included in calculated
+#' covariates. Results can be joined by the location identifier alone.
 #' @author Mitchell Manware
 #' @seealso [`process_gmted()`]
-#' @return a data.frame or SpatVector object
+#' @return A data.frame containing the location identifier and a numeric
+#'   elevation covariate, or an sf or SpatVector object when requested by
+#'   `geom`. No time column is returned.
 #' @importFrom terra vect
 #' @importFrom terra as.data.frame
 #' @importFrom terra time
@@ -420,21 +470,15 @@ calculate_gmted <- function(
     radius = radius,
     fun = fun,
     variable = 2,
-    time = 3,
-    time_type = "year",
+    time = NULL,
+    time_type = "timeless",
     weights = weights
   )
-  #### variable column name
-  variable_name <- paste0("gmted_", as.integer(radius))
-  if (geom %in% c("sf", "terra")) {
-    #### convert integer to numeric
-    sites_extracted[, 4] <- as.numeric(sites_extracted[, 4])
-    names(sites_extracted) <- c(locs_id, "geometry", "time", variable_name)
-  } else {
-    #### convert integer to numeric
-    sites_extracted[, 3] <- as.numeric(sites_extracted[, 3])
-    names(sites_extracted) <- c(locs_id, "time", variable_name)
-  }
+  #### retain the extracted statistic, resolution, and buffer radius
+  variable_name <- names(sites_extracted)[ncol(sites_extracted)]
+  sites_extracted[[variable_name]] <- as.numeric(sites_extracted[[
+    variable_name
+  ]])
   sites_return <- amadeus::calc_return_locs(
     covar = sites_extracted,
     POSIXt = FALSE,
