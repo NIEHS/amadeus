@@ -581,10 +581,8 @@ stack_hourly <- function(
       rast_x <- terra::rast(x, win = extent, md = FALSE)
       # ------------------------------------------------------------------------
       # Identify variable-specific layers.
-      idx_var <- grep(
-        tolower(variable),
-        tolower(names(rast_x)),
-        fixed = TRUE
+      idx_var <- which(
+        tolower(names(rast_x)) == tolower(variable)
       )
       # ------------------------------------------------------------------------
       # Subset full raster data to variable-specific, single time. layer
