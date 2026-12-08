@@ -2,7 +2,7 @@
 % Please edit documentation in R/source-aqs.R
 \name{process_aqs}
 \alias{process_aqs}
-\title{Process U.S. EPA AQS daily or hourly CSV data}
+\title{Process U.S. EPA AQS daily, hourly, or annual CSV data}
 \usage{
 process_aqs(
   path = NULL,
@@ -11,36 +11,45 @@ process_aqs(
   data_field = "Arithmetic.Mean",
   return_format = c("terra", "sf", "data.table"),
   extent = NULL,
-  resolution_temporal = c("daily", "hourly"),
+  resolution_temporal = c("daily", "hourly", "annual"),
   tz = c("local", "gmt"),
+  parameter_code = NULL,
   ...
 )
 }
 \arguments{
 \item{path}{character. One directory containing CSV files, or one or more
-CSV file paths. Directory searches are not recursive. Files must contain
-the AQS columns required by the selected temporal resolution and mode.}
+CSV file paths. Directory searches are not recursive. Each file is checked
+for the AQS columns required by the selected temporal resolution, mode,
+and \code{data_field} before files are combined.}
 
 \item{date}{character(1 or 2). A single date or inclusive range endpoints
 in \code{"YYYY-MM-DD"} format. Endpoints may be supplied in either order.
-Filtering uses the date column selected by \code{tz}.}
+Daily and hourly filtering uses the date column selected by \code{tz}.
+Annual filtering uses \code{Year} and includes every calendar year covered by
+the date range. A partial-year range or single date selects whole annual
+summaries: \code{"2020-07-01"} selects records for 2020.}
 
 \item{mode}{character(1). One of:
 \itemize{
 \item \code{"date-location"} (default): each retained site and coordinate
-combination at every requested date, or all 24 hours of each date for
-hourly data. Measurement columns are omitted.
-\item \code{"available-data"}: distinct observed measurement records, including
+combination at every requested date for daily data, all 24 hours of
+each date for hourly data, or every requested year for annual data.
+Annual expansion includes requested years without observations for a
+retained location. Measurement columns are omitted.
+\item \code{"available-data"}: distinct retained measurement or summary records,
+including
 time, \code{data_field}, and measurement and quality-control metadata.
 \item \code{"location"}: unique site and coordinate combinations, without time
-or measurement columns.
+or measurement columns, after time and parameter filtering.
 }}
 
 \item{data_field}{character. Measurement column name(s), using the names
 produced by \code{\link[utils:read.csv]{utils::read.csv()}}, such as \code{"Arithmetic.Mean"}. Used only
 for \code{mode = "available-data"}. When omitted, defaults to
-\code{"Arithmetic.Mean"} for daily data and \code{"Sample.Measurement"} for hourly
-data. An explicitly supplied value is used unchanged.}
+\code{"Arithmetic.Mean"} for daily and annual data and \code{"Sample.Measurement"}
+for hourly data. An explicitly supplied value is used unchanged. Annual
+fields also include \code{"Arithmetic.Standard.Dev"} and \code{"X98th.Percentile"}.}
 
 \item{return_format}{character(1). \code{"terra"} (default), \code{"sf"}, or
 \code{"data.table"}.}
@@ -49,33 +58,52 @@ data. An explicitly supplied value is used unchanged.}
 WGS84, ordered as \code{c(xmin, xmax, ymin, ymax)}. Applied to \code{"terra"} and
 \code{"sf"} results. Ignored with a warning for \code{"data.table"} results.}
 
-\item{resolution_temporal}{character(1). \code{"daily"} (default) or \code{"hourly"}.
-Must match the files being read and the resolution requested from
-\code{\link[=download_aqs]{download_aqs()}}.}
+\item{resolution_temporal}{character(1). \code{"daily"} (default), \code{"hourly"},
+or \code{"annual"}. Must match the files being read and the resolution
+requested from \code{\link[=download_aqs]{download_aqs()}}. Annual files contain concentration
+summaries by monitor.}
 
 \item{tz}{character(1). \code{"local"} (default) selects \code{Date.Local} and
 \code{Time.Local}; \code{"gmt"} selects \code{Date.GMT} and \code{Time.GMT} for hourly data.
 This selects existing CSV fields rather than converting timestamps.
-Daily data always use \code{Date.Local}; requesting \code{"gmt"} prints a message.}
+Daily data always use \code{Date.Local}; requesting \code{"gmt"} prints a message.
+Annual data use \code{Year}; \code{tz} has no effect on annual results.}
+
+\item{parameter_code}{NULL or integer(1 or more). Optional EPA parameter
+codes to retain. Default \code{NULL} retains all parameters. Otherwise, supply
+a non-empty vector of positive whole numbers without missing values.
+Applies to all temporal resolutions and modes. Annual downloads contain
+all parameters; use this argument to select parameters during processing.}
 
 \item{...}{Reserved arguments. Currently unused.}
 }
 \value{
 A SpatVector, sf, or data.table according to \code{return_format}, with
 \code{site_id}, \code{lon}, and \code{lat}. When present, \code{time} is a character column:
-\code{"YYYY-MM-DD"} for daily data or \code{"YYYY-MM-DD HH:MM"} for hourly data.
+\code{"YYYY-MM-DD"} for daily data, \code{"YYYY-MM-DD HH:MM"} for hourly data, or
+\code{"YYYY"} for annual data. Annual available-data results also include an
+integer \code{Year} column. Selections without matching records return zero rows.
 Measurement columns retain their CSV names. The \code{Datum} column is removed.
 }
 \description{
-Import pre-generated AQS CSV files, filter observations by date and sample
-duration, and return measurement records or extraction locations. Spatial
-outputs and coordinate columns use WGS84 (EPSG:4326).
+Import pre-generated daily, hourly, or annual AQS CSV files, filter records
+by time and optionally parameter, and return measurement records or
+extraction locations. Spatial outputs and coordinate columns use WGS84
+(EPSG:4326).
 }
 \details{
 Daily records are retained when \code{Sample.Duration} starts with \code{"24"} or,
-when present, \code{Observation.Count} equals 24. Hourly records are not filtered
-by sample duration. In daily available-data mode, \code{Event.Type = "Excluded"}
-rows are removed when multiple retained records share a \code{site_id} and time.
+when present, \code{Observation.Count} equals 24. Hourly and annual records are
+not filtered by sample duration. In daily available-data mode,
+\code{Event.Type = "Excluded"} rows are removed when multiple retained records
+share a \code{site_id} and time.
+
+Annual records use \code{Year} rather than observation dates or times. Each
+input file must contain non-missing, whole-number \code{Year} values. Annual
+summaries can differ by monitor (\code{POC}), sample duration, pollutant standard,
+metric, method, and event treatment. All annual event variants and
+incomplete summaries are retained; no completeness or certification filter
+is applied.
 
 The function filters out non-CONUS site-code prefixes, transforms NAD83
 coordinates to WGS84, and retains existing WGS84 records. Records with other
@@ -83,15 +111,24 @@ datum labels are not retained. \code{site_id} concatenates zero-padded state,
 county, site, and parameter codes, so different parameters at one monitoring
 site have different identifiers.
 
-Available-data results retain \code{POC}, \code{Method.Code}, and \code{Units.of.Measure}.
+All available-data results retain \code{POC} and \code{Units.of.Measure}. Daily and
+hourly results retain \code{Method.Code}; annual results retain \code{Method.Name}.
 Hourly results also retain \code{Date.Local}, \code{Method.Type}, \code{Qualifier}, and
-\code{MDL}; daily results retain \code{Sample.Duration}, \code{Observation.Count},
-\code{Event.Type}, and \code{Pollutant.Standard}. Multiple records per site and time
-can remain when these fields differ; measurements are not averaged.
+\code{MDL}. Daily and annual results retain \code{Sample.Duration}, \code{Observation.Count},
+\code{Event.Type}, and \code{Pollutant.Standard}.
+
+Annual available-data results additionally retain \code{Year}, \code{Parameter.Code},
+\code{Parameter.Name}, \code{Metric.Used}, \code{Observation.Percent},
+\code{Completeness.Indicator}, \code{Valid.Day.Count}, \code{Required.Day.Count}, and
+\code{Certification.Indicator}. \code{Metric.Used} identifies the summary metric
+underlying the annual measurements. Multiple records per site and time can
+remain when retained fields differ. Exact duplicates in the retained
+columns are removed; measurements are not averaged.
 }
 \note{
 In \code{"date-location"} mode, output size grows with the number of
 locations and dates, with an additional factor of 24 for hourly data.
+Annual output grows with the number of retained locations and requested years.
 AQS data are generally intended for use as dependent variables, so
 \code{process_aqs()} does not have a companion route in \code{calculate_covariates()}.
 }
@@ -112,6 +149,18 @@ hourly <- process_aqs(
   date = c("2020-01-01", "2020-01-31"),
   mode = "available-data",
   resolution_temporal = "hourly",
+  return_format = "data.table"
+)
+
+# Select PM2.5 summaries from an annual file containing all parameters.
+# Any date in 2020 selects the full year's summaries.
+annual <- process_aqs(
+  path = "./data/annual_conc_by_monitor_2020.csv",
+  date = "2020-07-01",
+  mode = "available-data",
+  resolution_temporal = "annual",
+  parameter_code = 88101,
+  data_field = c("Arithmetic.Mean", "X98th.Percentile"),
   return_format = "data.table"
 )
 }

@@ -292,48 +292,72 @@ download_normalize_aqs_unzip <- function(
 # {process} tier
 ################################################################################
 # nolint start
-#' Process U.S. EPA AQS daily or hourly CSV data
+#' Process U.S. EPA AQS daily, hourly, or annual CSV data
 #' @description
-#' Import pre-generated AQS CSV files, filter observations by date and sample
-#' duration, and return measurement records or extraction locations. Spatial
-#' outputs and coordinate columns use WGS84 (EPSG:4326).
+#' Import pre-generated daily, hourly, or annual AQS CSV files, filter records
+#' by time and optionally parameter, and return measurement records or
+#' extraction locations. Spatial outputs and coordinate columns use WGS84
+#' (EPSG:4326).
 #' @param path character. One directory containing CSV files, or one or more
-#'   CSV file paths. Directory searches are not recursive. Files must contain
-#'   the AQS columns required by the selected temporal resolution and mode.
+#'   CSV file paths. Directory searches are not recursive. Each file is checked
+#'   for the AQS columns required by the selected temporal resolution, mode,
+#'   and `data_field` before files are combined.
 #' @param date character(1 or 2). A single date or inclusive range endpoints
 #'   in `"YYYY-MM-DD"` format. Endpoints may be supplied in either order.
-#'   Filtering uses the date column selected by `tz`.
+#'   Daily and hourly filtering uses the date column selected by `tz`.
+#'   Annual filtering uses `Year` and includes every calendar year covered by
+#'   the date range. A partial-year range or single date selects whole annual
+#'   summaries: `"2020-07-01"` selects records for 2020.
 #' @param mode character(1). One of:
 #'   * `"date-location"` (default): each retained site and coordinate
-#'     combination at every requested date, or all 24 hours of each date for
-#'     hourly data. Measurement columns are omitted.
-#'   * `"available-data"`: distinct observed measurement records, including
+#'     combination at every requested date for daily data, all 24 hours of
+#'     each date for hourly data, or every requested year for annual data.
+#'     Annual expansion includes requested years without observations for a
+#'     retained location. Measurement columns are omitted.
+#'   * `"available-data"`: distinct retained measurement or summary records,
+#'     including
 #'     time, `data_field`, and measurement and quality-control metadata.
 #'   * `"location"`: unique site and coordinate combinations, without time
-#'     or measurement columns.
+#'     or measurement columns, after time and parameter filtering.
 #' @param data_field character. Measurement column name(s), using the names
 #'   produced by [utils::read.csv()], such as `"Arithmetic.Mean"`. Used only
 #'   for `mode = "available-data"`. When omitted, defaults to
-#'   `"Arithmetic.Mean"` for daily data and `"Sample.Measurement"` for hourly
-#'   data. An explicitly supplied value is used unchanged.
+#'   `"Arithmetic.Mean"` for daily and annual data and `"Sample.Measurement"`
+#'   for hourly data. An explicitly supplied value is used unchanged. Annual
+#'   fields also include `"Arithmetic.Standard.Dev"` and `"X98th.Percentile"`.
 #' @param return_format character(1). `"terra"` (default), `"sf"`, or
 #'   `"data.table"`.
-#' @param resolution_temporal character(1). `"daily"` (default) or `"hourly"`.
-#'   Must match the files being read and the resolution requested from
-#'   [download_aqs()].
+#' @param resolution_temporal character(1). `"daily"` (default), `"hourly"`,
+#'   or `"annual"`. Must match the files being read and the resolution
+#'   requested from [download_aqs()]. Annual files contain concentration
+#'   summaries by monitor.
 #' @param tz character(1). `"local"` (default) selects `Date.Local` and
 #'   `Time.Local`; `"gmt"` selects `Date.GMT` and `Time.GMT` for hourly data.
 #'   This selects existing CSV fields rather than converting timestamps.
 #'   Daily data always use `Date.Local`; requesting `"gmt"` prints a message.
+#'   Annual data use `Year`; `tz` has no effect on annual results.
+#' @param parameter_code NULL or integer(1 or more). Optional EPA parameter
+#'   codes to retain. Default `NULL` retains all parameters. Otherwise, supply
+#'   a non-empty vector of positive whole numbers without missing values.
+#'   Applies to all temporal resolutions and modes. Annual downloads contain
+#'   all parameters; use this argument to select parameters during processing.
 #' @param extent NULL, numeric(4), or SpatExtent. Optional spatial subset in
 #'   WGS84, ordered as `c(xmin, xmax, ymin, ymax)`. Applied to `"terra"` and
 #'   `"sf"` results. Ignored with a warning for `"data.table"` results.
 #' @param ... Reserved arguments. Currently unused.
 #' @details
 #' Daily records are retained when `Sample.Duration` starts with `"24"` or,
-#' when present, `Observation.Count` equals 24. Hourly records are not filtered
-#' by sample duration. In daily available-data mode, `Event.Type = "Excluded"`
-#' rows are removed when multiple retained records share a `site_id` and time.
+#' when present, `Observation.Count` equals 24. Hourly and annual records are
+#' not filtered by sample duration. In daily available-data mode,
+#' `Event.Type = "Excluded"` rows are removed when multiple retained records
+#' share a `site_id` and time.
+#'
+#' Annual records use `Year` rather than observation dates or times. Each
+#' input file must contain non-missing, whole-number `Year` values. Annual
+#' summaries can differ by monitor (`POC`), sample duration, pollutant standard,
+#' metric, method, and event treatment. All annual event variants and
+#' incomplete summaries are retained; no completeness or certification filter
+#' is applied.
 #'
 #' The function filters out non-CONUS site-code prefixes, transforms NAD83
 #' coordinates to WGS84, and retains existing WGS84 records. Records with other
@@ -341,18 +365,28 @@ download_normalize_aqs_unzip <- function(
 #' county, site, and parameter codes, so different parameters at one monitoring
 #' site have different identifiers.
 #'
-#' Available-data results retain `POC`, `Method.Code`, and `Units.of.Measure`.
+#' All available-data results retain `POC` and `Units.of.Measure`. Daily and
+#' hourly results retain `Method.Code`; annual results retain `Method.Name`.
 #' Hourly results also retain `Date.Local`, `Method.Type`, `Qualifier`, and
-#' `MDL`; daily results retain `Sample.Duration`, `Observation.Count`,
-#' `Event.Type`, and `Pollutant.Standard`. Multiple records per site and time
-#' can remain when these fields differ; measurements are not averaged.
+#' `MDL`. Daily and annual results retain `Sample.Duration`, `Observation.Count`,
+#' `Event.Type`, and `Pollutant.Standard`.
+#'
+#' Annual available-data results additionally retain `Year`, `Parameter.Code`,
+#' `Parameter.Name`, `Metric.Used`, `Observation.Percent`,
+#' `Completeness.Indicator`, `Valid.Day.Count`, `Required.Day.Count`, and
+#' `Certification.Indicator`. `Metric.Used` identifies the summary metric
+#' underlying the annual measurements. Multiple records per site and time can
+#' remain when retained fields differ. Exact duplicates in the retained
+#' columns are removed; measurements are not averaged.
 #' @seealso
 #' * [`download_aqs()`]
 #' * [EPA, n.d., _AQS Parameter Codes_](
 #'   https://aqs.epa.gov/aqsweb/documents/codetables/parameters.csv)
 #' @return A SpatVector, sf, or data.table according to `return_format`, with
 #'   `site_id`, `lon`, and `lat`. When present, `time` is a character column:
-#'   `"YYYY-MM-DD"` for daily data or `"YYYY-MM-DD HH:MM"` for hourly data.
+#'   `"YYYY-MM-DD"` for daily data, `"YYYY-MM-DD HH:MM"` for hourly data, or
+#'   `"YYYY"` for annual data. Annual available-data results also include an
+#'   integer `Year` column. Selections without matching records return zero rows.
 #'   Measurement columns retain their CSV names. The `Datum` column is removed.
 #' @author amadeus contributors
 #' @importFrom data.table as.data.table
@@ -363,6 +397,7 @@ download_normalize_aqs_unzip <- function(
 #' @importFrom rlang .data
 #' @note In `"date-location"` mode, output size grows with the number of
 #' locations and dates, with an additional factor of 24 for hourly data.
+#' Annual output grows with the number of retained locations and requested years.
 #' AQS data are generally intended for use as dependent variables, so
 #' `process_aqs()` does not have a companion route in `calculate_covariates()`.
 #' @examples
@@ -384,6 +419,18 @@ download_normalize_aqs_unzip <- function(
 #'   resolution_temporal = "hourly",
 #'   return_format = "data.table"
 #' )
+#'
+#' # Select PM2.5 summaries from an annual file containing all parameters.
+#' # Any date in 2020 selects the full year's summaries.
+#' annual <- process_aqs(
+#'   path = "./data/annual_conc_by_monitor_2020.csv",
+#'   date = "2020-07-01",
+#'   mode = "available-data",
+#'   resolution_temporal = "annual",
+#'   parameter_code = 88101,
+#'   data_field = c("Arithmetic.Mean", "X98th.Percentile"),
+#'   return_format = "data.table"
+#' )
 #' }
 #' @export
 process_aqs <- function(
@@ -395,6 +442,7 @@ process_aqs <- function(
   extent = NULL,
   resolution_temporal = c("daily", "hourly", "annual"),
   tz = c("local", "gmt"),
+  parameter_code = NULL,
   ...
 ) {
   # ----------------------------------------------------------------------------
@@ -403,6 +451,11 @@ process_aqs <- function(
   return_format <- match.arg(return_format)
   resolution_temporal <- match.arg(resolution_temporal)
   tz <- match.arg(tz)
+  if (!is.null(parameter_code)) {
+    checkmate::assert_integerish(
+      parameter_code, lower = 1L, min.len = 1L, any.missing = FALSE
+    )
+  }
   # ----------------------------------------------------------------------------
   # Fill data field if missing.
   if (missing(data_field)) {
@@ -422,6 +475,39 @@ process_aqs <- function(
     date_tz <- "Date.Local"
   }
   time_tz <- ifelse(tz == "local", "Time.Local", "Time.GMT")
+  if (resolution_temporal == "annual") {
+    date_tz <- "Year"
+  }
+  # ----------------------------------------------------------------------------
+  # Columns to retain for each resolution and mode.
+  chr_retain <- c("site_id", "Longitude", "Latitude", "Datum")
+  if (mode == "available-data") {
+    chr_retain <- unique(c(
+      chr_retain,
+      "time",
+      data_field,
+      "POC",
+      if (resolution_temporal == "annual") "Method.Name" else "Method.Code",
+      "Units.of.Measure",
+      if (resolution_temporal == "hourly") {
+        c("Date.Local", "Method.Type", "Qualifier", "MDL")
+      } else {
+        c(
+          "Sample.Duration",
+          "Observation.Count",
+          "Event.Type",
+          "Pollutant.Standard"
+        )
+      },
+      if (resolution_temporal == "annual") {
+        c(
+          "Year", "Parameter.Code", "Parameter.Name", "Metric.Used",
+          "Observation.Percent", "Completeness.Indicator", "Valid.Day.Count",
+          "Required.Day.Count", "Certification.Indicator"
+        )
+      }
+    ))
+  }
   # ----------------------------------------------------------------------------
   # Read files from path if path is a directory.
   if (length(path) == 1 && dir.exists(path)) {
@@ -433,11 +519,35 @@ process_aqs <- function(
   }
   stopifnot(length(path) > 0)
   # ----------------------------------------------------------------------------
-  # Read all CSV files.
-  list_readcsv <- lapply(path, read.csv)
+  # Validate each CSV before combining files with different schemas.
+  chr_required <- unique(c(
+    "State.Code", "County.Code", "Site.Num", "Parameter.Code",
+    setdiff(chr_retain, c("site_id", "time")),
+    date_tz,
+    if (resolution_temporal == "hourly") time_tz,
+    if (resolution_temporal == "daily") "Sample.Duration"
+  ))
+  list_readcsv <- lapply(path, function(file) {
+    data <- read.csv(file)
+    chr_missing <- setdiff(chr_required, names(data))
+    if (length(chr_missing) > 0L) {
+      stop(sprintf(
+        "%s is missing required %s AQS columns: %s",
+        file, resolution_temporal, paste(chr_missing, collapse = ", ")
+      ), call. = FALSE)
+    }
+    if (resolution_temporal == "annual") {
+      checkmate::assert_integerish(data$Year, any.missing = FALSE)
+      data$Year <- as.integer(data$Year)
+    }
+    data
+  })
   # ----------------------------------------------------------------------------
   # Bind data.frames to single data.table.
   dt_sites <- data.table::rbindlist(list_readcsv, fill = TRUE)
+  if (!is.null(parameter_code)) {
+    dt_sites <- dt_sites[dt_sites$Parameter.Code %in% parameter_code, ]
+  }
   # ----------------------------------------------------------------------------
   # Define unique site identifiers.
   dt_sites$site_id <- sprintf(
@@ -452,31 +562,36 @@ process_aqs <- function(
   date_sequence <- as.Date(sequence_dates(date, hyphen = TRUE))
   time_sequence <- sprintf("%02d:00", 0:23)
   # ----------------------------------------------------------------------------
-  # Parse dates and times.
-  date_parse <- as.Date(rep(NA_character_, nrow(dt_sites)))
-  date_raw <- as.character(dt_sites[[date_tz]])
-  idx_slash <- grepl("/", date_raw, fixed = TRUE)
-  idx_dash <- grepl("-", date_raw, fixed = TRUE)
-  date_parse[idx_slash] <- as.Date(date_raw[idx_slash], format = "%m/%d/%Y")
-  date_parse[idx_dash] <- as.Date(date_raw[idx_dash], format = "%Y-%m-%d")
-  dt_sites[[date_tz]] <- date_parse
+  # Select whole years for annual data; otherwise parse observation dates.
+  if (resolution_temporal == "annual") {
+    date_sequence <- unique(as.integer(format(date_sequence, "%Y")))
+  } else {
+    date_parse <- as.Date(rep(NA_character_, nrow(dt_sites)))
+    date_raw <- as.character(dt_sites[[date_tz]])
+    idx_slash <- grepl("/", date_raw, fixed = TRUE)
+    idx_dash <- grepl("-", date_raw, fixed = TRUE)
+    date_parse[idx_slash] <- as.Date(date_raw[idx_slash], format = "%m/%d/%Y")
+    date_parse[idx_dash] <- as.Date(date_raw[idx_dash], format = "%Y-%m-%d")
+    dt_sites[[date_tz]] <- date_parse
+  }
   # ----------------------------------------------------------------------------
-  # Keep 24 hour samples or ignore if hourly.
-  duration_keep <- startsWith(as.character(dt_sites$Sample.Duration), "24")
-  if (resolution_temporal == "hourly") {
-    duration_keep <- rep(TRUE, nrow(dt_sites))
-  } else if ("Observation.Count" %in% names(dt_sites)) {
-    duration_keep <-
-      duration_keep |
-      (!is.na(dt_sites$Observation.Count) & dt_sites$Observation.Count == 24)
+  # Keep 24 hour samples only when processing daily data.
+  duration_keep <- rep(TRUE, nrow(dt_sites))
+  if (resolution_temporal == "daily") {
+    duration_keep <- startsWith(as.character(dt_sites$Sample.Duration), "24")
+    if ("Observation.Count" %in% names(dt_sites)) {
+      duration_keep <-
+        duration_keep |
+        (!is.na(dt_sites$Observation.Count) & dt_sites$Observation.Count == 24)
+    }
   }
   dt_sites$duration_keep <- duration_keep
   # ----------------------------------------------------------------------------
   # Time column.
-  chr_time <- if (resolution_temporal == "daily") {
-    as.character(dt_sites[[date_tz]])
-  } else {
+  chr_time <- if (resolution_temporal == "hourly") {
     as.character(paste0(dt_sites[[date_tz]], " ", dt_sites[[time_tz]]))
+  } else {
+    as.character(dt_sites[[date_tz]])
   }
   # ----------------------------------------------------------------------------
   # !!! Appply quality controls and filters. !!!
@@ -485,9 +600,6 @@ process_aqs <- function(
     dplyr::mutate(time = chr_time) |>
     dplyr::filter(.data[[date_tz]] %in% date_sequence, duration_keep)
   # ----------------------------------------------------------------------------
-  # Columns always to be retained.
-  chr_retain <- c("site_id", "Longitude", "Latitude", "Datum")
-  # ----------------------------------------------------------------------------
   # Column retention.
   if (mode != "available-data") {
     # --------------------------------------------------------------------------
@@ -495,31 +607,12 @@ process_aqs <- function(
     dt_sites_v <- unique(dt_sites_filter[, chr_retain])
   } else {
     # --------------------------------------------------------------------------
-    # Add time and data field, and "Event.Type" if daily data.
-    # Retain measurement and quality-control fields for available data.
-    chr_retain <- unique(c(
-      chr_retain,
-      "time",
-      data_field,
-      "POC",
-      "Method.Code",
-      "Units.of.Measure",
-      if (resolution_temporal == "hourly") {
-        c("Date.Local", "Method.Type", "Qualifier", "MDL")
-      } else {
-        c(
-          "Sample.Duration",
-          "Observation.Count",
-          "Event.Type",
-          "Pollutant.Standard"
-        )
-      }
-    ))
+    # Retain distinct measurements and their quality-control metadata.
     dt_sites_v <- dt_sites_filter |>
       dplyr::select(dplyr::all_of(chr_retain)) |>
       dplyr::distinct()
     # --------------------------------------------------------------------------
-    if ("Event.Type" %in% chr_retain) {
+    if (resolution_temporal == "daily") {
       # excluding site-time with multiple event types
       # sites_vdup will be "subtracted" from the original sites_v
       dt_sites_vdup <- dt_sites_v |>
@@ -575,11 +668,11 @@ process_aqs <- function(
   # --------------------------------------------------------------------------
   # Date-location mode returns unique locations expanded with dates.
   if (mode == "date-location") {
-    dl_sequence <- if (resolution_temporal == "daily") {
-      date_sequence
-    } else {
+    dl_sequence <- if (resolution_temporal == "hourly") {
       df_sequence <- expand.grid(date_sequence, time_sequence)
       paste0(df_sequence[, 1], " ", df_sequence[, 2])
+    } else {
+      date_sequence
     }
     dt_sites_final <- split(
       as.character(dl_sequence),
