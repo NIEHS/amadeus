@@ -1,0 +1,3 @@
+"metric","site_id","date","target_celsius","reference_celsius","difference_celsius","probability","meets_or_exceeds","reference_count"
+"historical_average","raleigh","2025-02-04",23.55,11.866666666667,11.6833333333333,NA,NA,30
+"selected_prior_year","raleigh","2025-02-04",23.55,11.25,12.3,NA,NA,1

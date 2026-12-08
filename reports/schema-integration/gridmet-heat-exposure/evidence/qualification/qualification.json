@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "positive_rules": 30,
+  "negative_rules": 30,
+  "independent_quantiles": 4,
+  "ties": 3,
+  "json_schema": {
+    "valid_instance": true,
+    "text_in_value": true,
+    "missing_observation_id": true,
+    "text_in_probability": true
+  },
+  "publication_guards": {
+    "intact": true,
+    "changed_parquet": true,
+    "changed_instance": true,
+    "missing_file": true
+  },
+  "scope": "Isolated developer tests; no accepted publication was mutated"
+}

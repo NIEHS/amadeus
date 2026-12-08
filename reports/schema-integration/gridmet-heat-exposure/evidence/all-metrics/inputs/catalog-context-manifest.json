@@ -1,0 +1,28 @@
+{
+  "profile": "fresh-catalog-bridge-v1",
+  "scope": "Catalog-only pinned producer instance plus fresh recorded ordinary target values; not the old 43-table publication or a reconstructed history",
+  "files": {
+    "catalog-context.json": {
+      "sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275",
+      "bytes": 175084
+    },
+    "catalog.schema.json": {
+      "sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+      "bytes": 234809
+    },
+    "parent.duckdb": {
+      "sha256": "a5d4a98c548df55d80c74312c3c39fd07765f534e3a3ce958947bd67824ef062",
+      "bytes": 1585152
+    },
+    "request.json": {
+      "sha256": "93d53299a42d96190dbdf8a848a269197a24d59655c44aab85a5cf0c9044b20b",
+      "bytes": 188
+    },
+    "sites.csv": {
+      "sha256": "2f80588cfd0d994f938137c2a34ff8fbf1e8b6ea49b174d842dd345c50b20f3b",
+      "bytes": 66
+    }
+  },
+  "historical_parent_required": false,
+  "historical_missing_artifacts_recovered": false
+}

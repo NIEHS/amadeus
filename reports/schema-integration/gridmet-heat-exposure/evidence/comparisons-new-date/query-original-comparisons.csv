@@ -1,0 +1,3 @@
+"reference_kind","site_id","date","target_celsius","reference_celsius","difference_celsius","reference_count","id","producer_event"
+"historical_average","raleigh",2025-02-04,23.55,11.866666666667,11.6833333333333,30,"heat:20261208T165515Z-file2b6ffcc135/result/historical_average/raleigh","heat:20261208T165515Z-file2b6ffcc135/metric/historical_average"
+"selected_prior_year","raleigh",2025-02-04,23.55,11.25,12.3,1,"heat:20261208T165515Z-file2b6ffcc135/result/selected_prior_year/raleigh","heat:20261208T165515Z-file2b6ffcc135/metric/selected_prior_year"

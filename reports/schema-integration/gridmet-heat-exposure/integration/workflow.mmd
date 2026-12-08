@@ -1,0 +1,34 @@
+flowchart TB
+ subgraph B[1 Build and pin — developer stage]
+  Y[Shared LinkML YAML + additive heat exposure models] --> G[LinkML compiler]
+  G --> J[Request and publication JSON Schemas]
+  C[Unchanged pinned producer gridMET catalog + matching schema] --> P[Pinned native R / SQL / DDL / profile / catalog bundle]
+  J --> P
+  H[Human scientific / model / version review — pending] -. governs .-> P
+ end
+ subgraph U[2 Request and sources — automatic runtime safeguards]
+  R[User request JSON + sites CSV + cache configuration] --> I[Request schema / sites / reference / calendar checks]
+  I --> X[Cache coverage and SHA256 preflight]
+  X --> A[Ordinary Amadeus process_gridmet and calculate_gridmet]
+  X --> N[Historical cached grid decoding — units / packing / coverage / finite values]
+ end
+ P --> I
+ subgraph V[3 Post-calculation enforcement]
+  A --> M[DuckDB SQL: selected-year / historical mean / P90-P95]
+  N --> M
+  M --> S[Populated schema instance]
+  S --> F[JSON Schema + asset identities + semantic SQL rules]
+ end
+ E[External recorder brackets actual operations; no invented past downloads] -. links events and assets .-> A
+ E -.-> N
+ E -.-> M
+ subgraph D[4 Storage and guarded query]
+  F --> T[11 typed Parquet collections]
+  T --> K[Full readback / load / SQL / checkpoint / reopen / SQL]
+  K --> Q[Owned manifest + technical acceptance + read-only guarded queries]
+ end
+ I -->|invalid| Z[Reject: nonzero exit; no acceptance]
+ X -->|unavailable or changed| Z
+ F -->|invalid| Z
+ K -->|mismatch| Z
+ Q --> O[Human adoption decision still pending]

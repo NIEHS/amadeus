@@ -1,0 +1,101 @@
+id: https://w3id.org/niehs/amadeus/prototype/historical-temperature
+name: historical-temperature-proposal
+version: 0.2.0-prototype
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ht: https://w3id.org/niehs/amadeus/prototype/historical-temperature/
+default_prefix: ht
+default_range: string
+imports:
+- linkml:types
+- amadeus_base
+classes:
+  HistoricalTemperatureDefinition:
+    tree_root: true
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      definition_note:
+        range: string
+        required: true
+      canonical_variable:
+        range: CanonicalVariable
+        required: true
+      product_variable:
+        range: ProductVariable
+        required: true
+      reference_kind:
+        range: ReferenceKind
+        required: true
+      reference_aggregation:
+        range: Aggregation
+        required: true
+      temperature_statistic:
+        range: Statistic
+        required: true
+      normalized_input_unit:
+        range: InputUnit
+        required: true
+      difference_unit_ucum:
+        range: DeltaUnit
+        required: true
+      missingness_policy:
+        range: Missingness
+        required: true
+      leap_day_policy:
+        range: LeapPolicy
+        required: true
+      scientific_review_status:
+        range: Review
+        required: true
+      requested_sites:
+        range: string
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      target_date:
+        range: date
+        required: true
+      baseline_years:
+        range: integer
+        required: false
+        multivalued: true
+        minimum_cardinality: 2
+      reference_year:
+        range: integer
+        required: false
+      day_start_utc:
+        range: string
+        required: true
+        pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$
+enums:
+  ReferenceKind:
+    permissible_values:
+      selected_prior_year: {}
+      historical_average: {}
+  Aggregation:
+    permissible_values:
+      none: {}
+      arithmetic_mean: {}
+  Statistic:
+    permissible_values:
+      daily_maximum: {}
+      daily_minimum: {}
+  InputUnit:
+    permissible_values:
+      K: {}
+      Cel: {}
+  DeltaUnit:
+    permissible_values:
+      K: {}
+  Missingness:
+    permissible_values:
+      reject_incomplete: {}
+  LeapPolicy:
+    permissible_values:
+      reject_february_29: {}
+  Review:
+    permissible_values:
+      pending: {}

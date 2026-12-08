@@ -1,0 +1,9 @@
+{
+  "structural": true,
+  "semantic_sql": true,
+  "recording": "Actual new operations; no legacy event reconstruction",
+  "metric_selection": [
+    "selected_prior_year",
+    "historical_average"
+  ]
+}

@@ -1,0 +1,6 @@
+# Preserve this addition's developer build/test commands despite the root tools/ rule.
+!tools/
+!tools/**
+__pycache__/
+/reports/
+/outputs/

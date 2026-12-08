@@ -1,0 +1,1 @@
+SELECT d.reference_kind,r.site_id,t.date,t.value-273.15 AS target_celsius,r.reference_temperature-273.15 AS reference_celsius,r.value AS difference_celsius,r.reference_count,r.id,r.producer_event FROM Temperature_results r JOIN Temperature_definitions d ON d.id=r.definition JOIN Temperature_observations t ON t.id=r.target_observation ORDER BY d.reference_kind,r.site_id;

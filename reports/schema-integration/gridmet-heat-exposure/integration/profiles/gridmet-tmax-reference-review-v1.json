@@ -1,0 +1,22 @@
+{
+  "id": "gridmet-tmax-reference-review-v1",
+  "version": "0.1.0-review",
+  "variable": "tmmx",
+  "product_variable": "amadeus:pvar/gridmet.tmmx",
+  "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+  "statistic": "daily_maximum",
+  "input_unit": "K",
+  "difference_unit": "K",
+  "baseline_start_year": 1991,
+  "baseline_end_year": 2020,
+  "window_half_width_days": 15,
+  "probabilities": [
+    0.9,
+    0.95
+  ],
+  "quantile_method": "continuous_linear_type7",
+  "comparison_operator": "greater_than_or_equal",
+  "day_start_utc": "07:00:00Z",
+  "missingness_policy": "reject_incomplete",
+  "scientific_review_status": "pending"
+}

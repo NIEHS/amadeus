@@ -1,0 +1,254 @@
+id: https://w3id.org/niehs/amadeus/prototype/temperature-storage
+name: temperature-storage-review
+version: 0.1.0-storage-prototype
+description: Additive producer-review module. Imports the maintained shared model
+  and temperature definition; does not rewrite producer/native catalog variables.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ts: https://w3id.org/niehs/amadeus/prototype/temperature-storage/
+default_prefix: ts
+default_range: string
+imports:
+- linkml:types
+- historical_temperature
+classes:
+  TemperaturePublication:
+    tree_root: true
+    description: Technical review publication. Scientific approval and parent release
+      availability are separate gates.
+    attributes:
+      schema_version:
+        range: string
+        required: true
+      scientific_review_status:
+        range: PendingScientificReview
+        required: true
+      catalog_context:
+        range: TemperatureCatalogContext
+        required: true
+        inlined: true
+      definitions:
+        range: HistoricalTemperatureDefinition
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      requests:
+        range: TemperatureReferenceRequest
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      observations:
+        range: TemperatureObservation
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      results:
+        range: TemperatureResult
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      reference_members:
+        range: TemperatureReferenceMember
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      events:
+        range: TemperatureExecutionEvent
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      assets:
+        range: TemperatureEvidenceAsset
+        required: true
+        multivalued: true
+        inlined_as_list: true
+  TemperatureCatalogContext:
+    attributes:
+      instance_file:
+        range: string
+        required: true
+      instance_sha256:
+        range: Sha256
+        required: true
+      schema_file:
+        range: string
+        required: true
+      schema_sha256:
+        range: Sha256
+        required: true
+      database_sha256:
+        range: Sha256
+        required: true
+      runtime_bundle_complete:
+        range: boolean
+        required: true
+      original_publication_complete:
+        range: boolean
+        required: true
+  TemperatureReferenceRequest:
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      definition:
+        range: HistoricalTemperatureDefinition
+        required: true
+      target_date:
+        range: date
+        required: true
+      sites:
+        range: string
+        required: true
+        multivalued: true
+      selected_years:
+        range: integer
+        required: true
+        multivalued: true
+      scope:
+        range: string
+        required: true
+  TemperatureObservation:
+    description: Temperature observed in ordinary Amadeus output or a hash-verified
+      provider subset. No claim of personal heat exposure.
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      site_id:
+        range: string
+        required: true
+      lon:
+        range: double
+        required: true
+      lat:
+        range: double
+        required: true
+      date:
+        range: date
+        required: true
+      valid_time_start:
+        range: datetime
+        required: true
+      valid_time_end:
+        range: datetime
+        required: true
+      product_variable:
+        range: ProductVariable
+        required: true
+      canonical_variable:
+        range: CanonicalVariable
+        required: true
+      statistic:
+        range: Statistic
+        required: true
+      unit:
+        range: InputUnit
+        required: true
+      value:
+        range: double
+        required: true
+      extraction_method:
+        range: string
+        required: true
+      source_asset:
+        range: TemperatureEvidenceAsset
+        required: true
+      producer_event:
+        range: TemperatureExecutionEvent
+        required: true
+  TemperatureResult:
+    description: A temperature difference, not an absolute temperature or a health-risk
+      classification.
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      definition:
+        range: HistoricalTemperatureDefinition
+        required: true
+      request:
+        range: TemperatureReferenceRequest
+        required: true
+      site_id:
+        range: string
+        required: true
+      target_observation:
+        range: TemperatureObservation
+        required: true
+      reference_temperature:
+        range: double
+        required: true
+      reference_count:
+        range: integer
+        required: true
+        minimum_value: 1
+      value:
+        range: double
+        required: true
+      difference_unit_ucum:
+        range: DeltaUnit
+        required: true
+      producer_event:
+        range: TemperatureExecutionEvent
+        required: true
+      output_asset:
+        range: TemperatureEvidenceAsset
+        required: true
+  TemperatureReferenceMember:
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      result:
+        range: TemperatureResult
+        required: true
+      observation:
+        range: TemperatureObservation
+        required: true
+  TemperatureExecutionEvent:
+    is_a: ToolRun
+    description: Observed execution bracket. run_role=calculate covers the explicitly
+      identified pipeline/query; no synthetic historical events.
+    attributes:
+      implementation_sha256:
+        range: Sha256
+        required: true
+      capture_scope:
+        range: string
+        required: true
+      started_utc:
+        range: datetime
+        required: true
+      finished_utc:
+        range: datetime
+        required: true
+  TemperatureEvidenceAsset:
+    is_a: Asset
+    description: Reuses source identity/materialization concepts. Evidence can be
+      a retained file or an explicitly external cached annual source.
+    attributes:
+      evidence_kind:
+        range: string
+        required: true
+      path_scope:
+        range: EvidencePathScope
+        required: true
+    slot_usage:
+      local_path:
+        required: true
+      sha256:
+        required: true
+      size_bytes:
+        required: true
+enums:
+  PendingScientificReview:
+    permissible_values:
+      pending: {}
+  EvidencePathScope:
+    permissible_values:
+      publication_relative: {}
+      external_cached_source: {}

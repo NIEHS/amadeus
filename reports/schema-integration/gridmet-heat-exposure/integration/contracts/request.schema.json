@@ -1,0 +1,101 @@
+{
+    "$defs": {
+        "HeatExposureRequest": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "metrics": {
+                    "items": {
+                        "$ref": "#/$defs/HeatMetric"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "profile": {
+                    "$ref": "#/$defs/HeatProfile"
+                },
+                "reference_year": {
+                    "minimum": 1979,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "sites_csv": {
+                    "type": "string"
+                },
+                "target_date": {
+                    "format": "date",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "profile",
+                "target_date",
+                "sites_csv",
+                "metrics"
+            ],
+            "title": "HeatExposureRequest",
+            "type": "object"
+        },
+        "HeatMetric": {
+            "description": "",
+            "enum": [
+                "selected_prior_year",
+                "historical_average",
+                "percentile"
+            ],
+            "title": "HeatMetric",
+            "type": "string"
+        },
+        "HeatProfile": {
+            "description": "",
+            "enum": [
+                "gridmet-tmax-reference-review-v1"
+            ],
+            "title": "HeatProfile",
+            "type": "string"
+        }
+    },
+    "$id": "https://w3id.org/niehs/amadeus/prototype/heat-request",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "metrics": {
+            "items": {
+                "$ref": "#/$defs/HeatMetric"
+            },
+            "minItems": 1,
+            "type": "array"
+        },
+        "profile": {
+            "$ref": "#/$defs/HeatProfile"
+        },
+        "reference_year": {
+            "minimum": 1979,
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "sites_csv": {
+            "type": "string"
+        },
+        "target_date": {
+            "format": "date",
+            "type": "string"
+        }
+    },
+    "required": [
+        "profile",
+        "target_date",
+        "sites_csv",
+        "metrics"
+    ],
+    "title": "heat-exposure-request",
+    "type": "object",
+    "version": "0.1.0-review"
+}
+

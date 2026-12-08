@@ -1,0 +1,13 @@
+Decision,Proposed choice,Status,Reviewer,Date,Decision notes
+Heat exposure interpretation,Ambient temperature covariates rather than clinical or personal exposure classification,pending,,,
+Variable and statistic,gridMET tmmx daily maximum,pending,,,
+Comparison reference,Same calendar date in chosen previous year,pending,,,
+Historical average,Same calendar date in 1991–2020,pending,,,
+Percentile distribution,1991–2020 pooled calendar window of 15 days either side,pending,,,
+Quantile and inclusivity,Continuous type 7 and greater-than-or-equal,pending,,,
+Primary and sensitivity,95th proposed primary and 90th sensitivity,pending,,,
+Time and unit authority,Nominal fixed 07UTC day and decoded native Kelvin,pending,,,
+Missingness and calendar,Reject incomplete nonfinite cross-year or leap-day percentile windows,pending,,,
+Model and version governance,Additive derived model and explicit compatible bundle identities,pending,,,
+Producer catalog integration,Native variables unchanged; modeled derived-capability reference to be agreed,pending,,,
+Supported deployment,Native R cache-only request interface and observed package environment,pending,,,

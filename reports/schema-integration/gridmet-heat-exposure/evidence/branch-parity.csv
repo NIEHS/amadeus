@@ -1,0 +1,9 @@
+metric,site_id,date,probability,max_absolute_difference,same_flag,passed
+historical_average,denver,2025-02-05,NA,0.0,True,True
+historical_average,raleigh,2025-02-05,NA,0.0,True,True
+selected_prior_year,denver,2025-02-05,NA,0.0,True,True
+selected_prior_year,raleigh,2025-02-05,NA,0.0,True,True
+percentile,denver,2025-02-05,0.9,0.0,True,True
+percentile,denver,2025-02-05,0.95,0.0,True,True
+percentile,raleigh,2025-02-05,0.9,0.0,True,True
+percentile,raleigh,2025-02-05,0.95,0.0,True,True

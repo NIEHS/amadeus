@@ -1,0 +1,5 @@
+"id","expected","actual","passed"
+"heat:20261208T165517Z-file2b13edf1d1/percentile/denver/0.9",289.9,289.9,TRUE
+"heat:20261208T165517Z-file2b13edf1d1/percentile/denver/0.95",291.655,291.655,TRUE
+"heat:20261208T165517Z-file2b13edf1d1/percentile/raleigh/0.9",293,293,TRUE
+"heat:20261208T165517Z-file2b13edf1d1/percentile/raleigh/0.95",295.055,295.055,TRUE

@@ -1,0 +1,1 @@
+SELECT s.id reference_set,s.site_id,o.date,o.value,o.unit,a.sha256 source_sha256,o.producer_event FROM Temperature_percentile_reference_sets s JOIN Temperature_percentile_reference_members m ON m.reference_set=s.id JOIN Temperature_observations o ON o.id=m.observation JOIN Temperature_assets a ON a.id=o.source_asset ORDER BY s.site_id,o.date;

@@ -1,0 +1,10 @@
+{
+  "package_integrity_and_consistency_passed": true,
+  "tracked_review_files": 39,
+  "catalog_bindings": 48,
+  "consumer_rows": 16,
+  "instance_values": 96,
+  "science_or_SQL_rerun": false,
+  "production_approved": false,
+  "failures": []
+}

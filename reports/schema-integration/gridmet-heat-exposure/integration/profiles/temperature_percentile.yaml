@@ -1,0 +1,186 @@
+id: https://w3id.org/niehs/amadeus/prototype/temperature-percentile
+name: temperature-percentile-review
+version: 0.1.0-percentile-prototype
+description: "Bounded 1991\u20132020 calendar-window demonstration, pending scientific\
+  \ approval."
+prefixes:
+  linkml: https://w3id.org/linkml/
+  pct: https://w3id.org/niehs/amadeus/prototype/temperature-percentile/
+default_prefix: pct
+default_range: string
+imports:
+- linkml:types
+- temperature_storage
+classes:
+  TemperaturePercentilePublication:
+    is_a: TemperaturePublication
+    tree_root: true
+    attributes:
+      percentile_definitions:
+        range: TemperaturePercentileDefinition
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      percentile_reference_sets:
+        range: TemperaturePercentileReferenceSet
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      percentile_reference_members:
+        range: TemperaturePercentileReferenceMember
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      percentile_results:
+        range: TemperaturePercentileResult
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      percentile_parent_manifest_sha256:
+        range: Sha256
+        required: true
+  TemperaturePercentileDefinition:
+    description: A concrete seasonal percentile analysis definition; not an official
+      TX90p or health-warning threshold.
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      target_date:
+        range: date
+        required: true
+      sites:
+        range: string
+        required: true
+        multivalued: true
+      product_variable:
+        range: ProductVariable
+        required: true
+      canonical_variable:
+        range: CanonicalVariable
+        required: true
+      statistic:
+        range: Statistic
+        required: true
+      input_unit:
+        range: InputUnit
+        required: true
+      baseline_start_year:
+        range: integer
+        required: true
+      baseline_end_year:
+        range: integer
+        required: true
+      window_half_width_days:
+        range: integer
+        required: true
+        minimum_value: 0
+      probabilities:
+        range: double
+        required: true
+        multivalued: true
+      quantile_method:
+        range: QuantileMethod
+        required: true
+      comparison_operator:
+        range: ThresholdOperator
+        required: true
+      reference_distribution:
+        range: CalendarWindowDistribution
+        required: true
+      missingness_policy:
+        range: MissingnessPolicy
+        required: true
+      day_start_utc:
+        range: string
+        required: true
+      leap_day_policy:
+        range: string
+        required: true
+      year_boundary_policy:
+        range: string
+        required: true
+      scientific_review_status:
+        range: PendingScientificReview
+        required: true
+  TemperaturePercentileReferenceSet:
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      definition:
+        range: TemperaturePercentileDefinition
+        required: true
+      site_id:
+        range: string
+        required: true
+      observation_count:
+        range: integer
+        required: true
+        minimum_value: 1
+      reference_year_count:
+        range: integer
+        required: true
+        minimum_value: 1
+  TemperaturePercentileReferenceMember:
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      reference_set:
+        range: TemperaturePercentileReferenceSet
+        required: true
+      observation:
+        range: TemperatureObservation
+        required: true
+  TemperaturePercentileResult:
+    attributes:
+      id:
+        range: string
+        required: true
+        identifier: true
+      definition:
+        range: TemperaturePercentileDefinition
+        required: true
+      reference_set:
+        range: TemperaturePercentileReferenceSet
+        required: true
+      target_observation:
+        range: TemperatureObservation
+        required: true
+      probability:
+        range: double
+        required: true
+        minimum_value: 0
+        maximum_value: 1
+      threshold_temperature:
+        range: double
+        required: true
+      threshold_unit:
+        range: InputUnit
+        required: true
+      meets_or_exceeds:
+        range: boolean
+        required: true
+      producer_event:
+        range: TemperatureExecutionEvent
+        required: true
+      output_asset:
+        range: TemperatureEvidenceAsset
+        required: true
+enums:
+  QuantileMethod:
+    permissible_values:
+      continuous_linear_type7: {}
+  ThresholdOperator:
+    permissible_values:
+      greater_than_or_equal: {}
+  CalendarWindowDistribution:
+    permissible_values:
+      pooled_calendar_window: {}
+  MissingnessPolicy:
+    permissible_values:
+      reject_incomplete: {}

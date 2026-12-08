@@ -1,0 +1,41 @@
+id: https://w3id.org/niehs/amadeus/prototype/heat-request
+name: heat-exposure-request
+version: 0.1.0-review
+prefixes:
+  linkml: https://w3id.org/linkml/
+  heat: https://w3id.org/niehs/amadeus/prototype/heat-request/
+default_prefix: heat
+default_range: string
+imports:
+- linkml:types
+classes:
+  HeatExposureRequest:
+    tree_root: true
+    attributes:
+      profile:
+        range: HeatProfile
+        required: true
+      target_date:
+        range: date
+        required: true
+      sites_csv:
+        range: string
+        required: true
+      metrics:
+        range: HeatMetric
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      reference_year:
+        range: integer
+        required: false
+        minimum_value: 1979
+enums:
+  HeatProfile:
+    permissible_values:
+      gridmet-tmax-reference-review-v1: {}
+  HeatMetric:
+    permissible_values:
+      selected_prior_year: {}
+      historical_average: {}
+      percentile: {}

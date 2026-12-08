@@ -1,0 +1,3 @@
+"site_id","date","probability","target_celsius","threshold_celsius","meets_or_exceeds","reference_observations","reference_year_count","id","producer_event"
+"denver",2025-02-05,0.9,24.95,16.75,TRUE,930,30,"heat:20261208T165515Z-file2b6af5ae7a/percentile/denver/0.9","heat:20261208T165515Z-file2b6af5ae7a/metric/percentile"
+"denver",2025-02-05,0.95,24.95,18.505,TRUE,930,30,"heat:20261208T165515Z-file2b6af5ae7a/percentile/denver/0.95","heat:20261208T165515Z-file2b6af5ae7a/metric/percentile"

@@ -1,0 +1,10 @@
+test,expected,exit_code,passed
+unknown_metric,REQUEST_INVALID,1,True
+duplicate_metric,METRIC_SELECTION_INVALID,1,True
+missing_reference_year,REFERENCE_YEAR_REQUIRED_OR_INVALID,1,True
+unused_reference_year,REFERENCE_YEAR_NOT_USED,1,True
+leap_day,UNSUPPORTED_LEAP_DAY,1,True
+unavailable_year,CACHE_COVERAGE_MISSING,1,True
+duplicate_sites,SITES_INVALID,1,True
+changed_source_identity,SOURCE_HASH_MISMATCH,1,True
+changed_runtime,RUNTIME_CONTRACT_DRIFT,1,True
