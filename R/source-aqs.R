@@ -7,14 +7,20 @@
 ################################################################################
 #' Download air quality data
 #' @description
-#' The \code{download_aqs()} function accesses and downloads Air Quality
-#' System (AQS) data from the U.S. Environmental Protection Agency's (EPA)
-#' Pre-Generated Data Files.
+#' The \code{download_aqs()} function accesses and downloads daily, hourly,
+#' or annual Air Quality System (AQS) data from the U.S. Environmental
+#' Protection Agency's (EPA) Pre-Generated Data Files.
 #' @note AQS data does not require authentication.
 #' AQS measurements are generally intended for use as dependent variables, so
 #' the package supports download and processing for AQS but does not expose
 #' AQS through `calculate_covariates()`.
-#' @details Common AQS parameter codes include:
+#' @details Daily and hourly downloads contain data for the selected
+#' `parameter_code`. Annual downloads use the
+#' `annual_conc_by_monitor_<year>.zip` archives, which contain annual
+#' concentration summaries by monitor for all AQS parameters;
+#' `parameter_code` is ignored when selecting annual archives.
+#'
+#' Common AQS parameter codes include:
 #' * `88101` — PM2.5 - Local Conditions
 #' * `88502` — Acceptable PM2.5 AQI & Speciation Mass
 #' * `81102` — PM10 Total 0-10um STP
@@ -29,9 +35,11 @@
 #' Downloaded and existing archives are extracted into the shared `data_files/`
 #' directory. The CSV layout is then normalized, followed by optional archive
 #' removal and hashing of the resulting data directory.
-#' @param parameter_code integer(1). EPA pollutant parameter code. See
-#'   Details for a short list of common codes.
-#' @param resolution_temporal character(1). "daily" or "hourly".
+#' @param parameter_code integer(1). EPA pollutant parameter code for daily
+#'   or hourly downloads. Ignored for annual archive selection because annual
+#'   files include all parameters. See Details for a short list of common codes.
+#' @param resolution_temporal character(1). One of `"daily"`, `"hourly"`, or
+#'   `"annual"`. Default is `"daily"`.
 #' @param year integer(1 or more). One year, two endpoints, or a non-empty
 #'   vector of years. Every year from the minimum through the maximum is
 #'   requested, including gaps: `c(2018, 2023)` requests `2018:2023`.
@@ -78,6 +86,14 @@
 #'   directory_to_save = tempdir(),
 #'   acknowledgement = TRUE
 #' )
+#'
+#' # Download annual concentration summaries for all AQS parameters.
+#' download_aqs(
+#'   resolution_temporal = "annual",
+#'   year = 2023,
+#'   directory_to_save = tempdir(),
+#'   acknowledgement = TRUE
+#' )
 #' }
 #' @export
 download_aqs <- function(
@@ -113,7 +129,7 @@ download_aqs <- function(
   # ----------------------------------------------------------------------------
   # Check source-specific arguments.
   checkmate::assert_int(parameter_code, lower = 1L)
-  checkmate::assert_choice(resolution_temporal, c("daily", "hourly"))
+  checkmate::assert_choice(resolution_temporal, c("daily", "hourly", "annual"))
   # ----------------------------------------------------------------------------
   # Check `years` and generate sequence.
   int_years <- sequence_years(year)
@@ -124,12 +140,18 @@ download_aqs <- function(
   chr_dir_to_save <- chr_directories[2]
   # ----------------------------------------------------------------------------
   # Generate download URLs.
+  chr_filemid <- if (resolution_temporal == "annual") {
+    message(
+      "Annual data contains all AQS parameters; `parameter_code`` is ignored."
+    )
+    "annual_conc_by_monitor"
+  } else {
+    paste0(resolution_temporal, "_", parameter_code)
+  }
   chr_urls <- sprintf(
     paste(
       "https://aqs.epa.gov/aqsweb/airdata/",
-      resolution_temporal,
-      "_",
-      parameter_code,
+      chr_filemid,
       "_%d.zip",
       sep = ""
     ),
@@ -141,9 +163,7 @@ download_aqs <- function(
     paste(
       chr_dir_to_download,
       "aqs_",
-      resolution_temporal,
-      "_",
-      parameter_code,
+      chr_filemid,
       "_%d.zip",
       sep = ""
     ),
@@ -373,7 +393,7 @@ process_aqs <- function(
   data_field = "Arithmetic.Mean",
   return_format = c("terra", "sf", "data.table"),
   extent = NULL,
-  resolution_temporal = c("daily", "hourly"),
+  resolution_temporal = c("daily", "hourly", "annual"),
   tz = c("local", "gmt"),
   ...
 ) {
