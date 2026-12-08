@@ -18,35 +18,57 @@ calculate_gmted(
 \arguments{
 \item{from}{SpatRaster(1). Output from \code{process_gmted()}.}
 
-\item{locs}{data.frame. character to file path, SpatVector, or sf object.}
+\item{locs}{data.frame, SpatVector, or sf. Extraction locations containing
+\code{locs_id}. Data frames require \code{lon} and \code{lat} columns in EPSG:4326.}
 
-\item{locs_id}{character(1). Column within \code{locations} CSV file
-containing identifier for each unique coordinate location.}
+\item{locs_id}{character(1). Name of the location identifier column in
+\code{locs}.}
 
-\item{radius}{integer(1). Circular buffer distance around site locations.
-(Default = 0).}
+\item{radius}{numeric(1). Non-negative buffer distance, default 0. Distances
+are in metres for longitude/latitude rasters and map units for projected
+rasters, after locations are transformed to the CRS of \code{from}.}
 
-\item{fun}{character(1). Function used to summarize multiple raster cells
-within sites location buffer (Default = \code{mean}).}
+\item{fun}{character(1). Spatial summary operation, default \code{"mean"}.
+With weights, \code{"mean"} and \code{"sum"} use their weighted equivalents.
+Unweighted, unbuffered points return cell values directly.}
 
 \item{weights}{\code{NULL}, \code{SpatRaster}, polygon \code{SpatVector}/\code{sf}, or file
 path. Optional weights raster for weighted extraction. If \code{NULL}
 (default), unweighted extraction is performed.}
 
-\item{geom}{FALSE/"sf"/"terra".. Should the function return with geometry?
-Default is \code{FALSE}, options with geometry are "sf" or "terra". The
-coordinate reference system of the \code{sf} or \code{SpatVector} is that of \code{from.}}
+\item{geom}{FALSE or character(1). \code{FALSE} (default) returns a data.frame;
+\code{"sf"} or \code{"terra"} retains the prepared, optionally buffered geometry in
+the coordinate reference system of \code{from}.}
 
 \item{...}{Placeholders}
 }
 \value{
-a data.frame or SpatVector object
+A data.frame containing the location identifier and a numeric
+elevation covariate, or an sf or SpatVector object when requested by
+\code{geom}. No time column is returned.
 }
 \description{
-Extract elevation values at point locations. Returns a \code{data.frame}
-object containing \code{locs_id}, year of release, and elevation variable.
+Extract timeless elevation covariates at point or polygon locations.
+Results contain \code{locs_id} and the elevation variable, with geometry
+when requested. No \code{time} column is generated.
 Elevation variable column name follows the pattern
-\code{gmted_<radius>} (for example, \code{gmted_0} or \code{gmted_100}).
+\code{<statistic><resolution>_<radius>}, retaining the statistic and
+resolution codes from the processed raster. For example, \code{be75_0}
+identifies breakline emphasis at 7.5 arc-seconds without a buffer, and
+\code{ds30_1000} identifies systematic subsampling at 30 arc-seconds with
+a 1,000 m buffer.
+}
+\details{
+Statistic codes are \code{be} (breakline emphasis), \code{ds} (systematic subsample),
+\code{md} (median), \code{mi} (minimum), \code{mn} (mean), \code{mx} (maximum), and \code{sd}
+(standard deviation). Resolution codes \code{75}, \code{15}, and \code{30} represent
+7.5, 15, and 30 arc-seconds, respectively. The final suffix is the buffer
+radius in the units described above. These column names are retained for
+data.frame, sf, and SpatVector outputs.
+
+The 2010 release year remains in the processed raster's layer name and
+metadata. It is not an observation time and is not included in calculated
+covariates. Results can be joined by the location identifier alone.
 }
 \examples{
 ## NOTE: Example is wrapped in `\dontrun{}` as function requires a large

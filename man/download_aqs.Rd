@@ -21,10 +21,12 @@ download_aqs(
 )
 }
 \arguments{
-\item{parameter_code}{integer(1). EPA pollutant parameter code. See
-Details for a short list of common codes.}
+\item{parameter_code}{integer(1). EPA pollutant parameter code for daily
+or hourly downloads. Ignored for annual archive selection because annual
+files include all parameters. See Details for a short list of common codes.}
 
-\item{resolution_temporal}{character(1). "daily" or "hourly".}
+\item{resolution_temporal}{character(1). One of \code{"daily"}, \code{"hourly"}, or
+\code{"annual"}. Default is \code{"daily"}.}
 
 \item{year}{integer(1 or more). One year, two endpoints, or a non-empty
 vector of years. Every year from the minimum through the maximum is
@@ -69,11 +71,17 @@ every file was skipped. With \code{download = TRUE} and \code{hash = TRUE}, a vi
 character scalar containing the combined MD5 hash of \verb{data_files/}.
 }
 \description{
-The \code{download_aqs()} function accesses and downloads Air Quality
-System (AQS) data from the U.S. Environmental Protection Agency's (EPA)
-Pre-Generated Data Files.
+The \code{download_aqs()} function accesses and downloads daily, hourly,
+or annual Air Quality System (AQS) data from the U.S. Environmental
+Protection Agency's (EPA) Pre-Generated Data Files.
 }
 \details{
+Daily and hourly downloads contain data for the selected
+\code{parameter_code}. Annual downloads use the
+\verb{annual_conc_by_monitor_<year>.zip} archives, which contain annual
+concentration summaries by monitor for all AQS parameters;
+\code{parameter_code} is ignored when selecting annual archives.
+
 Common AQS parameter codes include:
 \itemize{
 \item \code{88101} — PM2.5 - Local Conditions
@@ -103,6 +111,14 @@ AQS through \code{calculate_covariates()}.
 download_aqs(
   parameter_code = 88101,
   resolution_temporal = "daily",
+  year = 2023,
+  directory_to_save = tempdir(),
+  acknowledgement = TRUE
+)
+
+# Download annual concentration summaries for all AQS parameters.
+download_aqs(
+  resolution_temporal = "annual",
   year = 2023,
   directory_to_save = tempdir(),
   acknowledgement = TRUE

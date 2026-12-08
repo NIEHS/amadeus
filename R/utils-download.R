@@ -797,7 +797,7 @@ download_run_method <- function(
   )
   # ----------------------------------------------------------------------------
   # Report the download totals.
-  amadeus:::download_report(list_summary)
+  download_report(list_summary)
   # ----------------------------------------------------------------------------
   # Return the counts and failed file details invisibly.
   invisible(list_summary)

@@ -7,14 +7,20 @@
 ################################################################################
 #' Download air quality data
 #' @description
-#' The \code{download_aqs()} function accesses and downloads Air Quality
-#' System (AQS) data from the U.S. Environmental Protection Agency's (EPA)
-#' Pre-Generated Data Files.
+#' The \code{download_aqs()} function accesses and downloads daily, hourly,
+#' or annual Air Quality System (AQS) data from the U.S. Environmental
+#' Protection Agency's (EPA) Pre-Generated Data Files.
 #' @note AQS data does not require authentication.
 #' AQS measurements are generally intended for use as dependent variables, so
 #' the package supports download and processing for AQS but does not expose
 #' AQS through `calculate_covariates()`.
-#' @details Common AQS parameter codes include:
+#' @details Daily and hourly downloads contain data for the selected
+#' `parameter_code`. Annual downloads use the
+#' `annual_conc_by_monitor_<year>.zip` archives, which contain annual
+#' concentration summaries by monitor for all AQS parameters;
+#' `parameter_code` is ignored when selecting annual archives.
+#'
+#' Common AQS parameter codes include:
 #' * `88101` — PM2.5 - Local Conditions
 #' * `88502` — Acceptable PM2.5 AQI & Speciation Mass
 #' * `81102` — PM10 Total 0-10um STP
@@ -29,9 +35,11 @@
 #' Downloaded and existing archives are extracted into the shared `data_files/`
 #' directory. The CSV layout is then normalized, followed by optional archive
 #' removal and hashing of the resulting data directory.
-#' @param parameter_code integer(1). EPA pollutant parameter code. See
-#'   Details for a short list of common codes.
-#' @param resolution_temporal character(1). "daily" or "hourly".
+#' @param parameter_code integer(1). EPA pollutant parameter code for daily
+#'   or hourly downloads. Ignored for annual archive selection because annual
+#'   files include all parameters. See Details for a short list of common codes.
+#' @param resolution_temporal character(1). One of `"daily"`, `"hourly"`, or
+#'   `"annual"`. Default is `"daily"`.
 #' @param year integer(1 or more). One year, two endpoints, or a non-empty
 #'   vector of years. Every year from the minimum through the maximum is
 #'   requested, including gaps: `c(2018, 2023)` requests `2018:2023`.
@@ -78,6 +86,14 @@
 #'   directory_to_save = tempdir(),
 #'   acknowledgement = TRUE
 #' )
+#'
+#' # Download annual concentration summaries for all AQS parameters.
+#' download_aqs(
+#'   resolution_temporal = "annual",
+#'   year = 2023,
+#'   directory_to_save = tempdir(),
+#'   acknowledgement = TRUE
+#' )
 #' }
 #' @export
 download_aqs <- function(
@@ -113,7 +129,7 @@ download_aqs <- function(
   # ----------------------------------------------------------------------------
   # Check source-specific arguments.
   checkmate::assert_int(parameter_code, lower = 1L)
-  checkmate::assert_choice(resolution_temporal, c("daily", "hourly"))
+  checkmate::assert_choice(resolution_temporal, c("daily", "hourly", "annual"))
   # ----------------------------------------------------------------------------
   # Check `years` and generate sequence.
   int_years <- sequence_years(year)
@@ -124,12 +140,18 @@ download_aqs <- function(
   chr_dir_to_save <- chr_directories[2]
   # ----------------------------------------------------------------------------
   # Generate download URLs.
+  chr_filemid <- if (resolution_temporal == "annual") {
+    message(
+      "Annual data contains all AQS parameters; `parameter_code`` is ignored."
+    )
+    "annual_conc_by_monitor"
+  } else {
+    paste0(resolution_temporal, "_", parameter_code)
+  }
   chr_urls <- sprintf(
     paste(
       "https://aqs.epa.gov/aqsweb/airdata/",
-      resolution_temporal,
-      "_",
-      parameter_code,
+      chr_filemid,
       "_%d.zip",
       sep = ""
     ),
@@ -141,9 +163,7 @@ download_aqs <- function(
     paste(
       chr_dir_to_download,
       "aqs_",
-      resolution_temporal,
-      "_",
-      parameter_code,
+      chr_filemid,
       "_%d.zip",
       sep = ""
     ),
@@ -272,48 +292,112 @@ download_normalize_aqs_unzip <- function(
 # {process} tier
 ################################################################################
 # nolint start
-#' Process U.S. EPA AQS daily CSV data
+#' Process U.S. EPA AQS daily, hourly, or annual CSV data
 #' @description
-#' The \code{process_aqs()} function cleans and imports raw air quality
-#' monitoring sites from pre-generated daily CSV files, returning a single
-#' `SpatVector` or `sf` object.
-#' `date` is used to filter the raw data read from csv files.
-#' Filtered rows are then processed according to `mode` argument.
-#' Some sites report multiple measurements per day with and without
-#' [exceptional events](https://www.epa.gov/sites/default/files/2016-10/documents/exceptional_events.pdf)
-#' the internal procedure of this function keeps "Included" if there
-#' are multiple event types per site-time.
-#' @param path character(1). Directory path to daily measurement data.
-#' @param date character(1 or 2). Date (1) or start and end dates (2).
-#'  Should be in `"YYYY-MM-DD"` format and sorted.
-#' @param mode character(1). One of
-#'   * "date-location" (all dates * all locations)
-#'   * "available-data" (date-location pairs with available data)
-#'   * "location" (unique locations).
-#' @param data_field character(1). Data field to extract.
-#' @param return_format character(1). `"terra"` or `"sf"` or `"data.table"`.
-#' @param resolution_temporal character(1). Daily or hourly data, must match
-#' `resolution_temporal` argument passed to `amadeus::download_aqs`
-#' @param tz character(1). "local" or "gmt" for time zone associated with hourly data.
-#' @param extent numeric(4). Spatial extent of the resulting object.
-#'   The order should be `c(xmin, xmax, ymin, ymax)`.
-#'   The coordinate system should be WGS84 (EPSG:4326).
-#' @param ... Placeholders.
+#' Import pre-generated daily, hourly, or annual AQS CSV files, filter records
+#' by time and optionally parameter, and return measurement records or
+#' extraction locations. Spatial outputs and coordinate columns use WGS84
+#' (EPSG:4326).
+#' @param path character. One directory containing CSV files, or one or more
+#'   CSV file paths. Directory searches are not recursive. Each file is checked
+#'   for the AQS columns required by the selected temporal resolution, mode,
+#'   and `data_field` before files are combined.
+#' @param date character(1 or 2). A single date or inclusive range endpoints
+#'   in `"YYYY-MM-DD"` format. Endpoints may be supplied in either order.
+#'   Daily and hourly filtering uses the date column selected by `tz`.
+#'   Annual filtering uses `Year` and includes every calendar year covered by
+#'   the date range. A partial-year range or single date selects whole annual
+#'   summaries: `"2020-07-01"` selects records for 2020.
+#' @param mode character(1). One of:
+#'   * `"date-location"` (default): each retained site and coordinate
+#'     combination at every requested date for daily data, all 24 hours of
+#'     each date for hourly data, or every requested year for annual data.
+#'     Annual expansion includes requested years without observations for a
+#'     retained location. Measurement columns are omitted.
+#'   * `"available-data"`: distinct retained measurement or summary records,
+#'     including
+#'     time, `data_field`, and measurement and quality-control metadata.
+#'   * `"location"`: unique site and coordinate combinations, without time
+#'     or measurement columns, after time and parameter filtering.
+#' @param data_field character. Measurement column name(s), using the names
+#'   produced by [utils::read.csv()], such as `"Arithmetic.Mean"`. Used only
+#'   for `mode = "available-data"`. When omitted, defaults to
+#'   `"Arithmetic.Mean"` for daily and annual data and `"Sample.Measurement"`
+#'   for hourly data. An explicitly supplied value is used unchanged. Annual
+#'   fields also include `"Arithmetic.Standard.Dev"` and `"X98th.Percentile"`.
+#' @param return_format character(1). `"terra"` (default), `"sf"`, or
+#'   `"data.table"`.
+#' @param resolution_temporal character(1). `"daily"` (default), `"hourly"`,
+#'   or `"annual"`. Must match the files being read and the resolution
+#'   requested from [download_aqs()]. Annual files contain concentration
+#'   summaries by monitor.
+#' @param tz character(1). `"local"` (default) selects `Date.Local` and
+#'   `Time.Local`; `"gmt"` selects `Date.GMT` and `Time.GMT` for hourly data.
+#'   This selects existing CSV fields rather than converting timestamps.
+#'   Daily data always use `Date.Local`; requesting `"gmt"` prints a message.
+#'   Annual data use `Year`; `tz` has no effect on annual results.
+#' @param parameter_code NULL or integer(1 or more). Optional EPA parameter
+#'   codes to retain. Default `NULL` retains all parameters. Otherwise, supply
+#'   a non-empty vector of positive whole numbers without missing values.
+#'   Applies to all temporal resolutions and modes. Annual downloads contain
+#'   all parameters; use this argument to select parameters during processing.
+#' @param extent NULL, numeric(4), or SpatExtent. Optional spatial subset in
+#'   WGS84, ordered as `c(xmin, xmax, ymin, ymax)`. Applied to `"terra"` and
+#'   `"sf"` results. Ignored with a warning for `"data.table"` results.
+#' @param ... Reserved arguments. Currently unused.
+#' @details
+#' Daily records are retained when `Sample.Duration` starts with `"24"` or,
+#' when present, `Observation.Count` equals 24. Hourly and annual records are
+#' not filtered by sample duration. In daily available-data mode,
+#' `Event.Type = "Excluded"` rows are removed when multiple retained records
+#' share a `site_id` and time.
+#'
+#' Annual records use `Year` rather than observation dates or times. Each
+#' input file must contain non-missing, whole-number `Year` values. Annual
+#' summaries can differ by monitor (`POC`), sample duration, pollutant standard,
+#' metric, method, and event treatment. All annual event variants and
+#' incomplete summaries are retained; no completeness or certification filter
+#' is applied.
+#'
+#' The function filters out non-CONUS site-code prefixes, transforms NAD83
+#' coordinates to WGS84, and retains existing WGS84 records. Records with other
+#' datum labels are not retained. `site_id` concatenates zero-padded state,
+#' county, site, and parameter codes, so different parameters at one monitoring
+#' site have different identifiers.
+#'
+#' All available-data results retain `POC` and `Units.of.Measure`. Daily and
+#' hourly results retain `Method.Code`; annual results retain `Method.Name`.
+#' Hourly results also retain `Date.Local`, `Method.Type`, `Qualifier`, and
+#' `MDL`. Daily and annual results retain `Sample.Duration`, `Observation.Count`,
+#' `Event.Type`, and `Pollutant.Standard`.
+#'
+#' Annual available-data results additionally retain `Year`, `Parameter.Code`,
+#' `Parameter.Name`, `Metric.Used`, `Observation.Percent`,
+#' `Completeness.Indicator`, `Valid.Day.Count`, `Required.Day.Count`, and
+#' `Certification.Indicator`. `Metric.Used` identifies the summary metric
+#' underlying the annual measurements. Multiple records per site and time can
+#' remain when retained fields differ. Exact duplicates in the retained
+#' columns are removed; measurements are not averaged.
 #' @seealso
 #' * [`download_aqs()`]
 #' * [EPA, n.d., _AQS Parameter Codes_](
 #'   https://aqs.epa.gov/aqsweb/documents/codetables/parameters.csv)
-#' @return a SpatVector, sf, or data.table object depending on the `return_format`
+#' @return A SpatVector, sf, or data.table according to `return_format`, with
+#'   `site_id`, `lon`, and `lat`. When present, `time` is a character column:
+#'   `"YYYY-MM-DD"` for daily data, `"YYYY-MM-DD HH:MM"` for hourly data, or
+#'   `"YYYY"` for annual data. Annual available-data results also include an
+#'   integer `Year` column. Selections without matching records return zero rows.
+#'   Measurement columns retain their CSV names. The `Datum` column is removed.
+#' @author amadeus contributors
 #' @importFrom data.table as.data.table
 #' @importFrom utils read.csv
 #' @importFrom terra vect project
 #' @importFrom sf st_as_sf
 #' @importFrom dplyr group_by ungroup filter mutate select distinct
 #' @importFrom rlang .data
-#' @note Choose `date` and `mode` values with caution.
-#' The function may return a massive data.table depending on the time range,
-#' resulting in a long processing time or even a crash if data is too large
-#' for your computing environment to process.
+#' @note In `"date-location"` mode, output size grows with the number of
+#' locations and dates, with an additional factor of 24 for hourly data.
+#' Annual output grows with the number of retained locations and requested years.
 #' AQS data are generally intended for use as dependent variables, so
 #' `process_aqs()` does not have a companion route in `calculate_covariates()`.
 #' @examples
@@ -326,240 +410,317 @@ download_normalize_aqs_unzip <- function(
 #'   mode = "date-location",
 #'   return_format = "terra"
 #' )
+#'
+#' # Hourly measurements use Sample.Measurement when data_field is omitted.
+#' hourly <- process_aqs(
+#'   path = "./data/hourly_88101_2020.csv",
+#'   date = c("2020-01-01", "2020-01-31"),
+#'   mode = "available-data",
+#'   resolution_temporal = "hourly",
+#'   return_format = "data.table"
+#' )
+#'
+#' # Select PM2.5 summaries from an annual file containing all parameters.
+#' # Any date in 2020 selects the full year's summaries.
+#' annual <- process_aqs(
+#'   path = "./data/annual_conc_by_monitor_2020.csv",
+#'   date = "2020-07-01",
+#'   mode = "available-data",
+#'   resolution_temporal = "annual",
+#'   parameter_code = 88101,
+#'   data_field = c("Arithmetic.Mean", "X98th.Percentile"),
+#'   return_format = "data.table"
+#' )
 #' }
 #' @export
-process_aqs <-
-  function(
-    path = NULL,
-    date = c("2018-01-01", "2022-12-31"),
-    mode = c("date-location", "available-data", "location"),
-    data_field = "Arithmetic.Mean",
-    return_format = c("terra", "sf", "data.table"),
-    extent = NULL,
-    resolution_temporal = c("daily", "hourly"),
-    tz = c("local", "gmt"),
-    ...
-  ) {
-    mode <- match.arg(mode)
-    return_format <- match.arg(return_format)
-    resolution_temporal <- match.arg(resolution_temporal)
-    if (missing(data_field)) {
-      data_field <- if (resolution_temporal == "hourly") {
-        "Sample.Measurement"
-      } else {
-        "Arithmetic.Mean"
-      }
-    }
-    tz <- match.arg(tz)
-    date_tz <- ifelse(tz == "local", "Date.Local", "Date.GMT")
-    if (resolution_temporal == "daily" & tz == "gmt") {
-      message(
-        "GMT time zone not applicable for daily data; using `Date.Local`."
-      )
-      date_tz <- "Date.Local"
-    }
-    time_tz <- ifelse(tz == "local", "Time.Local", "Time.GMT")
-
-    if (!is.null(date)) {
-      date <- try(as.Date(date), silent = TRUE)
-      if (inherits(date, "try-error")) {
-        stop("date has invalid format(s). Please check the values.")
-      }
-      if (length(date) != 2) {
-        if (length(date) == 1) {
-          date <- c(date, date)
-        } else {
-          stop("date should be a character vector of length 1 or 2.")
-        }
-      }
-    } else {
-      stop("date should be defined.")
-    }
-    if (length(path) == 1 && dir.exists(path)) {
-      path <- list.files(
-        path = path,
-        pattern = "*.csv$",
-        full.names = TRUE
-      )
-    }
-
-    if (length(path) == 0) {
-      stop("path does not contain csv files.")
-    }
-    pathfiles <- lapply(path, read.csv)
-
-    sites <- data.table::rbindlist(pathfiles, fill = TRUE)
-
-    ## get unique sites
-    sites$site_id <-
-      sprintf(
-        "%02d%03d%04d%05d",
-        as.integer(sites$State.Code),
-        as.integer(sites$County.Code),
-        as.integer(sites$Site.Num),
-        as.integer(sites$Parameter.Code)
-      )
-
-    site_id <- NULL
-    Datum <- NULL
-    POC <- NULL
-    Date.Local <- NULL
-    Sample.Duration <- NULL
-    Observation.Count <- NULL
-
-    date_start <- as.Date(date[1])
-    date_end <- as.Date(date[2])
-    date_sequence <- seq(date_start, date_end, "day")
-    time_sequence <- sprintf("%02d:00", 0:23)
-
-    parsed_dates <- as.Date(rep(NA_character_, nrow(sites)))
-    raw_dates <- as.character(sites[[date_tz]])
-    slash_idx <- grepl("/", raw_dates, fixed = TRUE)
-    dash_idx <- grepl("-", raw_dates, fixed = TRUE)
-    parsed_dates[slash_idx] <- as.Date(
-      raw_dates[slash_idx],
-      format = "%m/%d/%Y"
+process_aqs <- function(
+  path = NULL,
+  date = c("2018-01-01", "2022-12-31"),
+  mode = c("date-location", "available-data", "location"),
+  data_field = "Arithmetic.Mean",
+  return_format = c("terra", "sf", "data.table"),
+  extent = NULL,
+  resolution_temporal = c("daily", "hourly", "annual"),
+  tz = c("local", "gmt"),
+  parameter_code = NULL,
+  ...
+) {
+  # ----------------------------------------------------------------------------
+  # Check arguments.
+  mode <- match.arg(mode)
+  return_format <- match.arg(return_format)
+  resolution_temporal <- match.arg(resolution_temporal)
+  tz <- match.arg(tz)
+  if (!is.null(parameter_code)) {
+    checkmate::assert_integerish(
+      parameter_code, lower = 1L, min.len = 1L, any.missing = FALSE
     )
-    parsed_dates[dash_idx] <- as.Date(raw_dates[dash_idx], format = "%Y-%m-%d")
-    sites[[date_tz]] <- parsed_dates
-    duration_keep <- startsWith(as.character(sites$Sample.Duration), "24")
-    if (resolution_temporal == "hourly") {
-      duration_keep <- rep(TRUE, nrow(sites))
-    } else if ("Observation.Count" %in% names(sites)) {
+  }
+  # ----------------------------------------------------------------------------
+  # Fill data field if missing.
+  if (missing(data_field)) {
+    data_field <- if (resolution_temporal == "hourly") {
+      "Sample.Measurement"
+    } else {
+      "Arithmetic.Mean"
+    }
+  }
+  # ----------------------------------------------------------------------------
+  # Date column based on time zone selection.
+  date_tz <- ifelse(tz == "local", "Date.Local", "Date.GMT")
+  if (resolution_temporal == "daily" && tz == "gmt") {
+    message(
+      "GMT time zone not applicable for daily data; using `Date.Local`."
+    )
+    date_tz <- "Date.Local"
+  }
+  time_tz <- ifelse(tz == "local", "Time.Local", "Time.GMT")
+  if (resolution_temporal == "annual") {
+    date_tz <- "Year"
+  }
+  # ----------------------------------------------------------------------------
+  # Columns to retain for each resolution and mode.
+  chr_retain <- c("site_id", "Longitude", "Latitude", "Datum")
+  if (mode == "available-data") {
+    chr_retain <- unique(c(
+      chr_retain,
+      "time",
+      data_field,
+      "POC",
+      if (resolution_temporal == "annual") "Method.Name" else "Method.Code",
+      "Units.of.Measure",
+      if (resolution_temporal == "hourly") {
+        c("Date.Local", "Method.Type", "Qualifier", "MDL")
+      } else {
+        c(
+          "Sample.Duration",
+          "Observation.Count",
+          "Event.Type",
+          "Pollutant.Standard"
+        )
+      },
+      if (resolution_temporal == "annual") {
+        c(
+          "Year", "Parameter.Code", "Parameter.Name", "Metric.Used",
+          "Observation.Percent", "Completeness.Indicator", "Valid.Day.Count",
+          "Required.Day.Count", "Certification.Indicator"
+        )
+      }
+    ))
+  }
+  # ----------------------------------------------------------------------------
+  # Read files from path if path is a directory.
+  if (length(path) == 1 && dir.exists(path)) {
+    path <- list.files(
+      path = path,
+      pattern = "*.csv$",
+      full.names = TRUE
+    )
+  }
+  stopifnot(length(path) > 0)
+  # ----------------------------------------------------------------------------
+  # Validate each CSV before combining files with different schemas.
+  chr_required <- unique(c(
+    "State.Code", "County.Code", "Site.Num", "Parameter.Code",
+    setdiff(chr_retain, c("site_id", "time")),
+    date_tz,
+    if (resolution_temporal == "hourly") time_tz,
+    if (resolution_temporal == "daily") "Sample.Duration"
+  ))
+  list_readcsv <- lapply(path, function(file) {
+    data <- read.csv(file)
+    chr_missing <- setdiff(chr_required, names(data))
+    if (length(chr_missing) > 0L) {
+      stop(sprintf(
+        "%s is missing required %s AQS columns: %s",
+        file, resolution_temporal, paste(chr_missing, collapse = ", ")
+      ), call. = FALSE)
+    }
+    if (resolution_temporal == "annual") {
+      checkmate::assert_integerish(data$Year, any.missing = FALSE)
+      data$Year <- as.integer(data$Year)
+    }
+    data
+  })
+  # ----------------------------------------------------------------------------
+  # Bind data.frames to single data.table.
+  dt_sites <- data.table::rbindlist(list_readcsv, fill = TRUE)
+  if (!is.null(parameter_code)) {
+    dt_sites <- dt_sites[dt_sites$Parameter.Code %in% parameter_code, ]
+  }
+  # ----------------------------------------------------------------------------
+  # Define unique site identifiers.
+  dt_sites$site_id <- sprintf(
+    "%02d%03d%04d%05d",
+    as.integer(dt_sites$State.Code),
+    as.integer(dt_sites$County.Code),
+    as.integer(dt_sites$Site.Num),
+    as.integer(dt_sites$Parameter.Code)
+  )
+  # ----------------------------------------------------------------------------
+  # Clean/prepare dates and times.
+  date_sequence <- as.Date(sequence_dates(date, hyphen = TRUE))
+  time_sequence <- sprintf("%02d:00", 0:23)
+  # ----------------------------------------------------------------------------
+  # Select whole years for annual data; otherwise parse observation dates.
+  if (resolution_temporal == "annual") {
+    date_sequence <- unique(as.integer(format(date_sequence, "%Y")))
+  } else {
+    date_parse <- as.Date(rep(NA_character_, nrow(dt_sites)))
+    date_raw <- as.character(dt_sites[[date_tz]])
+    idx_slash <- grepl("/", date_raw, fixed = TRUE)
+    idx_dash <- grepl("-", date_raw, fixed = TRUE)
+    date_parse[idx_slash] <- as.Date(date_raw[idx_slash], format = "%m/%d/%Y")
+    date_parse[idx_dash] <- as.Date(date_raw[idx_dash], format = "%Y-%m-%d")
+    dt_sites[[date_tz]] <- date_parse
+  }
+  # ----------------------------------------------------------------------------
+  # Keep 24 hour samples only when processing daily data.
+  duration_keep <- rep(TRUE, nrow(dt_sites))
+  if (resolution_temporal == "daily") {
+    duration_keep <- startsWith(as.character(dt_sites$Sample.Duration), "24")
+    if ("Observation.Count" %in% names(dt_sites)) {
       duration_keep <-
         duration_keep |
-        (!is.na(sites$Observation.Count) & sites$Observation.Count == 24)
+        (!is.na(dt_sites$Observation.Count) & dt_sites$Observation.Count == 24)
     }
-    sites$duration_keep <- duration_keep
-
-    # Time column
-    chr_time <- if (resolution_temporal == "daily") {
-      as.character(sites[[date_tz]])
-    } else {
-      as.character(paste0(sites[[date_tz]], " ", sites[[time_tz]]))
-    }
-    # select relevant fields only
-    sites <- sites |>
-      dplyr::as_tibble() |>
-      dplyr::mutate(time = chr_time) |>
-      dplyr::filter(.data[[date_tz]] %in% date_sequence) |>
-      dplyr::filter(duration_keep) |>
-      dplyr::group_by(site_id) |>
-      dplyr::filter(POC == min(POC)) |>
-      dplyr::ungroup()
-
-    col_sel <- c("site_id", "Longitude", "Latitude", "Datum")
-    if (mode != "available-data") {
-      sites_v <- unique(sites[, col_sel])
-    } else {
-      col_sel <- unique(c(
-        col_sel,
-        if (resolution_temporal == "daily") "Event.Type",
-        "time",
-        data_field
-      ))
-      sites_v <- sites |>
-        dplyr::select(dplyr::all_of(col_sel)) |>
-        dplyr::distinct()
-
-      if ("Event.Type" %in% col_sel) {
-        # excluding site-time with multiple event types
-        # sites_vdup will be "subtracted" from the original sites_v
-        sites_vdup <- sites_v |>
-          dplyr::group_by(site_id, time) |>
-          dplyr::filter(dplyr::n() > 1) |>
-          dplyr::filter(!!dplyr::sym("Event.Type") == "Excluded") |>
-          dplyr::ungroup()
-        sites_v <-
-          dplyr::anti_join(
-            sites_v,
-            sites_vdup,
-            by = c("site_id", "time", "Event.Type")
-          )
-      }
-    }
-    names(sites_v)[2:3] <- c("lon", "lat")
-    sites_v <- data.table::as.data.table(sites_v)
-
-    # subset mainland
-    sites_v <- sites_v[!grepl("^(02|15|72|78|6|80)", site_id), ]
-
-    # NAD83 to WGS84
-    sites_v_nad <-
-      sites_v[sites_v$Datum == "NAD83", ]
-    if (nrow(sites_v_nad) > 0) {
-      sites_v_nad <- sf::st_as_sf(
-        sites_v_nad,
-        remove = FALSE,
-        coords = c("lon", "lat"),
-        crs = "EPSG:4269"
-      )
-      sites_v_nad <- sf::st_transform(sites_v_nad, "EPSG:4326")
-      sites_v_nad$lon <- sf::st_coordinates(sites_v_nad)[, 1]
-      sites_v_nad$lat <- sf::st_coordinates(sites_v_nad)[, 2]
-      sites_v_nad <- sf::st_drop_geometry(sites_v_nad)
-      sites_v_nad <- data.table::as.data.table(sites_v_nad)
-    }
-    # postprocessing: combine WGS84 and new WGS84 records
-    sites_v_wgs <- sites_v[sites_v$Datum == "WGS84"]
-    final_sites <- data.table::rbindlist(
-      list(sites_v_wgs, sites_v_nad),
-      fill = TRUE
-    )
-    final_sites <-
-      final_sites[,
-        grep("Datum", names(final_sites), invert = TRUE),
-        with = FALSE
-      ]
-
-    if (mode == "date-location") {
-      dl_sequence <- if (resolution_temporal == "daily") {
-        date_sequence
-      } else {
-        df_sequence <- expand.grid(date_sequence, time_sequence)
-        paste0(df_sequence[, 1], " ", df_sequence[, 2])
-      }
-      final_sites <-
-        split(as.character(dl_sequence), as.character(dl_sequence)) |>
-        lapply(function(x) {
-          fs_time <- final_sites
-          fs_time$time <- x
-          return(fs_time)
-        })
-      final_sites <- data.table::rbindlist(final_sites, fill = TRUE)
-    }
-    if (mode == "available-data") {
-      final_sites <- unique(final_sites)
-    }
-
-    final_sites <-
-      switch(
-        return_format,
-        terra = terra::vect(
-          final_sites,
-          keepgeom = TRUE,
-          crs = "EPSG:4326"
-        ),
-        sf = sf::st_as_sf(
-          final_sites,
-          remove = FALSE,
-          dim = "XY",
-          coords = c("lon", "lat"),
-          crs = "EPSG:4326"
-        ),
-        data.table = final_sites
-      )
-    if (!is.null(extent)) {
-      if (return_format == "data.table") {
-        warning(
-          "Extent is not applicable for data.table. Returning data.table...\n"
-        )
-        return(final_sites)
-      }
-      final_sites <- apply_extent(final_sites, extent)
-    }
-
-    return(final_sites)
   }
+  dt_sites$duration_keep <- duration_keep
+  # ----------------------------------------------------------------------------
+  # Time column.
+  chr_time <- if (resolution_temporal == "hourly") {
+    as.character(paste0(dt_sites[[date_tz]], " ", dt_sites[[time_tz]]))
+  } else {
+    as.character(dt_sites[[date_tz]])
+  }
+  # ----------------------------------------------------------------------------
+  # !!! Appply quality controls and filters. !!!
+  dt_sites_filter <- dt_sites |>
+    dplyr::as_tibble() |>
+    dplyr::mutate(time = chr_time) |>
+    dplyr::filter(.data[[date_tz]] %in% date_sequence, duration_keep)
+  # ----------------------------------------------------------------------------
+  # Column retention.
+  if (mode != "available-data") {
+    # --------------------------------------------------------------------------
+    # IDs and lat/lon only.
+    dt_sites_v <- unique(dt_sites_filter[, chr_retain])
+  } else {
+    # --------------------------------------------------------------------------
+    # Retain distinct measurements and their quality-control metadata.
+    dt_sites_v <- dt_sites_filter |>
+      dplyr::select(dplyr::all_of(chr_retain)) |>
+      dplyr::distinct()
+    # --------------------------------------------------------------------------
+    if (resolution_temporal == "daily") {
+      # excluding site-time with multiple event types
+      # sites_vdup will be "subtracted" from the original sites_v
+      dt_sites_vdup <- dt_sites_v |>
+        dplyr::group_by(.data[["site_id"]], .data[["time"]]) |>
+        dplyr::filter(dplyr::n() > 1) |>
+        dplyr::filter(!!dplyr::sym("Event.Type") == "Excluded") |>
+        dplyr::ungroup()
+      dt_sites_v <- dplyr::anti_join(
+        dt_sites_v,
+        dt_sites_vdup,
+        by = c("site_id", "time", "Event.Type")
+      )
+    }
+  }
+  # ----------------------------------------------------------------------------
+  # Ensure lon/lat column names.
+  names(dt_sites_v)[2:3] <- c("lon", "lat")
+  dt_sites_v <- data.table::as.data.table(dt_sites_v)
+  # ----------------------------------------------------------------------------
+  # Subset to CONUS.
+  dt_sites_conus <- dt_sites_v[
+    !grepl("^(02|15|72|78|6|80)", dt_sites_v$site_id),
+  ]
+  # --------------------------------------------------------------------------
+  # Transform sites with NAD83 Datum to WGS84 for consistency.
+  dt_sites_nad <- dt_sites_conus[dt_sites_conus$Datum == "NAD83", ]
+  if (nrow(dt_sites_nad) > 0) {
+    dt_sites_nad <- sf::st_as_sf(
+      dt_sites_nad,
+      remove = FALSE,
+      coords = c("lon", "lat"),
+      crs = "EPSG:4269"
+    )
+    dt_sites_nad <- sf::st_transform(dt_sites_nad, "EPSG:4326")
+    dt_sites_nad$lon <- sf::st_coordinates(dt_sites_nad)[, 1]
+    dt_sites_nad$lat <- sf::st_coordinates(dt_sites_nad)[, 2]
+    dt_sites_nad <- sf::st_drop_geometry(dt_sites_nad)
+    dt_sites_nad <- data.table::as.data.table(dt_sites_nad)
+  }
+  # --------------------------------------------------------------------------
+  # Combine native and transformed WGS84 records.
+  dt_sites_wgs <- dt_sites_conus[dt_sites_conus$Datum == "WGS84"]
+  dt_sites_final <- data.table::rbindlist(
+    list(dt_sites_wgs, dt_sites_nad),
+    fill = TRUE
+  )
+  # --------------------------------------------------------------------------
+  # Retain all but Datum columns.
+  dt_sites_final <- dt_sites_final[,
+    grep("Datum", names(dt_sites_final), invert = TRUE),
+    with = FALSE
+  ]
+  # --------------------------------------------------------------------------
+  # Date-location mode returns unique locations expanded with dates.
+  if (mode == "date-location") {
+    dl_sequence <- if (resolution_temporal == "hourly") {
+      df_sequence <- expand.grid(date_sequence, time_sequence)
+      paste0(df_sequence[, 1], " ", df_sequence[, 2])
+    } else {
+      date_sequence
+    }
+    dt_sites_final <- split(
+      as.character(dl_sequence),
+      as.character(dl_sequence)
+    ) |>
+      lapply(function(x) {
+        fs_time <- dt_sites_final
+        fs_time$time <- x
+        return(fs_time)
+      })
+    dt_sites_final <- data.table::rbindlist(dt_sites_final, fill = TRUE)
+  }
+  # --------------------------------------------------------------------------
+  # Available-data mode returns observed values within temporal range.
+  if (mode == "available-data") {
+    dt_sites_final <- unique(dt_sites_final)
+  }
+  # --------------------------------------------------------------------------
+  # Switch format for return.
+  vectsfdt_sites_return <- switch(
+    return_format,
+    terra = terra::vect(
+      dt_sites_final,
+      keepgeom = TRUE,
+      crs = "EPSG:4326"
+    ),
+    sf = sf::st_as_sf(
+      dt_sites_final,
+      remove = FALSE,
+      dim = "XY",
+      coords = c("lon", "lat"),
+      crs = "EPSG:4326"
+    ),
+    data.table = dt_sites_final
+  )
+  # --------------------------------------------------------------------------
+  # Apply cropping extent for sf/terra returns.
+  if (!is.null(extent)) {
+    if (return_format == "data.table") {
+      warning(
+        "Extent is not applicable for data.table. Returning data.table...\n"
+      )
+      return(vectsfdt_sites_return)
+    }
+    vectsfdt_sites_return <- apply_extent(vectsfdt_sites_return, extent)
+  }
+  # --------------------------------------------------------------------------
+  vectsfdt_sites_return
+}
 # nolint end
 ################################################################################

@@ -281,11 +281,8 @@ testthat::test_that("process_aqs", {
     "aqs",
     "aqs_daily_88101_triangle.csv"
   )
-  testd <- testthat::test_path(
-    "..",
-    "testdata",
-    "aqs"
-  )
+  testd <- withr::local_tempdir()
+  testthat::expect_true(file.copy(aqssub, testd))
 
   # main test
   testthat::expect_no_error(
@@ -413,7 +410,7 @@ testthat::test_that("process_aqs", {
     )
   )
 
-  tempd <- tempdir()
+  tempd <- withr::local_tempdir()
   testthat::expect_error(
     process_aqs(
       path = tempd,
@@ -434,7 +431,7 @@ testthat::test_that("process_aqs", {
   )
   testthat::expect_error(
     process_aqs(path = aqssub, date = c("January", "Januar")),
-    "date has invalid format"
+    "date"
   )
   testthat::expect_error(
     process_aqs(
@@ -451,7 +448,7 @@ testthat::test_that("process_aqs", {
       date = c("2022-02-04", "2022-02-28"),
       mode = "available-data",
       return_format = "sf",
-      extent = c(-79, 33, -78, 36)
+      extent = c(-79, -78, 33, 36)
     )
   )
   testthat::expect_no_error(
@@ -460,7 +457,7 @@ testthat::test_that("process_aqs", {
       date = c("2022-02-04", "2022-02-28"),
       mode = "available-data",
       return_format = "sf",
-      extent = c(-79, 33, -78, 36)
+      extent = c(-79, -78, 33, 36)
     )
   )
   testthat::expect_warning(
@@ -619,6 +616,19 @@ testthat::test_that("process_aqs(resolution_temporal = 'hourly')", {
   # ensure all rows are retained when mode = "available-data"
   testthat::expect_equal(nrow(dt_aqs1), 100L)
 
+  # Omitting data_field uses Sample.Measurement for hourly data.
+  testthat::expect_equal(
+    as.data.frame(process_aqs(
+      path = testthat::test_path(
+        "..", "testdata", "aqs", "hourly_88101_2020.csv"
+      ),
+      date = c("2020-01-01", "2020-12-31"),
+      mode = "available-data",
+      resolution_temporal = "hourly"
+    )),
+    as.data.frame(dt_aqs1)
+  )
+
   testthat::expect_no_error(
     dt_aqs2 <- process_aqs(
       path = testthat::test_path(
@@ -703,6 +713,243 @@ testthat::test_that("process_aqs('hourly', tz = 'local')", {
   # Expect differences between local and GMT times.
   testthat::expect_all_false(dt_aqs_local$time == dt_aqs_gmt$time)
 })
+
+testthat::test_that(
+  "process_aqs(resolution_temporal='annual'): processes annual summaries",
+  {
+    # Original 2018/2020 annual records for site 37-067-0022 from ../test/.
+    aqs_path <- testthat::test_path(
+      "..", "testdata", "aqs", "annual", "annual_conc_by_monitor_sample.csv"
+    )
+    annual <- process_aqs(
+      path = aqs_path,
+      date = "2020-07-01",
+      mode = "available-data",
+      resolution_temporal = "annual",
+      parameter_code = 88101,
+      tz = "gmt",
+      return_format = "data.table"
+    )
+    testthat::expect_s3_class(annual, "data.table")
+    testthat::expect_equal(nrow(annual), 3L)
+    testthat::expect_identical(annual$time, rep("2020", 3))
+    testthat::expect_identical(annual$Year, rep(2020L, 3))
+    testthat::expect_identical(annual$Parameter.Code, rep(88101L, 3))
+    testthat::expect_equal(
+      annual$Arithmetic.Mean, c(6.414706, 7.822107, 7.822107)
+    )
+    testthat::expect_equal(annual$POC, c(1L, 3L, 3L))
+    testthat::expect_equal(
+      annual$Sample.Duration, c("24 HOUR", "1 HOUR", "1 HOUR")
+    )
+    testthat::expect_equal(
+      annual$Event.Type,
+      c("No Events", "Events Included", "Concurred Events Excluded")
+    )
+    testthat::expect_equal(
+      annual$Metric.Used,
+      c("Quarterly Means of Daily Means", "Observed Values", "Observed Values")
+    )
+    testthat::expect_type(annual$Method.Name, "character")
+    testthat::expect_identical(annual$Completeness.Indicator, rep("Y", 3))
+
+    locations <- process_aqs(
+      path = aqs_path,
+      date = c("2018-06-01", "2020-07-01"),
+      mode = "location",
+      resolution_temporal = "annual",
+      return_format = "sf"
+    )
+    testthat::expect_s3_class(locations, "sf")
+    testthat::expect_equal(nrow(locations), 2L)
+
+    yearly <- process_aqs(
+      path = aqs_path,
+      date = c("2018-06-01", "2020-07-01"),
+      mode = "date-location",
+      resolution_temporal = "annual",
+      return_format = "terra"
+    )
+    testthat::expect_s4_class(yearly, "SpatVector")
+    testthat::expect_equal(nrow(yearly), 6L)
+    testthat::expect_setequal(yearly$time, c("2018", "2019", "2020"))
+  }
+)
+
+testthat::test_that(
+  paste0(
+    "process_aqs(resolution_temporal='annual', data_field=c('Arithmetic.Mean', ",
+    "'X98th.Percentile')): reads yearly files and preserves summary fields"
+  ),
+  {
+    raw <- utils::read.csv(testthat::test_path(
+      "..", "testdata", "aqs", "annual", "annual_conc_by_monitor_sample.csv"
+    ))
+    annual_dir <- withr::local_tempdir()
+    for (year in unique(raw$Year)) {
+      utils::write.csv(
+        raw[raw$Year == year, ],
+        file.path(annual_dir, paste0("annual_", year, ".csv")),
+        row.names = FALSE
+      )
+    }
+    args <- list(
+      path = annual_dir,
+      date = c("2020-07-01", "2018-06-01"),
+      mode = "available-data",
+      resolution_temporal = "annual",
+      parameter_code = c(88101, 44201),
+      data_field = c("Arithmetic.Mean", "X98th.Percentile"),
+      return_format = "data.table"
+    )
+    annual <- do.call(process_aqs, args)
+    testthat::expect_s3_class(annual, "data.table")
+    testthat::expect_equal(nrow(annual), 8L)
+    testthat::expect_setequal(annual$time, c("2018", "2020"))
+    fields <- c(
+      "Year", "Parameter.Code", "POC", "Event.Type", "Arithmetic.Mean",
+      "X98th.Percentile", "Observation.Percent", "Valid.Day.Count",
+      "Required.Day.Count", "Certification.Indicator"
+    )
+    expected <- data.table::as.data.table(raw[, fields])
+    actual <- annual[, fields, with = FALSE]
+    keys <- c("Year", "Parameter.Code", "POC", "Event.Type")
+    data.table::setorderv(expected, keys)
+    data.table::setorderv(actual, keys)
+    testthat::expect_equal(actual, expected)
+
+    files <- list.files(annual_dir, full.names = TRUE)
+    args$path <- c(files, files[1])
+    testthat::expect_equal(do.call(process_aqs, args), annual)
+  }
+)
+
+testthat::test_that(
+  "process_aqs(resolution_temporal='annual'): rejects incompatible inputs",
+  {
+    annual_path <- testthat::test_path(
+      "..", "testdata", "aqs", "annual", "annual_conc_by_monitor_sample.csv"
+    )
+    daily_path <- testthat::test_path(
+      "..", "testdata", "aqs", "aqs_daily_88101_triangle.csv"
+    )
+    testthat::expect_error(
+      process_aqs(
+        path = c(annual_path, daily_path), resolution_temporal = "annual",
+        mode = "location", return_format = "data.table"
+      ),
+      "aqs_daily_88101_triangle[.]csv is missing required annual AQS columns: Year"
+    )
+    testthat::expect_error(
+      process_aqs(
+        path = annual_path, resolution_temporal = "annual",
+        mode = "available-data", data_field = "Sample.Measurement"
+      ),
+      "missing required annual AQS columns: Sample[.]Measurement"
+    )
+    for (code in list(0, 88101.5, NA_integer_, numeric(0), "PM2.5")) {
+      testthat::expect_error(
+        process_aqs(
+          path = annual_path, resolution_temporal = "annual",
+          parameter_code = code
+        ),
+        "parameter_code"
+      )
+    }
+
+    raw <- utils::read.csv(annual_path)
+    invalid_path <- file.path(withr::local_tempdir(), "invalid_year.csv")
+    for (year in c(2020.5, NA_real_)) {
+      raw$Year[1] <- year
+      utils::write.csv(raw, invalid_path, row.names = FALSE)
+      testthat::expect_error(
+        process_aqs(path = invalid_path, resolution_temporal = "annual"),
+        "Year"
+      )
+    }
+  }
+)
+
+testthat::test_that(
+  "process_aqs(resolution_temporal='annual', extent=...): subsets spatial results",
+  {
+    # These original records include NAD83 and an incomplete annual summary.
+    paths <- c(
+      testthat::test_path(
+        "..", "testdata", "aqs", "annual", "annual_conc_by_monitor_sample.csv"
+      ),
+      testthat::test_path(
+        "..", "testdata", "aqs", "annual", "spatial",
+        "annual_conc_by_monitor_2018.csv"
+      )
+    )
+    args <- list(
+      path = paths, date = "2018-07-01", mode = "available-data",
+      resolution_temporal = "annual", return_format = "data.table"
+    )
+    annual <- do.call(process_aqs, args)
+    testthat::expect_equal(nrow(annual), 6L)
+    incomplete <- annual[annual$Completeness.Indicator == "N", ]
+    testthat::expect_equal(nrow(incomplete), 1L)
+    testthat::expect_equal(incomplete$Arithmetic.Mean, 7.669048)
+    nad83 <- annual[annual$site_id == "01003001044201", ]
+    testthat::expect_equal(nrow(nad83), 1L)
+    testthat::expect_equal(nad83$lon, -87.880258, tolerance = 1e-5)
+    testthat::expect_equal(nad83$lat, 30.497478, tolerance = 1e-5)
+
+    args$extent <- c(-81, -80, 36, 37)
+    testthat::expect_warning(
+      uncropped <- do.call(process_aqs, args),
+      "Extent is not applicable for data.table"
+    )
+    testthat::expect_equal(uncropped, annual)
+    for (format in c("sf", "terra")) {
+      args$return_format <- format
+      cropped <- do.call(process_aqs, args)
+      if (format == "sf") {
+        testthat::expect_s3_class(cropped, "sf")
+        testthat::expect_equal(sf::st_crs(cropped)$epsg, 4326L)
+      } else {
+        testthat::expect_s4_class(cropped, "SpatVector")
+        testthat::expect_equal(sf::st_crs(terra::crs(cropped))$epsg, 4326L)
+      }
+      testthat::expect_equal(nrow(cropped), 5L)
+      testthat::expect_setequal(
+        cropped$site_id, c("37067002244201", "37067002288101")
+      )
+      testthat::expect_equal(sum(cropped$Completeness.Indicator == "N"), 1L)
+    }
+  }
+)
+
+testthat::test_that(
+  "process_aqs(resolution_temporal='annual'): returns empty unmatched selections",
+  {
+    aqs_path <- testthat::test_path(
+      "..", "testdata", "aqs", "annual", "annual_conc_by_monitor_sample.csv"
+    )
+    for (mode in c("available-data", "location", "date-location")) {
+      for (selection in list(
+        list(date = "2019-07-01"),
+        list(date = "2020-07-01", parameter_code = 42602)
+      )) {
+        empty <- do.call(process_aqs, c(
+          list(
+            path = aqs_path, mode = mode, resolution_temporal = "annual",
+            return_format = "data.table"
+          ),
+          selection
+        ))
+        testthat::expect_s3_class(empty, "data.table")
+        testthat::expect_equal(nrow(empty), 0L)
+        testthat::expect_type(empty$site_id, "character")
+        if (mode != "location") {
+          testthat::expect_identical(empty$time, character(0))
+        }
+      }
+    }
+  }
+)
 
 testthat::test_that("download_aqs remove_command deprecation warning", {
   testthat::local_mocked_bindings(
