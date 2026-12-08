@@ -68,6 +68,7 @@ testthat::test_that("download_hms; sequential and mirai", {
 
 ################################################################################
 testthat::test_that("download_narr; sequential and mirai", {
+  skip_if_no_live_tests()
   # ----------------------------------------------------------------------------
   # Common arguments
   int_years <- 2020:2024

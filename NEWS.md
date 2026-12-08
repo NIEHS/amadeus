@@ -1,3 +1,23 @@
+# amadeus 2.1.3
+
+## Annual AQS data
+
+- Added `resolution_temporal = "annual"` to `download_aqs()` for annual
+  concentration summaries by monitor. Annual archives contain all AQS
+  parameters, so `parameter_code` does not affect annual archive selection.
+- Added annual support to all three `process_aqs()` modes. Date selections
+  include whole calendar years, annual `time` values use `"YYYY"`, and
+  `"date-location"` expands retained locations by year. Annual summaries retain
+  their sampling durations, event variants, and completeness metadata without
+  averaging distinct records or dropping incomplete summaries.
+- Added optional `parameter_code` filtering to `process_aqs()` for all temporal
+  resolutions and modes. Each input file is now checked for the columns
+  required by the selected resolution, mode, and measurement fields before
+  files are combined.
+- Updated AQS documentation and examples, and expanded tests using small
+  subsets of actual annual data to cover processing, validation, spatial
+  subsets, and empty selections.
+
 # amadeus 2.1.0
 
 ## Download tier Refactor
