@@ -6,8 +6,70 @@
 ################################################################################
 # {metadata} tier
 ################################################################################
-#' Import MERRA2 metadata from validated schema.
+#' Read MERRA-2 schema metadata
+#' @description
+#' Read the installed `extdata/schema/merra2.json` file and return either the
+#' complete parsed schema or a product lookup table. The schema includes native
+#' MERRA-2 products and derived Global Fire Weather Index (FWI) products.
+#' @param list logical(1). If `TRUE` (default), return the complete schema as a
+#'   nested list. If `FALSE`, return a data frame with one row per product in
+#'   schema order.
+#' @details
+#' Each call reads the installed JSON file. Product identifiers, references,
+#' URLs, and descriptive values are retained as stored in the schema. The
+#' returned catalog includes products whose download or processing routes may
+#' not yet be implemented by the package.
+#'
+#' In the data frame, absent or JSON-null optional character fields become
+#' `NA_character_`. Dates remain character strings and CRS values remain schema
+#' identifiers. Authentication requirements are resolved by matching each
+#' product's `data_source` reference to a `data_sources$id` entry and reading
+#' its `requires_authentication` value. A missing source match or missing
+#' authentication value produces logical `NA`.
+#'
+#' File extensions are derived from `format_details$filename_pattern` and
+#' include the leading period. An absent pattern or a pattern without an
+#' extension produces `NA_character_`.
+#' @return
+#' With `list = TRUE`, a nested list containing the complete parsed schema,
+#' including its version, sources, products, grids, canonical variables,
+#' product-variable mappings, and privacy profiles.
+#'
+#' With `list = FALSE`, a data frame with the following columns. All columns
+#' are character except the logical `requires_token` column.
+#' \describe{
+#'   \item{name}{Product name from the schema.}
+#'   \item{doi}{Product Digital Object Identifier, when provided.}
+#'   \item{crs}{Product coordinate reference system identifier.}
+#'   \item{temporal_coverage_start}{Earliest date recorded for the product.}
+#'   \item{access_url}{Product access URL, which may identify a catalog page
+#'     or a download directory.}
+#'   \item{product_version}{Product version recorded in the schema.}
+#'   \item{requires_token}{Whether the product's data source requires
+#'     authentication.}
+#'   \item{extension}{File extension derived from the filename pattern.}
+#'   \item{id}{Product identifier used by schema references.}
+#'   \item{data_source}{Reference to a record in `data_sources`.}
+#'   \item{grid_definition}{Reference to a record in `grid_definitions`.}
+#'   \item{temporal_resolution}{Temporal resolution category.}
+#'   \item{temporal_resolution_iso}{ISO 8601 duration describing temporal
+#'     resolution, when applicable.}
+#'   \item{temporal_alignment}{Position of timestamps within their observation
+#'     or aggregation intervals, when specified.}
+#'   \item{day_boundary_convention}{Convention used to define daily periods.}
+#'   \item{filename_pattern}{Product filename pattern from `format_details`.}
+#' }
+#' @seealso [.onLoad()], [download_merra2()], [jsonlite::read_json()]
+#' @examples
+#' schema <- amadeus:::metadata_merra2()
+#' names(schema)
+#'
+#' products <- amadeus:::metadata_merra2(list = FALSE)
+#' head(products[c("name", "temporal_resolution", "requires_token")])
+#' @keywords internal
 metadata_merra2 <- function(list = TRUE) {
+  # ----------------------------------------------------------------------------
+  checkmate::assert_flag(list)
   # ----------------------------------------------------------------------------
   # Import MERRA2 schema .json.
   list_merra2 <- jsonlite::read_json(
@@ -20,37 +82,68 @@ metadata_merra2 <- function(list = TRUE) {
     )
   )
   # ----------------------------------------------------------------------------
+  # Return the complete schema without requiring a tabular representation.
+  if (list) {
+    return(list_merra2)
+  }
+  # ----------------------------------------------------------------------------
+  # Preserve absent optional character fields as missing values.
+  chr_or_na <- function(x) if (is.null(x)) NA_character_ else x
+  # ----------------------------------------------------------------------------
+  # Resolve authentication requirements from each product's source reference.
+  lgl_auth <- stats::setNames(
+    vapply(
+      list_merra2$data_sources,
+      function(x) {
+        if (is.null(x$requires_authentication)) {
+          NA
+        } else {
+          x$requires_authentication
+        }
+      },
+      logical(1)
+    ),
+    vapply(list_merra2$data_sources, function(x) x$id, character(1))
+  )
+  # ----------------------------------------------------------------------------
   # Extract metadata for each product; store as data.frame.
   df_merra2 <- do.call(
     rbind,
     lapply(
       list_merra2$products,
       function(x) {
+        chr_pattern <- chr_or_na(x$format_details$filename_pattern)
+        chr_extension <- tools::file_ext(chr_pattern)
         data.frame(
           name = x$name,
-          doi = x$doi,
-          crs = x$crs,
-          temporal_coverage_start = x$temporal_coverage_start,
-          access_url = x$access_url,
-          product_version = x$product_version,
-          requires_token = ifelse(
-            x$data_source == "amadeus:source/nasa_gmao_merra2",
-            TRUE,
-            FALSE
-          ),
-          extension = paste0(
-            ".",
-            tools::file_ext(x$format_details$filename_pattern)
-          )
+          doi = chr_or_na(x$doi),
+          crs = chr_or_na(x$crs),
+          temporal_coverage_start = chr_or_na(x$temporal_coverage_start),
+          access_url = chr_or_na(x$access_url),
+          product_version = chr_or_na(x$product_version),
+          requires_token = unname(lgl_auth[x$data_source]),
+          extension = if (is.na(chr_extension) || !nzchar(chr_extension)) {
+            NA_character_
+          } else {
+            paste0(".", chr_extension)
+          },
+          id = x$id,
+          data_source = x$data_source,
+          grid_definition = chr_or_na(x$grid_definition),
+          temporal_resolution = chr_or_na(x$temporal_resolution),
+          temporal_resolution_iso = chr_or_na(x$temporal_resolution_iso),
+          temporal_alignment = chr_or_na(x$temporal_alignment),
+          day_boundary_convention = chr_or_na(x$day_boundary_convention),
+          filename_pattern = chr_pattern,
+          stringsAsFactors = FALSE
         )
       }
     )
   )
   # ----------------------------------------------------------------------------
-  # Return list and data.frame.
-  if (list) return(list_merra2) else return(df_merra2)
+  # Return one row per schema product.
+  return(df_merra2)
 }
-
 
 ################################################################################
 # {download} tier
@@ -66,11 +159,13 @@ metadata_merra2 <- function(list = TRUE) {
 #' weather inputs.
 #' @note Due to NASA data access policies, standard MERRA-2 GES DISC downloads
 #' require a valid NASA Earthdata token for authentication. Use
-#' [setup_nasa_token()] for setup. The `"fwi"` collection is hosted on the
-#' public GlobalFWI portal and does not require Earthdata authentication.
+#' [setup_nasa_token()] for setup. The `"globalfwi_merra2_corrected_daily"`
+#' collection is hosted on the public GlobalFWI portal and does not require
+#' Earthdata authentication.
 #' @param collection character vector. One or more supported MERRA-2 collection
-#'   identifiers, or `"fwi"` for the daily corrected Global Fire Weather Index
-#'   product (`MERRA2.CORRECTED`). Repeated identifiers are removed. The default
+#'   identifiers, or `"globalfwi_merra2_corrected_daily"` for the daily corrected
+#'   Global Fire Weather Index product (`MERRA2.CORRECTED`). Repeated identifiers
+#'   are removed. The default
 #'   selects all collections listed in the function signature, including FWI.
 #'   Supported identifiers and product metadata are stored in the installed
 #'   `extdata/df_merra2.csv` lookup table.
@@ -235,18 +330,25 @@ download_merra2 <- function(
         # ----------------------------------------------------------------------
         # Expand collection and date combinations.
         df_x <- expand.grid(
-          base = df_p$access_url,
+          base = sub(
+            pattern = "https://search.earthdata.nasa.gov/search/granules?p=",
+            replacement = paste0(
+              "https://cmr.earthdata.nasa.gov/search/granules.json?",
+              "collection_concept_id="
+            ),
+            x = df_p$access_url,
+            fixed = TRUE
+          ),
           collection = x,
           date = chr_dates,
           dir = chr_dir_to_save,
           stringsAsFactors = FALSE
         )
         df_x$year <- substr(df_x$date, 1, 4)
-        df_x$month <- substr(df_x$date, 5, 6)
         df_x$vdir <- with(df_x, paste0(dir, collection, "/"))
         # ----------------------------------------------------------------------
         # Construct FWI file names and URLs directly.
-        if (x == "fwi") {
+        if (x == "globalfwi_merra2_corrected_daily") {
           df_x$file <- with(
             df_x,
             paste0(
@@ -259,9 +361,6 @@ download_merra2 <- function(
           df_x$destfile <- with(df_x, paste0(vdir, file))
           return(df_x)
         }
-        # ----------------------------------------------------------------------
-        # Construct standard MERRA-2 monthly directory URLs.
-        df_x$base <- with(df_x, paste0(base, year, "/", month, "/"))
         # ----------------------------------------------------------------------
         # Discover and filter daily URLs from monthly base directory.
         discover_merra2(
@@ -398,10 +497,15 @@ discover_merra2 <- function(
     )
   }
   # ----------------------------------------------------------------------------
-  # Ensure each base is HTTP(s) and open (e.g. ends in "/" not ".nc4").
-  if (any(!grepl("^https?://", df$base)) || any(!endsWith(df$base, "/"))) {
-    stop("Each base must be an HTTP(S) directory URL ending in '/'.")
-  }
+  # Require one CMR granule-search URL identifying the collection.
+  chr_base <- unique(df$base)
+  checkmate::assert_string(
+    chr_base,
+    pattern = paste0(
+      "^https://cmr[.]earthdata[.]nasa[.]gov/search/granules[.]json",
+      "[?]collection_concept_id=C[0-9]+-GES_DISC$"
+    )
+  )
   # ----------------------------------------------------------------------------
   # Parse dates.
   date_parsed <- as.Date(df$date, format = "%Y%m%d")
@@ -415,7 +519,14 @@ discover_merra2 <- function(
   # ----------------------------------------------------------------------------
   # Ensure single collection per discovery request.
   if ("collection" %in% names(df)) {
-    checkmate::assert_character(unique(df$collection), len = 1L)
+    checkmate::assert_character(
+      unique(df$collection),
+      any.missing = FALSE,
+      len = 1L
+    )
+    if (unique(df$collection) != collection) {
+      stop("Input collection must match the requested collection.")
+    }
   }
   # ----------------------------------------------------------------------------
   # Deduplicate identical rows; reject conflicting rows for one base/date.
@@ -424,148 +535,155 @@ discover_merra2 <- function(
     stop("Each base/date pair must identify exactly one input row.")
   }
   # ----------------------------------------------------------------------------
-  # Read child URLs from each monthly base.
-  df_download <- do.call(
-    rbind,
-    lapply(
-      unique(df$base),
-      function(y) {
-        # ----------------------------------------------------------------------
-        # Extract base `y`
-        df_month <- df[df$base == y, , drop = FALSE]
-        # ----------------------------------------------------------------------
-        # Retry transport failures and transient HTTP errors. max_tries includes
-        # the first attempt; timeout applies to each attempt.
-        req <- httr2::request(y) |>
-          httr2::req_retry(
-            max_tries = max_tries,
-            retry_on_failure = TRUE,
-            is_transient = function(resp) {
-              httr2::resp_status(resp) %in% c(429, 500, 502, 503, 504)
-            },
-            backoff = function(i) stats::runif(1) * pmin(i^2, 30)
-          ) |>
-          httr2::req_timeout(timeout) |>
-          httr2::req_options(connecttimeout = min(30, timeout))
-        # ----------------------------------------------------------------------
-        # Apply throttling limit.
-        if (rate_limit > 0) {
-          req <- httr2::req_throttle(
-            req,
-            capacity = 1L,
-            fill_time_s = rate_limit,
-            realm = paste0("amadeus:merra2:", httr2::url_parse(y)$hostname)
-          )
-        }
-        # ----------------------------------------------------------------------
-        # Perform request.
-        resp <- tryCatch(
-          httr2::req_perform(req),
-          error = function(e) {
-            stop(
-              "Failed to read MERRA-2 listing at ",
-              y,
-              ": ",
-              conditionMessage(e),
-              call. = FALSE
-            )
-          }
-        )
-        # ----------------------------------------------------------------------
-        # Parse the listing as HTML.
-        # Handles quoted/unquoted attributes and excludes commented-out links
-        # from the selected elements.
-        chr_hrefs <- httr2::resp_body_html(resp) |>
-          xml2::xml_find_all(".//a[@href]") |>
-          xml2::xml_attr("href")
-        chr_hrefs <- trimws(chr_hrefs)
-        # ----------------------------------------------------------------------
-        # Keep relative and HTTP(S) links; navigation fragments are not files.
-        chr_hrefs <- unique(chr_hrefs[
-          nzchar(chr_hrefs) &
-            !startsWith(chr_hrefs, "#") &
-            (!grepl("^[A-Za-z][A-Za-z0-9+.-]*:", chr_hrefs) |
-              grepl("^https?://", chr_hrefs, ignore.case = TRUE))
-        ])
-        # ----------------------------------------------------------------------
-        # Resolve hrefs against the final response URL; 1 href -> 1 URL.
-        chr_listing_url <- httr2::resp_url(resp)
-        chr_urls <- unique(vapply(
-          chr_hrefs,
-          function(href) {
-            httr2::req_url_relative(
-              httr2::request(chr_listing_url),
-              href
-            )$url
-          },
-          character(1),
-          USE.NAMES = FALSE
-        ))
-        # ----------------------------------------------------------------------
-        # Match 1 URL -> 1 filename; clean '?query'/'#fragment'.
-        chr_files <- vapply(
-          chr_urls,
-          function(url) {
-            utils::URLdecode(basename(httr2::url_parse(url)$path))
-          },
-          character(1),
-          USE.NAMES = FALSE
-        )
-        # ----------------------------------------------------------------------
-        # Enforce file naming convention:
-        # MERRA2_<3 digits>.<collection>.<8-digit date>.nc4[.xml].
-        chr_pattern <- paste0(
-          "^MERRA2_[0-9]{3}\\.",
-          collection,
-          "\\.([0-9]{8})\\.nc4(\\.xml)?$"
-        )
-        # ----------------------------------------------------------------------
-        # Filter to to-download URL and filename pairs.
-        lgl_keep <- grepl(chr_pattern, chr_files)
-        chr_urls <- chr_urls[lgl_keep]
-        chr_files <- chr_files[lgl_keep]
-        # ----------------------------------------------------------------------
-        # Replace complete match with '\\1' for caputred date.
-        chr_file_dates <- sub(chr_pattern, "\\1", chr_files)
-        lgl_keep <- chr_file_dates %in% df_month$date
-        chr_urls <- chr_urls[lgl_keep]
-        chr_files <- chr_files[lgl_keep]
-        chr_file_dates <- chr_file_dates[lgl_keep]
-        # ----------------------------------------------------------------------
-        # Require .nc4 data for every requested date; stop on partial result.
-        lgl_data <- endsWith(chr_files, ".nc4")
-        chr_missing <- setdiff(df_month$date, chr_file_dates[lgl_data])
-        if (length(chr_missing) > 0L) {
-          stop(
-            "Missing MERRA-2 data for ",
-            paste(chr_missing, collapse = ", "),
-            " in: ",
-            y,
-            call. = FALSE
-          )
-        }
-        lgl_keep <- lgl_data |
-          sub("\\.xml$", "", chr_files) %in% chr_files[lgl_data]
-        chr_urls <- chr_urls[lgl_keep]
-        chr_files <- chr_files[lgl_keep]
-        chr_file_dates <- chr_file_dates[lgl_keep]
-        # ----------------------------------------------------------------------
-        # Check for duplicates after duplicate filtering above.
-        if (anyDuplicated(chr_files)) {
-          stop("Multiple URLs map to the same file name in: ", y, call. = FALSE)
-        }
-        # ----------------------------------------------------------------------
-        # Return files, URLs, collection directory, and destination file.
-        df_y <- df_month[match(chr_file_dates, df_month$date), , drop = FALSE]
-        df_y$file <- chr_files
-        df_y$url <- chr_urls
-        lgl_meta <- endsWith(df_y$file, ".xml")
-        df_y$vdir[lgl_meta] <- file.path(df_y$vdir[lgl_meta], "metadata")
-        df_y$destfile <- file.path(df_y$vdir, df_y$file)
-        df_y
-      }
+  # Limit discovery to the requested UTC date range.
+  int_page_size <- 2000L
+  req <- httr2::request(chr_base) |>
+    httr2::req_url_query(
+      temporal = paste0(
+        format(min(date_parsed), "%Y-%m-%d"),
+        "T00:00:00Z,",
+        format(max(date_parsed), "%Y-%m-%d"),
+        "T23:59:59Z"
+      ),
+      page_size = int_page_size
+    ) |>
+    httr2::req_retry(
+      max_tries = max_tries,
+      retry_on_failure = TRUE,
+      is_transient = function(resp) {
+        httr2::resp_status(resp) %in% c(429, 500, 502, 503, 504)
+      },
+      backoff = function(i) stats::runif(1) * pmin(i^2, 30)
+    ) |>
+    httr2::req_timeout(timeout) |>
+    httr2::req_options(connecttimeout = min(30, timeout))
+  # ----------------------------------------------------------------------------
+  # Apply throttling to every page request.
+  if (rate_limit > 0) {
+    req <- httr2::req_throttle(
+      req,
+      capacity = 1L,
+      fill_time_s = rate_limit,
+      realm = paste0("amadeus:merra2:", httr2::url_parse(chr_base)$hostname)
     )
+  }
+  # ----------------------------------------------------------------------------
+  # Read the first page, then request the remaining pages reported by CMR.
+  resp <- httr2::req_perform(req)
+  num_hits <- as.numeric(httr2::resp_header(resp, "CMR-Hits"))
+  checkmate::assert_number(num_hits, lower = 0, finite = TRUE)
+  list_granules <- httr2::resp_body_json(resp)$feed$entry
+  for (i in seq_len(ceiling(num_hits / int_page_size))[-1L]) {
+    chr_cursor <- httr2::resp_header(resp, "CMR-Search-After")
+    checkmate::assert_string(chr_cursor, min.chars = 1L)
+    req <- httr2::req_headers(req, `CMR-Search-After` = chr_cursor)
+    resp <- httr2::req_perform(req)
+    list_granules <- c(list_granules, httr2::resp_body_json(resp)$feed$entry)
+  }
+  if (length(list_granules) != num_hits) {
+    stop("CMR pagination is incomplete.")
+  }
+  # ----------------------------------------------------------------------------
+  # Extract direct HTTPS data links and any advertised XML companions.
+  list_links <- unlist(
+    lapply(list_granules, function(granule) granule$links),
+    recursive = FALSE,
+    use.names = FALSE
   )
+  list_links <- Filter(
+    function(link) {
+      href <- link$href
+      if (
+        isTRUE(link$inherited) ||
+          !is.character(href) ||
+          length(href) != 1L ||
+          is.na(href) ||
+          !startsWith(href, "https://")
+      ) {
+        return(FALSE)
+      }
+      identical(link$rel, "http://esipfed.org/ns/fedsearch/1.1/data#") ||
+        (identical(
+          link$rel,
+          "http://esipfed.org/ns/fedsearch/1.1/metadata#"
+        ) &&
+          grepl("\\.nc4\\.xml($|[?#])", href))
+    },
+    list_links
+  )
+  chr_urls <- vapply(
+    list_links,
+    function(link) link$href,
+    character(1),
+    USE.NAMES = FALSE
+  )
+  # ----------------------------------------------------------------------------
+  # Match 1 URL -> 1 filename; clean '?query'/'#fragment'.
+  chr_urls <- unique(chr_urls)
+  chr_files <- vapply(
+    chr_urls,
+    function(url) {
+      utils::URLdecode(basename(httr2::url_parse(url)$path))
+    },
+    character(1),
+    USE.NAMES = FALSE
+  )
+  # ----------------------------------------------------------------------------
+  # Enforce file naming convention:
+  # MERRA2_<3 digits>.<collection>.<8-digit date>.nc4[.xml].
+  chr_pattern <- paste0(
+    "^MERRA2_[0-9]{3}\\.",
+    collection,
+    "\\.([0-9]{8})\\.nc4(\\.xml)?$"
+  )
+  lgl_keep <- grepl(chr_pattern, chr_files)
+  chr_urls <- chr_urls[lgl_keep]
+  chr_files <- chr_files[lgl_keep]
+  # ----------------------------------------------------------------------------
+  # Filter the date-range results to the exact requested days.
+  chr_file_dates <- sub(chr_pattern, "\\1", chr_files)
+  lgl_keep <- chr_file_dates %in% df$date
+  chr_urls <- chr_urls[lgl_keep]
+  chr_files <- chr_files[lgl_keep]
+  chr_file_dates <- chr_file_dates[lgl_keep]
+  # ----------------------------------------------------------------------------
+  # Require .nc4 data for every requested date; stop on partial result.
+  lgl_data <- endsWith(chr_files, ".nc4")
+  chr_missing <- setdiff(df$date, chr_file_dates[lgl_data])
+  if (length(chr_missing) > 0L) {
+    stop(
+      "Missing MERRA-2 data for ",
+      paste(chr_missing, collapse = ", "),
+      " in: ",
+      chr_base,
+      call. = FALSE
+    )
+  }
+  lgl_keep <- lgl_data |
+    sub("\\.xml$", "", chr_files) %in% chr_files[lgl_data]
+  chr_urls <- chr_urls[lgl_keep]
+  chr_files <- chr_files[lgl_keep]
+  chr_file_dates <- chr_file_dates[lgl_keep]
+  # ----------------------------------------------------------------------------
+  # Reject distinct URLs mapping to the same destination filename.
+  if (anyDuplicated(chr_files)) {
+    stop(
+      "Multiple URLs map to the same file name in: ",
+      chr_base,
+      call. = FALSE
+    )
+  }
+  # ----------------------------------------------------------------------------
+  # Return files, URLs, collection directory, and destination file.
+  df_download <- df[match(chr_file_dates, df$date), , drop = FALSE]
+  df_download$file <- chr_files
+  df_download$url <- chr_urls
+  lgl_meta <- endsWith(df_download$file, ".xml")
+  df_download$vdir[lgl_meta] <- file.path(
+    df_download$vdir[lgl_meta],
+    "metadata"
+  )
+  df_download$destfile <- file.path(df_download$vdir, df_download$file)
   # ----------------------------------------------------------------------------
   # Drop row names.
   rownames(df_download) <- NULL
@@ -585,7 +703,8 @@ discover_merra2 <- function(
 #' @param date character(1 or 2). Date (1) or start and end dates (2).
 #' Format YYYY-MM-DD (ex. September 1, 2023 = "2023-09-01").
 #' @param variable character(1). MERRA2 variable name(s). For daily corrected
-#'   Fire Weather Index files (`collection = "fwi"` during download), use one
+#'   Fire Weather Index files
+#'   (`collection = "globalfwi_merra2_corrected_daily"` during download), use one
 #'   of `"DC"`, `"DMC"`, `"FFMC"`, `"ISI"`, `"BUI"`, or `"FWI"` (or the full raw
 #'   layer name).
 #' @param path character(1). Directory with downloaded netCDF (`.nc4` or `.nc`)
@@ -746,7 +865,7 @@ process_merra2 <-
         data_raw,
         subset = data_variable_index
       )
-      if (collection == "fwi") {
+      if (collection == "globalfwi_merra2_corrected_daily") {
         #### set layer names for daily GlobalFWI files
         names(data_variable) <- paste0(
           gsub("_", ".", names(data_variable)),
@@ -816,13 +935,16 @@ process_merra2 <-
     }
     #### combine all layers in one call
     data_return <- terra::rast(data_list)
-    if (collection == "fwi") {
+    if (collection == "globalfwi_merra2_corrected_daily") {
       terra::crs(data_return) <- "EPSG:4326"
     } else {
       terra::crs(data_return) <- "EPSG:4267"
     }
     #### optional daily aggregation (not applicable to already-daily FWI)
-    if (isTRUE(daily_agg) && collection != "fwi") {
+    if (
+      isTRUE(daily_agg) &&
+        collection != "globalfwi_merra2_corrected_daily"
+    ) {
       t <- terra::time(data_return)
       if (!anyNA(t) && length(t) == terra::nlyr(data_return)) {
         date_str <- format(as.Date(t), "%Y%m%d")
@@ -869,7 +991,7 @@ process_merra2 <-
     message(paste0(
       "Returning ",
       ifelse(
-        collection == "fwi" || isTRUE(daily_agg),
+        collection == "globalfwi_merra2_corrected_daily" || isTRUE(daily_agg),
         "daily ",
         "hourly "
       ),
@@ -917,7 +1039,7 @@ process_merra2_time <-
       step <- seq(from = 0030, to = 2330, by = 100)
     } else if (code == "tavg3") {
       step <- seq(from = 0130, to = 2330, by = 300)
-    } else if (collection == "fwi") {
+    } else if (collection == "globalfwi_merra2_corrected_daily") {
       step <- 0000
     }
     pad_l <- stringi::stri_pad(step, side = "left", width = 4, pad = 0)
@@ -992,7 +1114,10 @@ get_merra2_info <- function(
       collection = TRUE
     ))
     vars <- info_normalize_layer_variables(names(data_raw))
-    if (length(collection) == 1L && collection == "fwi") {
+    if (
+      length(collection) == 1L &&
+        collection == "globalfwi_merra2_corrected_daily"
+    ) {
       vars <- sub("^MERRA2\\.CORRECTED_", "", vars)
     }
     vars <- sort(unique(vars[nzchar(vars)]))

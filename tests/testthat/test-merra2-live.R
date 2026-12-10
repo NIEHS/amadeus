@@ -73,14 +73,15 @@ testthat::test_that(
 
 testthat::test_that(
   paste0(
-    "download_merra2(collection='fwi', date=<single>): ",
+    "download_merra2(collection='globalfwi_merra2_corrected_daily', ",
+    "date=<single>): ",
     "downloads corrected fire weather index file"
   ),
   {
     skip_if_no_live_tests()
     dir <- withr::local_tempdir()
     amadeus::download_merra2(
-      collection = "fwi",
+      collection = "globalfwi_merra2_corrected_daily",
       date = c("2022-01-01", "2022-01-01"),
       directory_to_save = dir,
       acknowledgement = TRUE

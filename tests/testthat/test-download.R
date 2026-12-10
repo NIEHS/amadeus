@@ -2688,6 +2688,68 @@ testthat::test_that("download_run_method sets connecttimeout = 30L", {
   testthat::expect_equal(captured_req$options[["connecttimeout"]], 30L)
 })
 
+testthat::test_that("download_run_method(status=503/200/500/401): handles HTTP policies", {
+  # Keep httr2's retry/error handling real; replace only the network attempt.
+  # A valid HTTP 500 payload is deliberately accepted by this shared runner.
+  for (statuses in list(c(503L, 200L), 500L, 401L)) local({
+    calls <- 0L
+    destination <- file.path(withr::local_tempdir(), "data.nc4")
+    payload <- charToRaw("download fixture")
+    testthat::local_mocked_bindings(
+      req_perform1 = function(req, req_prep, path = NULL, ...) {
+        calls <<- calls + 1L
+        if (calls > length(statuses)) stop("Unexpected additional HTTP attempt.")
+        writeBin(payload, path)
+        httr2::response(
+          url = req$url,
+          status_code = statuses[[calls]],
+          headers = list("Content-Type" = "application/octet-stream"),
+          body = payload
+        )
+      },
+      sys_sleep = function(...) invisible(NULL),
+      .package = "httr2"
+    )
+    run <- function() suppressMessages(amadeus::download_run_method(
+      urls = "https://example.org/data.nc4",
+      destfiles = destination,
+      max_tries = 2L,
+      rate_limit = 1,
+      show_progress = FALSE
+    ))
+    if (tail(statuses, 1) == 401L) {
+      testthat::expect_warning(result <- run(), "1 file(s) failed to download",
+                              fixed = TRUE)
+      testthat::expect_equal(result$success, 0)
+      testthat::expect_equal(result$failed, 1)
+      testthat::expect_false(file.exists(destination))
+    } else {
+      result <- run()
+      testthat::expect_equal(result$success, 1)
+      testthat::expect_equal(result$failed, 0)
+      testthat::expect_identical(
+        readBin(destination, "raw", n = length(payload)), payload
+      )
+    }
+    testthat::expect_equal(calls, length(statuses))
+  })
+})
+
+testthat::test_that("sequence_dates(hyphen=TRUE/FALSE): orders inclusive year-boundary dates", {
+  expected <- c("2023-12-31", "2024-01-01", "2024-01-02")
+  for (hyphen in c(TRUE, FALSE)) {
+    result <- amadeus::sequence_dates(
+      date = c("2024-01-02", "2023-12-31"),
+      min = "2020-01-01",
+      max = "2025-01-01",
+      hyphen = hyphen
+    )
+    testthat::expect_identical(
+      result, if (hyphen) expected else gsub("-", "", expected, fixed = TRUE)
+    )
+  }
+})
+
 testthat::test_that("query_modis_granules CMR query body includes retry and timeout", {
   fn_body <- paste(deparse(body(query_modis_granules)), collapse = "\n")
   testthat::expect_match(fn_body, "req_retry")

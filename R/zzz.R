@@ -13,7 +13,7 @@
 #' the following columns:
 #' \describe{
 #'   \item{collection_id}{Collection identifier accepted by
-#'     [download_merra2()], including `"fwi"`.}
+#'     [download_merra2()], including `"globalfwi_merra2_corrected_daily"`.}
 #'   \item{esdt_name}{Earth Science Data Type (ESDT) short name.}
 #'   \item{DOI}{Digital Object Identifier for the product.}
 #'   \item{base_url}{Base URL used to construct download URLs.}

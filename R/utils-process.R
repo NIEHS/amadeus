@@ -211,7 +211,7 @@ process_collection <-
         )
       )
       if (collection == TRUE) {
-        return("fwi")
+        return("globalfwi_merra2_corrected_daily")
       }
       if (date == TRUE) {
         return(split_period[length(split_period) - 1])
