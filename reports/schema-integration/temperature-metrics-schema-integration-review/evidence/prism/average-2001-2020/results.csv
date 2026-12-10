@@ -1,0 +1,9 @@
+"metric","site_id","date","target_celsius","reference_celsius","difference_celsius","probability","meets_or_exceeds","reference_count","reference_start_year","reference_end_year"
+"historical_average","denver","2025-02-05",5.06329965591402,7.32969994386701,-2.26640028795225,NA,NA,20,2001,2020
+"historical_average","raleigh","2025-02-05",25.516300201416,11.517449998856,13.9988502025604,NA,NA,20,2001,2020
+"selected_prior_year","denver","2025-02-05",5.06329965591402,4.42999982833902,0.633299827575684,NA,NA,1,2021,2021
+"selected_prior_year","raleigh","2025-02-05",25.516300201416,11.675999641418,13.8403005599976,NA,NA,1,2021,2021
+"percentile","denver","2025-02-05",5.06329965591402,17.579100418091,NA,0.9,FALSE,930,1991,2020
+"percentile","denver","2025-02-05",5.06329965591402,19.454549503326,NA,0.95,FALSE,930,1991,2020
+"percentile","raleigh","2025-02-05",25.516300201416,19.595499610901,NA,0.9,TRUE,930,1991,2020
+"percentile","raleigh","2025-02-05",25.516300201416,21.547949695587,NA,0.95,TRUE,930,1991,2020

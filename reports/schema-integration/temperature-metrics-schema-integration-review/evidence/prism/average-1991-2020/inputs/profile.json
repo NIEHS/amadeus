@@ -1,0 +1,38 @@
+{
+  "id": "prism-tmax-reference-review-v1",
+  "version": "0.2.0-full-baseline-review",
+  "variable": "tmax",
+  "product_variable": "amadeus:pvar/prism.tmax",
+  "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+  "statistic": "daily_maximum",
+  "input_unit": "K",
+  "difference_unit": "K",
+  "baseline_start_year": 1991,
+  "baseline_end_year": 2020,
+  "window_half_width_days": 15,
+  "probabilities": [
+    0.9,
+    0.95
+  ],
+  "quantile_method": "continuous_linear_type7",
+  "comparison_operator": "greater_than_or_equal",
+  "day_start_utc": "12:00:00Z",
+  "missingness_policy": "reject_incomplete",
+  "scientific_review_status": "pending",
+  "source_start_year": 1981,
+  "historical_average_default_start_year": 1991,
+  "historical_average_default_end_year": 2020,
+  "historical_average_minimum_year_count": 2,
+  "product": "amadeus:product/prism.daily",
+  "dataset": "prism",
+  "native_unit": "Cel",
+  "normalization_scale": 1,
+  "normalization_offset": 273.15,
+  "label_to_interval_start_seconds": -43200,
+  "supported_metrics": [
+    "selected_prior_year",
+    "historical_average",
+    "percentile"
+  ],
+  "target_start_year": 2021
+}

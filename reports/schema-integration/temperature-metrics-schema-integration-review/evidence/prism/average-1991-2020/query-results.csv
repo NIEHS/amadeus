@@ -1,0 +1,5 @@
+"site_id","date","probability","target_celsius","threshold_celsius","meets_or_exceeds","reference_observations","reference_year_count","reference_start_year","reference_end_year","id","producer_event"
+"denver",2025-02-05,0.9,5.06329965591402,17.579100418091,FALSE,930,30,1991,2020,"heat:20261210T171821Z-file8e4d63a979/percentile/denver/0.9","heat:20261210T171821Z-file8e4d63a979/metric/percentile"
+"denver",2025-02-05,0.95,5.06329965591402,19.454549503326,FALSE,930,30,1991,2020,"heat:20261210T171821Z-file8e4d63a979/percentile/denver/0.95","heat:20261210T171821Z-file8e4d63a979/metric/percentile"
+"raleigh",2025-02-05,0.9,25.516300201416,19.595499610901,TRUE,930,30,1991,2020,"heat:20261210T171821Z-file8e4d63a979/percentile/raleigh/0.9","heat:20261210T171821Z-file8e4d63a979/metric/percentile"
+"raleigh",2025-02-05,0.95,25.516300201416,21.547949695587,TRUE,930,30,1991,2020,"heat:20261210T171821Z-file8e4d63a979/percentile/raleigh/0.95","heat:20261210T171821Z-file8e4d63a979/metric/percentile"

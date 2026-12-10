@@ -1,0 +1,14 @@
+{
+  "R": "R version 4.3.2 (2023-10-31)",
+  "packages": {
+    "amadeus": "2.1.2",
+    "terra": "1.9.48",
+    "ncdf4": "1.22",
+    "jsonlite": "2.0.0",
+    "jsonvalidate": "1.5.0",
+    "digest": "0.6.33",
+    "DBI": "1.3.0",
+    "duckdb": "1.1.3"
+  },
+  "runtime_contract_sha256": "2aa28308c7ff71b7dca44437696df7caef5dbc50745ee21884c21b06d4c72ea7"
+}

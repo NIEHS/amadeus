@@ -1,0 +1,14 @@
+{
+  "gridmet-tmax-reference-review-v1": {
+    "profile": "profiles/gridmet-tmax-reference-review-v1.json",
+    "adapter": "R/adapters/gridmet.R",
+    "request_schema": "contracts/request.schema.json",
+    "catalog": "catalog/gridmet.json"
+  },
+  "prism-tmax-reference-review-v1": {
+    "profile": "profiles/prism-tmax-reference-review-v1.json",
+    "adapter": "R/adapters/prism.R",
+    "request_schema": "contracts/prism-request.schema.json",
+    "catalog": "catalog/prism.json"
+  }
+}

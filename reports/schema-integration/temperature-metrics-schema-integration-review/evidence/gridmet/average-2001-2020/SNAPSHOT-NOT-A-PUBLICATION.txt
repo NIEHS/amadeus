@@ -1,0 +1,1 @@
+Selected read-only evidence: original database and source files are omitted. Acceptance.snapshot.json and publication-manifest.json retain the complete original run identity. Do not run query_store.R against this reduced snapshot. Complete accepted publications remain in the original local run folders.

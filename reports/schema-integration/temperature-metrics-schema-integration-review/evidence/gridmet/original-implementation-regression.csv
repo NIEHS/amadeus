@@ -1,0 +1,9 @@
+metric,site_id,probability,baseline_reference_celsius,release_reference_celsius,passed
+historical_average,denver,NA,7.92666666666702,7.92666666666702,True
+historical_average,raleigh,NA,11.2,11.2,True
+selected_prior_year,denver,NA,8.35000000000002,8.35000000000002,True
+selected_prior_year,raleigh,NA,9.75,9.75,True
+percentile,denver,0.9,16.75,16.75,True
+percentile,denver,0.95,18.505,18.505,True
+percentile,raleigh,0.9,19.85,19.85,True
+percentile,raleigh,0.95,21.905,21.905,True

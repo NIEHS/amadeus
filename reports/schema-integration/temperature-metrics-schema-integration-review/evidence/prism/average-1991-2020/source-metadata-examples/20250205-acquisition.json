@@ -1,0 +1,30 @@
+{
+  "date": "2025-02-05",
+  "started_utc": "2026-12-10T15:47:46.785535Z",
+  "finished_utc": "2026-12-10T15:47:46.999195Z",
+  "function_name": "download_prism",
+  "package_version": "2.1.2",
+  "function_sha256": "8b8433262036f8d9f8009d11e63922f5fc1d2dacdcfaaa8857d19d49c8553644",
+  "arguments": {
+    "time": "20250205",
+    "element": "tmax",
+    "data_type": "ts",
+    "format": "nc",
+    "acknowledgement": true,
+    "max_tries": 1,
+    "rate_limit": 2
+  },
+  "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/20250205?format=nc",
+  "summary": {
+    "success": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failed_urls": [],
+    "failed_files": []
+  },
+  "netcdf": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/temperature-metrics-reuse/cache/prism/20250205/data_files/prism_tmax_us_25m_20250205.nc",
+  "netcdf_sha256": "c0a3e83f65d2b9f932e60eb056521c11bec8425b66cfb798b7eab256d665935e",
+  "netcdf_bytes": 1578743,
+  "archive_sha256": "946795308a3cecb74fb6a688df936baa8571400153863f3d561b0bb35164db42",
+  "scope": "Actual observed Amadeus download-and-extract call; NetCDF is the captured output identity"
+}

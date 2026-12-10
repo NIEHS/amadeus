@@ -1,0 +1,16 @@
+test,expected,exit_code,passed
+unknown_metric,REQUEST_INVALID,1,True
+leap_day_target,UNSUPPORTED_LEAP_DAY,1,True
+percentile_cross_year_window,UNSUPPORTED_YEAR_BOUNDARY_WINDOW,1,True
+percentile_leap_window,UNSUPPORTED_LEAP_WINDOW,1,True
+baseline_includes_target,HISTORICAL_BASELINE_NOT_PRIOR_TO_TARGET,1,True
+one_year_baseline,HISTORICAL_BASELINE_TOO_SHORT,1,True
+unknown_profile,UNSUPPORTED_PROFILE,1,True
+before_prism_coverage,REQUEST_INVALID,1,True
+missing_baseline_pair,HISTORICAL_BASELINE_PAIR_REQUIRED,1,True
+reversed_baseline,HISTORICAL_BASELINE_REVERSED,1,True
+missing_cache,CACHE_COVERAGE_MISSING,1,True
+wrong_metadata_unit,SOURCE_UNIT_OR_PACKING,1,True
+wrong_metadata_clock,SOURCE_TEMPORAL_SUPPORT,1,True
+wrong_metadata_date,SOURCE_DATE_COVERAGE,1,True
+missing_percentile_source_day,CACHE_COVERAGE_MISSING,1,True

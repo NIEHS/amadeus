@@ -1,0 +1,32 @@
+{
+  "profile": "fresh-catalog-bridge-v1",
+  "scope": "Pinned dataset catalog and scoped fresh ordinary target values; actual acquisition/execution evidence is recorded separately",
+  "files": {
+    "catalog-context.json": {
+      "sha256": "0bc483809f0dbe93189b92329f720fb279f48874f2b480707c00d1ea2b541162",
+      "bytes": 2315
+    },
+    "catalog.schema.json": {
+      "sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+      "bytes": 234809
+    },
+    "parent.duckdb": {
+      "sha256": "3660b62f3d36970b66363095c67341140579888333bbd55fe3ba0393987dee4c",
+      "bytes": 1585152
+    },
+    "request.json": {
+      "sha256": "34a4725519c32825895794eaa40a6714bc518244a6bbba1686c72a395b4ead1f",
+      "bytes": 307
+    },
+    "sites.csv": {
+      "sha256": "2f80588cfd0d994f938137c2a34ff8fbf1e8b6ea49b174d842dd345c50b20f3b",
+      "bytes": 66
+    },
+    "effective-reference-periods.json": {
+      "sha256": "d80de7ed26f478d92b0fd18f1025941b02df427d45943159741d05d29ddb5aaa",
+      "bytes": 1196
+    }
+  },
+  "historical_parent_required": false,
+  "historical_missing_artifacts_recovered": false
+}

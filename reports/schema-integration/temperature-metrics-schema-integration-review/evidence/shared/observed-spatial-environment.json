@@ -1,0 +1,31 @@
+{
+  "R": "R version 4.3.2 (2023-10-31)",
+  "packages": {
+    "amadeus": "2.1.2",
+    "terra": "1.9.48",
+    "sf": "1.1.3",
+    "xml2": "1.5.1",
+    "ncdf4": "1.22",
+    "exactextractr": "0.10.1",
+    "DBI": "1.3.0",
+    "duckdb": "1.1.3",
+    "jsonvalidate": "1.5.0",
+    "jsonlite": "2.0.0",
+    "digest": "0.6.33"
+  },
+  "sf_external": {
+    "GEOS": "3.7.2",
+    "GDAL": "3.0.4",
+    "proj.4": "6.3.2",
+    "GDAL_with_GEOS": "true",
+    "USE_PROJ_H": "true",
+    "PROJ": "6.3.2"
+  },
+  "terra_external": {
+    "gdal": "3.0.4",
+    "proj": "6.3.2",
+    "geos": "3.7.2",
+    "TBB": false
+  },
+  "scope": "Observed qualification host; not a universal minimum-version guarantee"
+}

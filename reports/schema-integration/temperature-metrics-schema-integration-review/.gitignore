@@ -1,0 +1,12 @@
+/integration/cache/
+/integration/outputs/
+/integration/reports/
+/integration/*-cache-index.csv
+/integration/cache-index.csv
+/integration/*-config.json
+*.duckdb
+*.wal
+*.nc
+*.nc4
+*.zip
+*.tif

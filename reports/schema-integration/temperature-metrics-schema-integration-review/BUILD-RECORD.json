@@ -1,0 +1,32 @@
+{
+  "prepared_date": "2026-12-10",
+  "purpose": "Review packaging only; frozen runtime and original accepted publications unchanged",
+  "source_packets": [
+    {
+      "path": "reports/schema-integration/prism-full-baseline-review",
+      "packet_manifest_sha256": "50c7c940406f33b07d5547bcb3c181ef8f2da6c80c48a40e15b738aae7de552b"
+    },
+    {
+      "path": "prototypes/prism-full-baseline-qualification/reports/gridmet-custom-baseline-evidence",
+      "packet_manifest_sha256": "7445718599df3fb24fb446f35a26dcb809120389ca63f6533d9b4ea13637a4df"
+    }
+  ],
+  "runtime_contract_sha256": "2aa28308c7ff71b7dca44437696df7caef5dbc50745ee21884c21b06d4c72ea7",
+  "runtime_inputs": 37,
+  "scientific_approved": false,
+  "production_approved": false,
+  "staging_performed": false,
+  "commit_performed": false,
+  "push_performed": false,
+  "packaging_checks": {
+    "frozen_runtime_byte_identity": "passed",
+    "four_snapshot_receipt_chains_and_retained_files": "passed",
+    "source_packet_integrity_and_preservation": "passed",
+    "python_and_r_syntax": "passed",
+    "markdown_links_and_script_inventory": "passed",
+    "isolated_git_staged_bytes_with_autocrlf": "passed",
+    "git_whitespace": "passed",
+    "modified_or_unlisted_files_rejected": "passed",
+    "copied_query_script_gridmet_and_prism": "passed"
+  }
+}

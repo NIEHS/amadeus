@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": 3778,
+  "runtime_contract_sha256": "2aa28308c7ff71b7dca44437696df7caef5dbc50745ee21884c21b06d4c72ea7",
+  "default_run": "run-20261210T171417Z-file347c2bc5b",
+  "custom_run": "run-20261210T201715Z-file44c71becf",
+  "identical_cached_sources": 62,
+  "scientific_approved": false,
+  "production_approved": false
+}

@@ -1,0 +1,7 @@
+"test","passed"
+"four_observations",TRUE
+"two_dates",TRUE
+"unique_event_ids",TRUE
+"unique_asset_paths",TRUE
+"two_normalization_files",TRUE
+"no_source_repeat",TRUE

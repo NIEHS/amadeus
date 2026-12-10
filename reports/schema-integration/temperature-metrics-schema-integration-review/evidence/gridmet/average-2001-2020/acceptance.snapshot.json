@@ -1,0 +1,12 @@
+{
+  "technical_accepted": true,
+  "instance_sha256": "ab743802e8ae6b9917c2ccd6f61a9503067eedd70db92cd36f0a2a999ce112f0",
+  "manifest_sha256": "8be2c4ca8b75b177cf10df6ab1498d07ec36df4f8bbc0069354ea5b0b1afd009",
+  "runtime_contract_sha256": "2aa28308c7ff71b7dca44437696df7caef5dbc50745ee21884c21b06d4c72ea7",
+  "release_ready": false,
+  "scientific_approved": false,
+  "production_approved": false,
+  "current_runtime_complete": true,
+  "current_publication_complete": true,
+  "historical_parent_required": false
+}

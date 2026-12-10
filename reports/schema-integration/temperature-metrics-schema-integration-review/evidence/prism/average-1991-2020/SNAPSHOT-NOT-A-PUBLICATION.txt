@@ -1,0 +1,1 @@
+Selected evidence, not a complete queryable publication. Original database/raw sources and most per-day files are omitted. Original receipts describe the complete local run, not this reduced folder. normalization-all.csv is a derived concatenation for review; original per-day evidence remains in the complete run.

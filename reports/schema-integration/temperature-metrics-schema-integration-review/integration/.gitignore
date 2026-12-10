@@ -1,0 +1,15 @@
+# Local acquisition and complete publications; curate review evidence separately.
+cache/
+outputs/
+*.nc
+*.zip
+*.tif
+*.duckdb
+*.wal
+cache-index.csv
+average-cache-index.csv
+prism-config.json
+average-config.json
+reports/*-runs/
+reports/full-runs/
+reports/*/guard-*/

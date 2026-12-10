@@ -1,0 +1,5 @@
+"reference_kind","site_id","date","target_celsius","reference_celsius","difference_celsius","reference_count","reference_start_year","reference_end_year","id","producer_event"
+"historical_average","denver",2025-02-05,24.95,7.23500000000001,17.715,20,2001,2020,"heat:20261210T201715Z-file44c71becf/result/historical_average/denver","heat:20261210T201715Z-file44c71becf/metric/historical_average"
+"historical_average","raleigh",2025-02-05,8.15000000000003,11.59,-3.43999999999994,20,2001,2020,"heat:20261210T201715Z-file44c71becf/result/historical_average/raleigh","heat:20261210T201715Z-file44c71becf/metric/historical_average"
+"selected_prior_year","denver",2025-02-05,24.95,8.35000000000002,16.6,1,2021,2021,"heat:20261210T201715Z-file44c71becf/result/selected_prior_year/denver","heat:20261210T201715Z-file44c71becf/metric/selected_prior_year"
+"selected_prior_year","raleigh",2025-02-05,8.15000000000003,9.75,-1.59999999999997,1,2021,2021,"heat:20261210T201715Z-file44c71becf/result/selected_prior_year/raleigh","heat:20261210T201715Z-file44c71becf/metric/selected_prior_year"

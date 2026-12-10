@@ -1,0 +1,30 @@
+{
+  "date": "1991-02-05",
+  "started_utc": "2026-12-10T16:38:56.320224Z",
+  "finished_utc": "2026-12-10T16:38:58.260592Z",
+  "function_name": "download_prism",
+  "package_version": "2.1.2",
+  "function_sha256": "8b8433262036f8d9f8009d11e63922f5fc1d2dacdcfaaa8857d19d49c8553644",
+  "arguments": {
+    "time": "19910205",
+    "element": "tmax",
+    "data_type": "ts",
+    "format": "nc",
+    "acknowledgement": true,
+    "max_tries": 1,
+    "rate_limit": 2
+  },
+  "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/19910205?format=nc",
+  "summary": {
+    "success": 1,
+    "failed": 0,
+    "skipped": 0,
+    "failed_urls": [],
+    "failed_files": []
+  },
+  "netcdf": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/prism-full-baseline-qualification/cache/prism/19910205/data_files/prism_tmax_us_25m_19910205.nc",
+  "netcdf_sha256": "f528fcc8fe94f3b9d3c38280da1249e1f8722e900ebea4d9e391e16d83ba0519",
+  "netcdf_bytes": 1503580,
+  "archive_sha256": "d4b84e5482d7a3b04a3540bc94f21b89e21898dad44e3533ec1b05f02cc19eb1",
+  "scope": "Actual observed Amadeus download-and-extract call; NetCDF is the captured output identity"
+}

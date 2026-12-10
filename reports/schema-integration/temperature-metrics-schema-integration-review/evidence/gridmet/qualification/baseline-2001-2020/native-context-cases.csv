@@ -1,0 +1,9 @@
+"test","violations","passed"
+"null_unit",2,TRUE
+"null_value",2,TRUE
+"nonfinite_value",2,TRUE
+"wrong_value",2,TRUE
+"missing_parent",2,TRUE
+"wrong_date",2,TRUE
+"wrong_interval",2,TRUE
+"null_interval",2,TRUE

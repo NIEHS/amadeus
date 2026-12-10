@@ -1,0 +1,4 @@
+"target","threshold","expected","actual","passed"
+10,10,TRUE,TRUE,TRUE
+9.99999999,10,FALSE,FALSE,TRUE
+10.00000001,10,TRUE,TRUE,TRUE

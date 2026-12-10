@@ -1,0 +1,10 @@
+{
+  "structural": true,
+  "semantic_sql": true,
+  "recording": "Actual observed dataset-adapter operations",
+  "metric_selection": [
+    "selected_prior_year",
+    "historical_average",
+    "percentile"
+  ]
+}
