@@ -1,0 +1,29 @@
+file_relative_to_integration,role,responsibility,output
+profiles/amadeus_schema.yaml,build,Complete LinkML entry point importing the five modules,Generated request/publication schemas
+tools/build_runtime.py,developer build,Compile JSON Schemas and fingerprint runtime inputs,Three JSON Schemas; runtime-contract.json
+profiles/dataset-registry.json,dispatch configuration,Allowlisted dataset catalog/profile/adapter/schema bindings,Selected dataset interface
+R/run_request.R,shared runtime,"Resolve request and orchestrate native recording, metrics and publication",Fresh run and acceptance/failure outcome
+R/reference_policy.R,shared runtime,Validate and resolve inclusive average years separately from percentile years,Effective reference periods
+R/science.R,shared runtime,Delegate science callbacks to the selected adapter,Dataset observations
+R/adapters/gridmet.R,dataset adapter,Native target/prior-year calls; verified historical cache decoder,K observations and actual-operation evidence
+R/adapters/prism.R,dataset adapter,Verify PRISM metadata/receipts and perform native daily extraction,"Native Cel observations, controls and daily events"
+R/common.R,shared runtime,"Observation, asset, event and identity utilities",Linked records and source identities
+R/normalization.R,shared runtime,Record required affine unit transformations,Native/normalized evidence; harmonization events
+R/metrics.R,shared runtime,Build metric definitions/memberships and execute shared SQL,Comparison and percentile results with lineage
+contracts/target-minus-single-year.sql,shared calculation,Target minus selected-year temperature,Selected-year difference
+contracts/target-minus-reference.sql,shared calculation,AVG over selected reference rows then target minus mean,Historical-average difference
+contracts/percentile-threshold.sql,shared calculation,Type-7 quantiles at .90/.95 and inclusive threshold comparison,P90/P95 thresholds and indicators
+R/storage_boundary.R,shared storage boundary,"JSON/assets, typed staging, Parquet readback, semantic rules and reopen",Database receipt and validation evidence
+contracts/rules.json,shared semantic enforcement,"37 rules including units/time, membership, arithmetic and lineage",Violations or passing technical checks
+R/query_store.R,shared saved-query guard,Verify complete publication identity before querying,Result and lineage CSV
+tools/qualify.R,developer QA only,"Mutation, independent R quantile, context and publication-guard cases",Qualification JSON and CSV reports
+tools/audit_gridmet_custom_baseline.py,developer QA only,"Independent default/custom gridMET membership, arithmetic and invariance audit",gridMET paired audit
+tools/audit_full_baseline.py,developer QA only,Independent PRISM full-reference and selected-period audit,PRISM paired audit
+tools/plan_prism_sources.R,maintainer acquisition,Derive required source dates from request/profile,Daily source plan
+tools/acquire_prism.R,maintainer acquisition,Explicit paced/resumable native download calls,Raw cache and actual acquisition receipts
+tools/index_cache.R,maintainer setup,Index compatible existing gridMET source files,gridMET cache index
+tools/index_prism_cache.R,maintainer setup,Index acquired PRISM files/metadata/receipts,PRISM cache index
+tools/test_reference_policy.R,developer QA only,Check default/custom periods and invalid year selections,Reference policy test CSV
+tools/test_adapter_requests.py,developer QA only,PRISM invalid request/source-metadata rejection cases,CLI rejection CSV
+tools/test_prism_daily_identity.R,developer QA only,Check unique same-year daily events and repeated-date handling,Daily identity test CSV
+tools/run_full_qualification.py,PRISM maintainer QA only,Orchestrate PRISM pair and tests with standard-library monitoring,PRISM qualification status/resources

@@ -1,0 +1,18 @@
+flowchart TD
+  A[Shared LinkML YAML model plus dataset catalogs and profiles] --> B[Checkpoint 1: compile JSON Schemas and pin contract inputs]
+  B --> C[Request: dataset profile, sites, target, metrics and reference years]
+  C --> D[Checkpoint 2: request, source identity, coverage and metadata checks]
+  D --> E{Dataset adapter}
+  E --> G[gridMET: native K, fixed-MST daily support and recorded cache decoding]
+  E --> P[PRISM: native Cel, 12 UTC-ending day and recorded daily operations]
+  G --> H[Native values and actual provenance]
+  P --> H
+  H --> I[Explicit normalization where needed]
+  I --> J[Shared DuckDB metric SQL]
+  J --> K[Checkpoint 3: JSON, typed staging, Parquet readback and semantic SQL]
+  K --> L{All required checks pass?}
+  L -->|No| M[Failure evidence with no accepted publication]
+  L -->|Yes| N[Accepted Parquet and DuckDB with hash-bound receipts]
+  N --> O[Checkpoint 4: verify saved identity and query results and lineage]
+  Q[Human scientific and release approval pending] -.-> A
+  Q -.-> L
