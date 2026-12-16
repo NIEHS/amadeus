@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "date": "2026-12-16",
+  "layout": {
+    "producer": "catalog-source",
+    "ordinary": "dataset-workflow"
+  },
+  "runtime_contracts": {
+    "dataset_workflow": "cb36d9b790a875b8ba034283ea90a94a785ebc107d8d83862521a0b773fd675f",
+    "heat": "a36535bcd6b85674244f62795ef9829679352d958aa95b106f3d303b671a3c7d"
+  },
+  "catalog_json_unchanged": true,
+  "generated_request_and_publication_schemas_unchanged": true,
+  "daily_profiles_unchanged": true,
+  "sql_rules_and_metric_queries_unchanged": true,
+  "fresh_native_daily_variables": {
+    "gridmet": 16,
+    "prism": 7
+  },
+  "ordinary_records": {
+    "gridmet": 32,
+    "prism": 14
+  },
+  "comparison_results_each": 4,
+  "percentile_results_each": 4,
+  "native_amadeus_version": "2.1.2",
+  "reference_observations_reused": true,
+  "provider_downloads": false,
+  "catalog_tests": 12,
+  "ordinary_boundary_tests": 28,
+  "source_binding_rejections": 6,
+  "heat_each": {
+    "positive_rules": 37,
+    "negative_rules": 37,
+    "context_cases": 8,
+    "independent_quantiles": 4,
+    "ties": 3
+  },
+  "saved_replay_passed": true,
+  "result_comparisons_passed": true,
+  "independent_user_testing_completed": false,
+  "scientific_approved": false,
+  "production_approved": false,
+  "publication_compatibility": "Historical complete publications retained byte-for-byte and queried with current scripts; existing config keys, schema names, record IDs and output-child names retained"
+}

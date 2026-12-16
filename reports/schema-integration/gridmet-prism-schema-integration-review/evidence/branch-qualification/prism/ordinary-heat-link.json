@@ -1,0 +1,94 @@
+{
+  "scope": "Linked accepted publications with matching native target evidence; reference history belongs to metric publication",
+  "ordinary_run": "/tmp/gridmet-prism-prepush-qualification-20261215/prism/ordinary",
+  "ordinary_acceptance_sha256": "5dea9e9a625da4aa25a47184257a428c26ae95e307c2ff23ab3991fa59b28f0d",
+  "metric_run": "/tmp/gridmet-prism-prepush-qualification-20261215/prism/heat/run-20261215T203254Z-file6eb11179957",
+  "metric_acceptance_sha256": "dad73e601e2a7c32ea1cebe2e11509437fea36a41dd8a95f0c33c120b550f615",
+  "runtime_contract_sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333",
+  "effective_reference_periods": {
+    "historical_average": {
+      "start_year": 2001,
+      "end_year": 2020,
+      "year_count": 20,
+      "years": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "default_used": false,
+      "interpretation": "Selected-period same-calendar-date reference average; scientific approval pending"
+    },
+    "percentile": {
+      "start_year": 1991,
+      "end_year": 2020,
+      "years": [
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "window_half_width_days": 15,
+      "interpretation": "Unchanged percentile reference; independent of historical-average input"
+    }
+  },
+  "target_checks": [
+    {
+      "ordinary_observation": "prism:tmax:raleigh:2025-02-05",
+      "metric_target": "heat:20261215T203254Z-file6eb11179957/ordinary/raleigh/2025-02-05",
+      "source_sha256": "c0a3e83f65d2b9f932e60eb056521c11bec8425b66cfb798b7eab256d665935e",
+      "passed": true
+    },
+    {
+      "ordinary_observation": "prism:tmax:denver:2025-02-05",
+      "metric_target": "heat:20261215T203254Z-file6eb11179957/ordinary/denver/2025-02-05",
+      "source_sha256": "c0a3e83f65d2b9f932e60eb056521c11bec8425b66cfb798b7eab256d665935e",
+      "passed": true
+    }
+  ],
+  "technical_link_passed": true,
+  "scientific_approved": false,
+  "production_approved": false
+}

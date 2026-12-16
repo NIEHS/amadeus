@@ -1,0 +1,10 @@
+{
+  "profile": "prism-tmax-reference-review-v1",
+  "target_date": "2025-02-05",
+  "sites_csv": "raleigh.csv",
+  "metrics": [
+    "historical_average"
+  ],
+  "historical_baseline_start_year": 2020,
+  "historical_baseline_end_year": 2021
+}

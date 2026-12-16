@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-15",
+  "purpose": "Producer-based daily observation and optional heat exposure schema integration for gridMET and PRISM",
+  "target_repository": "https://github.com/NIEHS/amadeus",
+  "target_branch": "gridmet-catalog-schema-integration-review",
+  "target_amadeus_commit": "4c13ed34f6fd6dd72ecaac2c1efa2a4bc05581a0",
+  "target_amadeus_version": "2.1.2",
+  "producer_repository": "https://github.com/NIEHS/amadeus_schema",
+  "producer_branch": "validated_global_dataset_catalogs",
+  "producer_commit": "4885102cb86a56990a6b1f42446513dfc0d6f202",
+  "producer_generation_rerun": false,
+  "catalogs": {
+    "gridmet": {
+      "path": "integration/catalog/gridmet.json",
+      "sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275"
+    },
+    "prism": {
+      "path": "integration/catalog/prism.json",
+      "sha256": "2bbe0a7e85e54451a82cbf90f5edc84623f565d34ef42318ef01765f23785fa7"
+    }
+  },
+  "ordinary_runtime_contract_sha256": "cb36d9b790a875b8ba034283ea90a94a785ebc107d8d83862521a0b773fd675f",
+  "heat_runtime_contract_sha256": "a36535bcd6b85674244f62795ef9829679352d958aa95b106f3d303b671a3c7d",
+  "qualification": {
+    "passed": true,
+    "native_daily_variables": {
+      "gridmet": 16,
+      "prism": 7
+    },
+    "ordinary_rows": {
+      "gridmet": 32,
+      "prism": 14
+    },
+    "heat_comparison_results_each": 4,
+    "heat_percentile_results_each": 4,
+    "new_native_package_version": "2.1.2",
+    "historical_observations_reused": true,
+    "historical_native_processing_package_version": "2.0.4",
+    "scope": "Fresh native target processing/calculation for all 23 supported daily variables on the target branch, optional derivations from accepted historical observations, schema/storage/query acceptance, mutation tests and saved replay; no new downloads or repeat of all historical native calls",
+    "catalog_tests": 12,
+    "ordinary_boundary_query_tests": 28,
+    "source_binding_rejections": 6,
+    "heat_each": {
+      "positive_rules": 37,
+      "negative_rules": 37,
+      "context_cases": 8,
+      "quantile_oracle": 4,
+      "ties": 3
+    },
+    "results_match_earlier_native_2_0_4_evidence_within": 1e-07,
+    "saved_replay_clean_location_same_host_passed": true,
+    "consumer_import_and_linkml_rebuild_identical": true
+  },
+  "coverage": {
+    "catalog_bindings": 87,
+    "native_daily_bindings": 23,
+    "metadata_only_bindings": 64,
+    "sites": [
+      "raleigh",
+      "denver"
+    ],
+    "target_date": "2025-02-05",
+    "historical_mean_years": [
+      2001,
+      2020
+    ],
+    "prior_year": 2021,
+    "percentile_years": [
+      1991,
+      2020
+    ],
+    "percentile_half_window_days": 15,
+    "percentiles": [
+      0.9,
+      0.95
+    ]
+  },
+  "scientific_approved": false,
+  "producer_approved": false,
+  "production_approved": false,
+  "amadeus_package_implementation_changed": false,
+  "new_public_amadeus_api": false,
+  "new_runtime_ai_dependency": false,
+  "presentation_scope": "Two previously rendered producer-integration decks, 43 and 15 slides; branch-specific new 2.1.2 evidence is documented in this package rather than retroactively relabeling deck evidence",
+  "independent_user_testing_completed": false,
+  "historical_qualification_contracts": {
+    "ordinary": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333",
+    "heat": "6ad171e0155abfd8511f853ec71c029f2081c58512dbfbb9916bb092e4741ea4"
+  },
+  "layout_qualification": {
+    "passed": true,
+    "date": "2026-12-16",
+    "layout": {
+      "producer": "catalog-source",
+      "ordinary": "dataset-workflow"
+    },
+    "runtime_contracts": {
+      "dataset_workflow": "cb36d9b790a875b8ba034283ea90a94a785ebc107d8d83862521a0b773fd675f",
+      "heat": "a36535bcd6b85674244f62795ef9829679352d958aa95b106f3d303b671a3c7d"
+    },
+    "catalog_json_unchanged": true,
+    "generated_request_and_publication_schemas_unchanged": true,
+    "daily_profiles_unchanged": true,
+    "sql_rules_and_metric_queries_unchanged": true,
+    "fresh_native_daily_variables": {
+      "gridmet": 16,
+      "prism": 7
+    },
+    "ordinary_records": {
+      "gridmet": 32,
+      "prism": 14
+    },
+    "comparison_results_each": 4,
+    "percentile_results_each": 4,
+    "native_amadeus_version": "2.1.2",
+    "reference_observations_reused": true,
+    "provider_downloads": false,
+    "catalog_tests": 12,
+    "ordinary_boundary_tests": 28,
+    "source_binding_rejections": 6,
+    "heat_each": {
+      "positive_rules": 37,
+      "negative_rules": 37,
+      "context_cases": 8,
+      "independent_quantiles": 4,
+      "ties": 3
+    },
+    "saved_replay_passed": true,
+    "result_comparisons_passed": true,
+    "independent_user_testing_completed": false,
+    "scientific_approved": false,
+    "production_approved": false,
+    "publication_compatibility": "Historical complete publications retained byte-for-byte and queried with current scripts; existing config keys, schema names, record IDs and output-child names retained",
+    "evidence": "evidence/layout-qualification/qualification.json"
+  }
+}

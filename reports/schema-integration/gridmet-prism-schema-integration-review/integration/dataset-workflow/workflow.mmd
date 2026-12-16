@@ -1,0 +1,16 @@
+flowchart TD
+ A[Producer gridMET and PRISM catalogs at pinned commit] --> B[Matching producer schema and source-model identity checks]
+ B --> C[Derived daily profiles and explicit execution policy]
+ C --> D[Shared LinkML generation and pinned contracts]
+ D --> E[General request and actual source checks]
+ E --> F[Native Amadeus processing and calculation with scoped recording]
+ F --> G[Ordinary instance and 20-rule storage boundary]
+ G --> H[Parquet readback and database reopen then acceptance]
+ H --> I[Guarded ordinary queries]
+ H --> J{Heat exposure requested}
+ J -->|yes| K[Direct accepted target plus validated reference observations]
+ K --> L[Explicit normalization and three shared metric SQL calculations]
+ L --> M[Metric schema and 37-rule storage boundary]
+ M --> N[Accepted metric publication and guarded lineage queries]
+ J -->|no| I
+ O[Human scientific and release approval remains separate] -.-> N

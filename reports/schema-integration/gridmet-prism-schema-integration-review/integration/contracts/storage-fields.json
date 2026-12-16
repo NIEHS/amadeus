@@ -1,0 +1,914 @@
+{
+  "definitions": {
+    "class": "HistoricalTemperatureDefinition",
+    "table": "Temperature_definitions",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "definition_note": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "canonical_variable": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "CanonicalVariable",
+        "required": true
+      },
+      "product_variable": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "ProductVariable",
+        "required": true
+      },
+      "reference_kind": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "ReferenceKind",
+        "required": true
+      },
+      "reference_aggregation": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Aggregation",
+        "required": true
+      },
+      "temperature_statistic": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Statistic",
+        "required": true
+      },
+      "normalized_input_unit": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "InputUnit",
+        "required": true
+      },
+      "difference_unit_ucum": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "DeltaUnit",
+        "required": true
+      },
+      "missingness_policy": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Missingness",
+        "required": true
+      },
+      "leap_day_policy": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "LeapPolicy",
+        "required": true
+      },
+      "scientific_review_status": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Review",
+        "required": true
+      },
+      "requested_sites": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "string",
+        "required": true
+      },
+      "target_date": {
+        "type": "DATE",
+        "list": false,
+        "range": "date",
+        "required": true
+      },
+      "baseline_years": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "integer",
+        "required": false
+      },
+      "reference_year": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": false
+      },
+      "day_start_utc": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      }
+    }
+  },
+  "requests": {
+    "class": "TemperatureReferenceRequest",
+    "table": "Temperature_requests",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "definition": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "HistoricalTemperatureDefinition",
+        "required": true
+      },
+      "target_date": {
+        "type": "DATE",
+        "list": false,
+        "range": "date",
+        "required": true
+      },
+      "sites": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "string",
+        "required": true
+      },
+      "selected_years": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "integer",
+        "required": true
+      },
+      "scope": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      }
+    }
+  },
+  "observations": {
+    "class": "TemperatureObservation",
+    "table": "Temperature_observations",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "site_id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "lon": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "double",
+        "required": true
+      },
+      "lat": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "double",
+        "required": true
+      },
+      "date": {
+        "type": "DATE",
+        "list": false,
+        "range": "date",
+        "required": true
+      },
+      "valid_time_start": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": true
+      },
+      "valid_time_end": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": true
+      },
+      "product_variable": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "ProductVariable",
+        "required": true
+      },
+      "canonical_variable": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "CanonicalVariable",
+        "required": true
+      },
+      "statistic": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Statistic",
+        "required": true
+      },
+      "unit": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "InputUnit",
+        "required": true
+      },
+      "value": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "double",
+        "required": true
+      },
+      "extraction_method": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "source_asset": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureEvidenceAsset",
+        "required": true
+      },
+      "producer_event": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureExecutionEvent",
+        "required": true
+      }
+    }
+  },
+  "results": {
+    "class": "TemperatureResult",
+    "table": "Temperature_results",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "definition": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "HistoricalTemperatureDefinition",
+        "required": true
+      },
+      "request": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureReferenceRequest",
+        "required": true
+      },
+      "site_id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "target_observation": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureObservation",
+        "required": true
+      },
+      "reference_temperature": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "double",
+        "required": true
+      },
+      "reference_count": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": true
+      },
+      "value": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "double",
+        "required": true
+      },
+      "difference_unit_ucum": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "DeltaUnit",
+        "required": true
+      },
+      "producer_event": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureExecutionEvent",
+        "required": true
+      },
+      "output_asset": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureEvidenceAsset",
+        "required": true
+      }
+    }
+  },
+  "reference_members": {
+    "class": "TemperatureReferenceMember",
+    "table": "Temperature_reference_members",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "result": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureResult",
+        "required": true
+      },
+      "observation": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureObservation",
+        "required": true
+      }
+    }
+  },
+  "events": {
+    "class": "TemperatureExecutionEvent",
+    "table": "Temperature_events",
+    "fields": {
+      "implementation_sha256": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Sha256",
+        "required": true
+      },
+      "capture_scope": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "started_utc": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": true
+      },
+      "finished_utc": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": true
+      },
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "uriorcurie",
+        "required": true
+      },
+      "run_role": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "RunRoleEnum",
+        "required": true
+      },
+      "tool_name": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "tool_version": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "function_name": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "run_arguments": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "container_image_repository": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "container_image_digest": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "run_timestamp_utc": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": true
+      },
+      "run_duration_seconds": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "float",
+        "required": false
+      },
+      "run_environment": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "input_asset_ids": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "string",
+        "required": false
+      },
+      "input_file_sha256": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Sha256",
+        "required": false
+      },
+      "input_row_count": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": false
+      },
+      "output_file_sha256": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Sha256",
+        "required": false
+      },
+      "output_row_count": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": false
+      },
+      "upstream_runs": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "string",
+        "required": false
+      },
+      "status": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "RunStatusEnum",
+        "required": true
+      },
+      "log_excerpt": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "materialization_mode": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "MaterializationModeEnum",
+        "required": false
+      },
+      "bytes_transferred": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": false
+      },
+      "request_count": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": false
+      }
+    }
+  },
+  "assets": {
+    "class": "TemperatureEvidenceAsset",
+    "table": "Temperature_assets",
+    "fields": {
+      "evidence_kind": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "path_scope": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "EvidencePathScope",
+        "required": true
+      },
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "uriorcurie",
+        "required": true
+      },
+      "product": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Product",
+        "required": true
+      },
+      "asset_key": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "url": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "uri",
+        "required": false
+      },
+      "local_path": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "media_type": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "native_format": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "NativeFormatEnum",
+        "required": false
+      },
+      "size_bytes": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": true
+      },
+      "sha256": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Sha256",
+        "required": true
+      },
+      "source_last_modified": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": false
+      },
+      "download_timestamp_utc": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": false
+      },
+      "valid_time_start": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": false
+      },
+      "valid_time_end": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": false
+      },
+      "reference_time": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": false
+      },
+      "bbox_wkt": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "WktLiteral",
+        "required": false
+      },
+      "srid": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": false
+      },
+      "variables_present": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "ProductVariable",
+        "required": false
+      },
+      "vertical_levels_present": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "float",
+        "required": false
+      },
+      "stac_collection_id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "stac_item_id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      },
+      "materialization_mode": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "MaterializationModeEnum",
+        "required": true
+      },
+      "cache_expires_at": {
+        "type": "TIMESTAMP",
+        "list": false,
+        "range": "datetime",
+        "required": false
+      },
+      "value_state": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "ValueMaterializationEnum",
+        "required": true
+      },
+      "produced_by_run": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": false
+      }
+    }
+  },
+  "percentile_definitions": {
+    "table": "Temperature_percentile_definitions",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "target_date": {
+        "type": "DATE",
+        "list": false,
+        "range": "date",
+        "required": true
+      },
+      "sites": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "string",
+        "required": true
+      },
+      "product_variable": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "ProductVariable",
+        "required": true
+      },
+      "canonical_variable": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "CanonicalVariable",
+        "required": true
+      },
+      "statistic": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "Statistic",
+        "required": true
+      },
+      "input_unit": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "InputUnit",
+        "required": true
+      },
+      "baseline_start_year": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": true
+      },
+      "baseline_end_year": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": true
+      },
+      "window_half_width_days": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": true
+      },
+      "probabilities": {
+        "type": "VARCHAR",
+        "list": true,
+        "range": "double",
+        "required": true
+      },
+      "quantile_method": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "QuantileMethod",
+        "required": true
+      },
+      "comparison_operator": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "ThresholdOperator",
+        "required": true
+      },
+      "reference_distribution": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "CalendarWindowDistribution",
+        "required": true
+      },
+      "missingness_policy": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "MissingnessPolicy",
+        "required": true
+      },
+      "day_start_utc": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "leap_day_policy": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "year_boundary_policy": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "scientific_review_status": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "PendingScientificReview",
+        "required": true
+      }
+    },
+    "class": "TemperaturePercentileDefinition"
+  },
+  "percentile_reference_sets": {
+    "table": "Temperature_percentile_reference_sets",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "definition": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperaturePercentileDefinition",
+        "required": true
+      },
+      "site_id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "observation_count": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": true
+      },
+      "reference_year_count": {
+        "type": "BIGINT",
+        "list": false,
+        "range": "integer",
+        "required": true
+      }
+    },
+    "class": "TemperaturePercentileReferenceSet"
+  },
+  "percentile_reference_members": {
+    "table": "Temperature_percentile_reference_members",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "reference_set": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperaturePercentileReferenceSet",
+        "required": true
+      },
+      "observation": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureObservation",
+        "required": true
+      }
+    },
+    "class": "TemperaturePercentileReferenceMember"
+  },
+  "percentile_results": {
+    "table": "Temperature_percentile_results",
+    "fields": {
+      "id": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "string",
+        "required": true
+      },
+      "definition": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperaturePercentileDefinition",
+        "required": true
+      },
+      "reference_set": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperaturePercentileReferenceSet",
+        "required": true
+      },
+      "target_observation": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureObservation",
+        "required": true
+      },
+      "probability": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "double",
+        "required": true
+      },
+      "threshold_temperature": {
+        "type": "DOUBLE",
+        "list": false,
+        "range": "double",
+        "required": true
+      },
+      "threshold_unit": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "InputUnit",
+        "required": true
+      },
+      "meets_or_exceeds": {
+        "type": "BOOLEAN",
+        "list": false,
+        "range": "boolean",
+        "required": true
+      },
+      "producer_event": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureExecutionEvent",
+        "required": true
+      },
+      "output_asset": {
+        "type": "VARCHAR",
+        "list": false,
+        "range": "TemperatureEvidenceAsset",
+        "required": true
+      }
+    },
+    "class": "TemperaturePercentileResult"
+  }
+}

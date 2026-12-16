@@ -1,0 +1,88 @@
+dataset,product_variable,product,variable,native_unit,producer_contract_validated,native_daily_test_passed,status
+gridmet,amadeus:pvar/gridmet.pr,amadeus:product/gridmet,pr,mm,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.rmax,amadeus:product/gridmet,rmax,%,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.rmin,amadeus:product/gridmet,rmin,%,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.sph,amadeus:product/gridmet,sph,kg/kg,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.srad,amadeus:product/gridmet,srad,W/m2,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.th,amadeus:product/gridmet,th,deg,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.tmmn,amadeus:product/gridmet,tmmn,K,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.tmmx,amadeus:product/gridmet,tmmx,K,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.vs,amadeus:product/gridmet,vs,m/s,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.bi,amadeus:product/gridmet,bi,1,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.fm100,amadeus:product/gridmet,fm100,%,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.fm1000,amadeus:product/gridmet,fm1000,%,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.erc,amadeus:product/gridmet,erc,1,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.etr,amadeus:product/gridmet,etr,mm,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.pet,amadeus:product/gridmet,pet,mm,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet.vpd,amadeus:product/gridmet,vpd,kPa,True,True,qualified technical daily point case; scientific approval pending
+gridmet,amadeus:pvar/gridmet_drought.spei14d,amadeus:product/gridmet_drought_spei14d,spei14d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei14d.category,amadeus:product/gridmet_drought_spei14d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei30d,amadeus:product/gridmet_drought_spei30d,spei30d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei30d.category,amadeus:product/gridmet_drought_spei30d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei90d,amadeus:product/gridmet_drought_spei90d,spei90d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei90d.category,amadeus:product/gridmet_drought_spei90d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei180d,amadeus:product/gridmet_drought_spei180d,spei180d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei180d.category,amadeus:product/gridmet_drought_spei180d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei270d,amadeus:product/gridmet_drought_spei270d,spei270d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei270d.category,amadeus:product/gridmet_drought_spei270d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei1y,amadeus:product/gridmet_drought_spei1y,spei1y,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei1y.category,amadeus:product/gridmet_drought_spei1y,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei2y,amadeus:product/gridmet_drought_spei2y,spei2y,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei2y.category,amadeus:product/gridmet_drought_spei2y,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei5y,amadeus:product/gridmet_drought_spei5y,spei5y,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.spei5y.category,amadeus:product/gridmet_drought_spei5y,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi14d,amadeus:product/gridmet_drought_eddi14d,eddi14d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi14d.category,amadeus:product/gridmet_drought_eddi14d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi30d,amadeus:product/gridmet_drought_eddi30d,eddi30d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi30d.category,amadeus:product/gridmet_drought_eddi30d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi90d,amadeus:product/gridmet_drought_eddi90d,eddi90d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi90d.category,amadeus:product/gridmet_drought_eddi90d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi180d,amadeus:product/gridmet_drought_eddi180d,eddi180d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi180d.category,amadeus:product/gridmet_drought_eddi180d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi270d,amadeus:product/gridmet_drought_eddi270d,eddi270d,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi270d.category,amadeus:product/gridmet_drought_eddi270d,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi1y,amadeus:product/gridmet_drought_eddi1y,eddi1y,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi1y.category,amadeus:product/gridmet_drought_eddi1y,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi2y,amadeus:product/gridmet_drought_eddi2y,eddi2y,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi2y.category,amadeus:product/gridmet_drought_eddi2y,,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi5y,amadeus:product/gridmet_drought_eddi5y,eddi5y,1,True,False,metadata only; cadence/product/adapter qualification required
+gridmet,amadeus:pvar/gridmet_drought.eddi5y.category,amadeus:product/gridmet_drought_eddi5y,,1,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_ppt_daily_4km.ppt,amadeus:product/prism_ppt_daily_4km,ppt,mm,True,True,qualified technical daily point case; scientific approval pending
+prism,amadeus:pvar/prism_tmin_daily_4km.tmin,amadeus:product/prism_tmin_daily_4km,tmin,Cel,True,True,qualified technical daily point case; scientific approval pending
+prism,amadeus:pvar/prism_tmax_daily_4km.tmax,amadeus:product/prism_tmax_daily_4km,tmax,Cel,True,True,qualified technical daily point case; scientific approval pending
+prism,amadeus:pvar/prism_tmean_daily_4km.tmean,amadeus:product/prism_tmean_daily_4km,tmean,Cel,True,True,qualified technical daily point case; scientific approval pending
+prism,amadeus:pvar/prism_tdmean_daily_4km.tdmean,amadeus:product/prism_tdmean_daily_4km,tdmean,Cel,True,True,qualified technical daily point case; scientific approval pending
+prism,amadeus:pvar/prism_vpdmin_daily_4km.vpdmin,amadeus:product/prism_vpdmin_daily_4km,vpdmin,hPa,True,True,qualified technical daily point case; scientific approval pending
+prism,amadeus:pvar/prism_vpdmax_daily_4km.vpdmax,amadeus:product/prism_vpdmax_daily_4km,vpdmax,hPa,True,True,qualified technical daily point case; scientific approval pending
+prism,amadeus:pvar/prism_ppt_monthly_4km.ppt,amadeus:product/prism_ppt_monthly_4km,ppt,mm,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tmin_monthly_4km.tmin,amadeus:product/prism_tmin_monthly_4km,tmin,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tmax_monthly_4km.tmax,amadeus:product/prism_tmax_monthly_4km,tmax,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tmean_monthly_4km.tmean,amadeus:product/prism_tmean_monthly_4km,tmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tdmean_monthly_4km.tdmean,amadeus:product/prism_tdmean_monthly_4km,tdmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_vpdmin_monthly_4km.vpdmin,amadeus:product/prism_vpdmin_monthly_4km,vpdmin,hPa,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_vpdmax_monthly_4km.vpdmax,amadeus:product/prism_vpdmax_monthly_4km,vpdmax,hPa,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_ppt_annual_4km.ppt,amadeus:product/prism_ppt_annual_4km,ppt,mm,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tmin_annual_4km.tmin,amadeus:product/prism_tmin_annual_4km,tmin,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tmax_annual_4km.tmax,amadeus:product/prism_tmax_annual_4km,tmax,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tmean_annual_4km.tmean,amadeus:product/prism_tmean_annual_4km,tmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_tdmean_annual_4km.tdmean,amadeus:product/prism_tdmean_annual_4km,tdmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_vpdmin_annual_4km.vpdmin,amadeus:product/prism_vpdmin_annual_4km,vpdmin,hPa,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_vpdmax_annual_4km.vpdmax,amadeus:product/prism_vpdmax_annual_4km,vpdmax,hPa,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_4km.ppt,amadeus:product/prism_norm91_monthly_4km,ppt,mm,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_4km.tdmean,amadeus:product/prism_norm91_monthly_4km,tdmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_4km.tmax,amadeus:product/prism_norm91_monthly_4km,tmax,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_4km.tmean,amadeus:product/prism_norm91_monthly_4km,tmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_4km.tmin,amadeus:product/prism_norm91_monthly_4km,tmin,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_4km.vpdmax,amadeus:product/prism_norm91_monthly_4km,vpdmax,hPa,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_4km.vpdmin,amadeus:product/prism_norm91_monthly_4km,vpdmin,hPa,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.ppt,amadeus:product/prism_norm91_monthly_800m,ppt,mm,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.solclear,amadeus:product/prism_norm91_monthly_800m,solclear,MJ/m2/d,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.solslope,amadeus:product/prism_norm91_monthly_800m,solslope,MJ/m2/d,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.soltotal,amadeus:product/prism_norm91_monthly_800m,soltotal,MJ/m2/d,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.soltrans,amadeus:product/prism_norm91_monthly_800m,soltrans,1,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.tdmean,amadeus:product/prism_norm91_monthly_800m,tdmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.tmax,amadeus:product/prism_norm91_monthly_800m,tmax,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.tmean,amadeus:product/prism_norm91_monthly_800m,tmean,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.tmin,amadeus:product/prism_norm91_monthly_800m,tmin,Cel,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.vpdmax,amadeus:product/prism_norm91_monthly_800m,vpdmax,hPa,True,False,metadata only; cadence/product/adapter qualification required
+prism,amadeus:pvar/prism_norm91_monthly_800m.vpdmin,amadeus:product/prism_norm91_monthly_800m,vpdmin,hPa,True,False,metadata only; cadence/product/adapter qualification required

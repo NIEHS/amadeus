@@ -1,0 +1,1695 @@
+{
+  "schema_version": "ordinary-dataset-publication-v1",
+  "request": {
+    "dataset": "gridmet",
+    "variables": [
+      "bi",
+      "erc",
+      "etr",
+      "fm100",
+      "fm1000",
+      "pet",
+      "pr",
+      "rmax",
+      "rmin",
+      "sph",
+      "srad",
+      "th",
+      "tmmn",
+      "tmmx",
+      "vpd",
+      "vs"
+    ],
+    "start_date": "2025-02-05",
+    "end_date": "2025-02-05",
+    "sites_csv": "sites.csv",
+    "missingness_policy": "reject_nonfinite"
+  },
+  "locations": [
+    {
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796
+    },
+    {
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392
+    }
+  ],
+  "observations": [
+    {
+      "id": "gridmet:bi:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "bi",
+      "product_variable": "amadeus:pvar/gridmet.bi",
+      "canonical_variable": "amadeus:var/burning_index_fuel_model_g",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "1",
+      "value": 31,
+      "source_asset": "asset:1",
+      "calculated_asset": "asset:3",
+      "producer_event": "calculate:bi-2025-02-05"
+    },
+    {
+      "id": "gridmet:bi:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "bi",
+      "product_variable": "amadeus:pvar/gridmet.bi",
+      "canonical_variable": "amadeus:var/burning_index_fuel_model_g",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "1",
+      "value": 72,
+      "source_asset": "asset:1",
+      "calculated_asset": "asset:3",
+      "producer_event": "calculate:bi-2025-02-05"
+    },
+    {
+      "id": "gridmet:erc:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "erc",
+      "product_variable": "amadeus:pvar/gridmet.erc",
+      "canonical_variable": "amadeus:var/energy_release_component_fuel_model_g",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "1",
+      "value": 30,
+      "source_asset": "asset:5",
+      "calculated_asset": "asset:7",
+      "producer_event": "calculate:erc-2025-02-05"
+    },
+    {
+      "id": "gridmet:erc:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "erc",
+      "product_variable": "amadeus:pvar/gridmet.erc",
+      "canonical_variable": "amadeus:var/energy_release_component_fuel_model_g",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "1",
+      "value": 66,
+      "source_asset": "asset:5",
+      "calculated_asset": "asset:7",
+      "producer_event": "calculate:erc-2025-02-05"
+    },
+    {
+      "id": "gridmet:etr:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "etr",
+      "product_variable": "amadeus:pvar/gridmet.etr",
+      "canonical_variable": "amadeus:var/alfalfa_reference_evapotranspiration_daily_amount",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "mm",
+      "value": 1.5,
+      "source_asset": "asset:9",
+      "calculated_asset": "asset:11",
+      "producer_event": "calculate:etr-2025-02-05"
+    },
+    {
+      "id": "gridmet:etr:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "etr",
+      "product_variable": "amadeus:pvar/gridmet.etr",
+      "canonical_variable": "amadeus:var/alfalfa_reference_evapotranspiration_daily_amount",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "mm",
+      "value": 8.4,
+      "source_asset": "asset:9",
+      "calculated_asset": "asset:11",
+      "producer_event": "calculate:etr-2025-02-05"
+    },
+    {
+      "id": "gridmet:fm100:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "fm100",
+      "product_variable": "amadeus:pvar/gridmet.fm100",
+      "canonical_variable": "amadeus:var/dead_fuel_moisture_100hr",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 18.4,
+      "source_asset": "asset:13",
+      "calculated_asset": "asset:15",
+      "producer_event": "calculate:fm100-2025-02-05"
+    },
+    {
+      "id": "gridmet:fm100:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "fm100",
+      "product_variable": "amadeus:pvar/gridmet.fm100",
+      "canonical_variable": "amadeus:var/dead_fuel_moisture_100hr",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 9.5,
+      "source_asset": "asset:13",
+      "calculated_asset": "asset:15",
+      "producer_event": "calculate:fm100-2025-02-05"
+    },
+    {
+      "id": "gridmet:fm1000:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "fm1000",
+      "product_variable": "amadeus:pvar/gridmet.fm1000",
+      "canonical_variable": "amadeus:var/dead_fuel_moisture_1000hr",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 14.6,
+      "source_asset": "asset:17",
+      "calculated_asset": "asset:19",
+      "producer_event": "calculate:fm1000-2025-02-05"
+    },
+    {
+      "id": "gridmet:fm1000:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "fm1000",
+      "product_variable": "amadeus:pvar/gridmet.fm1000",
+      "canonical_variable": "amadeus:var/dead_fuel_moisture_1000hr",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 9.7,
+      "source_asset": "asset:17",
+      "calculated_asset": "asset:19",
+      "producer_event": "calculate:fm1000-2025-02-05"
+    },
+    {
+      "id": "gridmet:pet:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "pet",
+      "product_variable": "amadeus:pvar/gridmet.pet",
+      "canonical_variable": "amadeus:var/grass_reference_evapotranspiration_daily_amount",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "mm",
+      "value": 1.1,
+      "source_asset": "asset:21",
+      "calculated_asset": "asset:23",
+      "producer_event": "calculate:pet-2025-02-05"
+    },
+    {
+      "id": "gridmet:pet:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "pet",
+      "product_variable": "amadeus:pvar/gridmet.pet",
+      "canonical_variable": "amadeus:var/grass_reference_evapotranspiration_daily_amount",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "mm",
+      "value": 5.1,
+      "source_asset": "asset:21",
+      "calculated_asset": "asset:23",
+      "producer_event": "calculate:pet-2025-02-05"
+    },
+    {
+      "id": "gridmet:pr:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "pr",
+      "product_variable": "amadeus:pvar/gridmet.pr",
+      "canonical_variable": "amadeus:var/precipitation_daily_amount",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "mm",
+      "value": 0,
+      "source_asset": "asset:25",
+      "calculated_asset": "asset:27",
+      "producer_event": "calculate:pr-2025-02-05"
+    },
+    {
+      "id": "gridmet:pr:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "pr",
+      "product_variable": "amadeus:pvar/gridmet.pr",
+      "canonical_variable": "amadeus:var/precipitation_daily_amount",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "mm",
+      "value": 0,
+      "source_asset": "asset:25",
+      "calculated_asset": "asset:27",
+      "producer_event": "calculate:pr-2025-02-05"
+    },
+    {
+      "id": "gridmet:rmax:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "rmax",
+      "product_variable": "amadeus:pvar/gridmet.rmax",
+      "canonical_variable": "amadeus:var/relative_humidity_daily_maximum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 100,
+      "source_asset": "asset:29",
+      "calculated_asset": "asset:31",
+      "producer_event": "calculate:rmax-2025-02-05"
+    },
+    {
+      "id": "gridmet:rmax:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "rmax",
+      "product_variable": "amadeus:pvar/gridmet.rmax",
+      "canonical_variable": "amadeus:var/relative_humidity_daily_maximum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 69.6,
+      "source_asset": "asset:29",
+      "calculated_asset": "asset:31",
+      "producer_event": "calculate:rmax-2025-02-05"
+    },
+    {
+      "id": "gridmet:rmin:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "rmin",
+      "product_variable": "amadeus:pvar/gridmet.rmin",
+      "canonical_variable": "amadeus:var/relative_humidity_daily_minimum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 64.9,
+      "source_asset": "asset:33",
+      "calculated_asset": "asset:35",
+      "producer_event": "calculate:rmin-2025-02-05"
+    },
+    {
+      "id": "gridmet:rmin:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "rmin",
+      "product_variable": "amadeus:pvar/gridmet.rmin",
+      "canonical_variable": "amadeus:var/relative_humidity_daily_minimum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "%",
+      "value": 11.5,
+      "source_asset": "asset:33",
+      "calculated_asset": "asset:35",
+      "producer_event": "calculate:rmin-2025-02-05"
+    },
+    {
+      "id": "gridmet:sph:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "sph",
+      "product_variable": "amadeus:pvar/gridmet.sph",
+      "canonical_variable": "amadeus:var/specific_humidity_daily_mean",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "kg/kg",
+      "value": 0.00437,
+      "source_asset": "asset:37",
+      "calculated_asset": "asset:39",
+      "producer_event": "calculate:sph-2025-02-05"
+    },
+    {
+      "id": "gridmet:sph:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "sph",
+      "product_variable": "amadeus:pvar/gridmet.sph",
+      "canonical_variable": "amadeus:var/specific_humidity_daily_mean",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "kg/kg",
+      "value": 0.00339,
+      "source_asset": "asset:37",
+      "calculated_asset": "asset:39",
+      "producer_event": "calculate:sph-2025-02-05"
+    },
+    {
+      "id": "gridmet:srad:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "srad",
+      "product_variable": "amadeus:pvar/gridmet.srad",
+      "canonical_variable": "amadeus:var/surface_downwelling_shortwave_flux_daily_mean",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "W/m2",
+      "value": 90.9,
+      "source_asset": "asset:41",
+      "calculated_asset": "asset:43",
+      "producer_event": "calculate:srad-2025-02-05"
+    },
+    {
+      "id": "gridmet:srad:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "srad",
+      "product_variable": "amadeus:pvar/gridmet.srad",
+      "canonical_variable": "amadeus:var/surface_downwelling_shortwave_flux_daily_mean",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "W/m2",
+      "value": 132.8,
+      "source_asset": "asset:41",
+      "calculated_asset": "asset:43",
+      "producer_event": "calculate:srad-2025-02-05"
+    },
+    {
+      "id": "gridmet:th:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "th",
+      "product_variable": "amadeus:pvar/gridmet.th",
+      "canonical_variable": "amadeus:var/wind_direction_10m_daily_mean",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "deg",
+      "value": 77,
+      "source_asset": "asset:45",
+      "calculated_asset": "asset:47",
+      "producer_event": "calculate:th-2025-02-05"
+    },
+    {
+      "id": "gridmet:th:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "th",
+      "product_variable": "amadeus:pvar/gridmet.th",
+      "canonical_variable": "amadeus:var/wind_direction_10m_daily_mean",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "deg",
+      "value": 241,
+      "source_asset": "asset:45",
+      "calculated_asset": "asset:47",
+      "producer_event": "calculate:th-2025-02-05"
+    },
+    {
+      "id": "gridmet:tmmn:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "tmmn",
+      "product_variable": "amadeus:pvar/gridmet.tmmn",
+      "canonical_variable": "amadeus:var/air_temperature_daily_minimum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "K",
+      "value": 273.9,
+      "source_asset": "asset:49",
+      "calculated_asset": "asset:51",
+      "producer_event": "calculate:tmmn-2025-02-05"
+    },
+    {
+      "id": "gridmet:tmmn:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "tmmn",
+      "product_variable": "amadeus:pvar/gridmet.tmmn",
+      "canonical_variable": "amadeus:var/air_temperature_daily_minimum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "K",
+      "value": 273.7,
+      "source_asset": "asset:49",
+      "calculated_asset": "asset:51",
+      "producer_event": "calculate:tmmn-2025-02-05"
+    },
+    {
+      "id": "gridmet:tmmx:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "tmmx",
+      "product_variable": "amadeus:pvar/gridmet.tmmx",
+      "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "K",
+      "value": 281.3,
+      "source_asset": "asset:53",
+      "calculated_asset": "asset:55",
+      "producer_event": "calculate:tmmx-2025-02-05"
+    },
+    {
+      "id": "gridmet:tmmx:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "tmmx",
+      "product_variable": "amadeus:pvar/gridmet.tmmx",
+      "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "K",
+      "value": 298.1,
+      "source_asset": "asset:53",
+      "calculated_asset": "asset:55",
+      "producer_event": "calculate:tmmx-2025-02-05"
+    },
+    {
+      "id": "gridmet:vpd:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "vpd",
+      "product_variable": "amadeus:pvar/gridmet.vpd",
+      "canonical_variable": "amadeus:var/vapor_pressure_deficit_daily_mean",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "kPa",
+      "value": 0.16,
+      "source_asset": "asset:57",
+      "calculated_asset": "asset:59",
+      "producer_event": "calculate:vpd-2025-02-05"
+    },
+    {
+      "id": "gridmet:vpd:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "vpd",
+      "product_variable": "amadeus:pvar/gridmet.vpd",
+      "canonical_variable": "amadeus:var/vapor_pressure_deficit_daily_mean",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "kPa",
+      "value": 1.44,
+      "source_asset": "asset:57",
+      "calculated_asset": "asset:59",
+      "producer_event": "calculate:vpd-2025-02-05"
+    },
+    {
+      "id": "gridmet:vs:raleigh:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "vs",
+      "product_variable": "amadeus:pvar/gridmet.vs",
+      "canonical_variable": "amadeus:var/wind_speed_10m_daily_mean",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "m/s",
+      "value": 4.9,
+      "source_asset": "asset:61",
+      "calculated_asset": "asset:63",
+      "producer_event": "calculate:vs-2025-02-05"
+    },
+    {
+      "id": "gridmet:vs:denver:2025-02-05",
+      "dataset": "gridmet",
+      "variable": "vs",
+      "product_variable": "amadeus:pvar/gridmet.vs",
+      "canonical_variable": "amadeus:var/wind_speed_10m_daily_mean",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-05T07:00:00Z",
+      "valid_time_end": "2025-02-06T07:00:00Z",
+      "unit": "m/s",
+      "value": 5.7,
+      "source_asset": "asset:61",
+      "calculated_asset": "asset:63",
+      "producer_event": "calculate:vs-2025-02-05"
+    }
+  ],
+  "events": [
+    {
+      "id": "process:bi-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:32:58.963009Z",
+      "finished_utc": "2026-12-15T20:32:59.078606Z",
+      "inputs": [
+        "asset:1"
+      ],
+      "upstream": [],
+      "output_asset": "asset:2",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/bi\",\"variable\":\"bi\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:bi-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:32:59.082499Z",
+      "finished_utc": "2026-12-15T20:32:59.279716Z",
+      "inputs": [
+        "asset:1",
+        "asset:2"
+      ],
+      "upstream": [
+        "process:bi-2025-02-05"
+      ],
+      "output_asset": "asset:3",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/bi/bi_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:erc-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:00.758518Z",
+      "finished_utc": "2026-12-15T20:33:00.920041Z",
+      "inputs": [
+        "asset:5"
+      ],
+      "upstream": [],
+      "output_asset": "asset:6",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/erc\",\"variable\":\"erc\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:erc-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:00.924294Z",
+      "finished_utc": "2026-12-15T20:33:01.163300Z",
+      "inputs": [
+        "asset:5",
+        "asset:6"
+      ],
+      "upstream": [
+        "process:erc-2025-02-05"
+      ],
+      "output_asset": "asset:7",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/erc/erc_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:etr-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:02.753559Z",
+      "finished_utc": "2026-12-15T20:33:02.806115Z",
+      "inputs": [
+        "asset:9"
+      ],
+      "upstream": [],
+      "output_asset": "asset:10",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/etr\",\"variable\":\"etr\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:etr-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:02.808960Z",
+      "finished_utc": "2026-12-15T20:33:02.869074Z",
+      "inputs": [
+        "asset:9",
+        "asset:10"
+      ],
+      "upstream": [
+        "process:etr-2025-02-05"
+      ],
+      "output_asset": "asset:11",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/etr/etr_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:fm100-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:04.832964Z",
+      "finished_utc": "2026-12-15T20:33:04.886201Z",
+      "inputs": [
+        "asset:13"
+      ],
+      "upstream": [],
+      "output_asset": "asset:14",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/fm100\",\"variable\":\"fm100\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:fm100-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:04.889010Z",
+      "finished_utc": "2026-12-15T20:33:04.956007Z",
+      "inputs": [
+        "asset:13",
+        "asset:14"
+      ],
+      "upstream": [
+        "process:fm100-2025-02-05"
+      ],
+      "output_asset": "asset:15",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/fm100/fm100_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:fm1000-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:07.316531Z",
+      "finished_utc": "2026-12-15T20:33:07.369688Z",
+      "inputs": [
+        "asset:17"
+      ],
+      "upstream": [],
+      "output_asset": "asset:18",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/fm1000\",\"variable\":\"fm1000\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:fm1000-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:07.372564Z",
+      "finished_utc": "2026-12-15T20:33:07.442114Z",
+      "inputs": [
+        "asset:17",
+        "asset:18"
+      ],
+      "upstream": [
+        "process:fm1000-2025-02-05"
+      ],
+      "output_asset": "asset:19",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/fm1000/fm1000_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:pet-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:09.256146Z",
+      "finished_utc": "2026-12-15T20:33:09.307501Z",
+      "inputs": [
+        "asset:21"
+      ],
+      "upstream": [],
+      "output_asset": "asset:22",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/pet\",\"variable\":\"pet\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:pet-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:09.310264Z",
+      "finished_utc": "2026-12-15T20:33:09.366528Z",
+      "inputs": [
+        "asset:21",
+        "asset:22"
+      ],
+      "upstream": [
+        "process:pet-2025-02-05"
+      ],
+      "output_asset": "asset:23",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/pet/pet_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:pr-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:10.500098Z",
+      "finished_utc": "2026-12-15T20:33:10.550346Z",
+      "inputs": [
+        "asset:25"
+      ],
+      "upstream": [],
+      "output_asset": "asset:26",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/pr\",\"variable\":\"pr\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:pr-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:10.553215Z",
+      "finished_utc": "2026-12-15T20:33:10.611601Z",
+      "inputs": [
+        "asset:25",
+        "asset:26"
+      ],
+      "upstream": [
+        "process:pr-2025-02-05"
+      ],
+      "output_asset": "asset:27",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/pr/pr_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:rmax-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:12.601005Z",
+      "finished_utc": "2026-12-15T20:33:12.694045Z",
+      "inputs": [
+        "asset:29"
+      ],
+      "upstream": [],
+      "output_asset": "asset:30",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/rmax\",\"variable\":\"rmax\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:rmax-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:12.697300Z",
+      "finished_utc": "2026-12-15T20:33:12.769185Z",
+      "inputs": [
+        "asset:29",
+        "asset:30"
+      ],
+      "upstream": [
+        "process:rmax-2025-02-05"
+      ],
+      "output_asset": "asset:31",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/rmax/rmax_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:rmin-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:16.001013Z",
+      "finished_utc": "2026-12-15T20:33:16.051770Z",
+      "inputs": [
+        "asset:33"
+      ],
+      "upstream": [],
+      "output_asset": "asset:34",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/rmin\",\"variable\":\"rmin\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:rmin-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:16.054534Z",
+      "finished_utc": "2026-12-15T20:33:16.125922Z",
+      "inputs": [
+        "asset:33",
+        "asset:34"
+      ],
+      "upstream": [
+        "process:rmin-2025-02-05"
+      ],
+      "output_asset": "asset:35",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/rmin/rmin_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:sph-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:19.349232Z",
+      "finished_utc": "2026-12-15T20:33:19.400728Z",
+      "inputs": [
+        "asset:37"
+      ],
+      "upstream": [],
+      "output_asset": "asset:38",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/sph\",\"variable\":\"sph\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:sph-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:19.403560Z",
+      "finished_utc": "2026-12-15T20:33:19.471137Z",
+      "inputs": [
+        "asset:37",
+        "asset:38"
+      ],
+      "upstream": [
+        "process:sph-2025-02-05"
+      ],
+      "output_asset": "asset:39",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/sph/sph_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:srad-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:22.916161Z",
+      "finished_utc": "2026-12-15T20:33:22.970422Z",
+      "inputs": [
+        "asset:41"
+      ],
+      "upstream": [],
+      "output_asset": "asset:42",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/srad\",\"variable\":\"srad\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:srad-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:22.973439Z",
+      "finished_utc": "2026-12-15T20:33:23.048472Z",
+      "inputs": [
+        "asset:41",
+        "asset:42"
+      ],
+      "upstream": [
+        "process:srad-2025-02-05"
+      ],
+      "output_asset": "asset:43",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/srad/srad_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:th-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:25.040197Z",
+      "finished_utc": "2026-12-15T20:33:25.091931Z",
+      "inputs": [
+        "asset:45"
+      ],
+      "upstream": [],
+      "output_asset": "asset:46",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/th\",\"variable\":\"th\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:th-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:25.094914Z",
+      "finished_utc": "2026-12-15T20:33:25.147940Z",
+      "inputs": [
+        "asset:45",
+        "asset:46"
+      ],
+      "upstream": [
+        "process:th-2025-02-05"
+      ],
+      "output_asset": "asset:47",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/th/th_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:tmmn-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:26.713192Z",
+      "finished_utc": "2026-12-15T20:33:26.767883Z",
+      "inputs": [
+        "asset:49"
+      ],
+      "upstream": [],
+      "output_asset": "asset:50",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/tmmn\",\"variable\":\"tmmn\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:tmmn-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:26.771191Z",
+      "finished_utc": "2026-12-15T20:33:26.844096Z",
+      "inputs": [
+        "asset:49",
+        "asset:50"
+      ],
+      "upstream": [
+        "process:tmmn-2025-02-05"
+      ],
+      "output_asset": "asset:51",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/tmmn/tmmn_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:tmmx-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:29.686496Z",
+      "finished_utc": "2026-12-15T20:33:29.743123Z",
+      "inputs": [
+        "asset:53"
+      ],
+      "upstream": [],
+      "output_asset": "asset:54",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/tmmx\",\"variable\":\"tmmx\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:tmmx-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:29.746163Z",
+      "finished_utc": "2026-12-15T20:33:29.820479Z",
+      "inputs": [
+        "asset:53",
+        "asset:54"
+      ],
+      "upstream": [
+        "process:tmmx-2025-02-05"
+      ],
+      "output_asset": "asset:55",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/tmmx/tmmx_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:vpd-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:32.407607Z",
+      "finished_utc": "2026-12-15T20:33:32.460657Z",
+      "inputs": [
+        "asset:57"
+      ],
+      "upstream": [],
+      "output_asset": "asset:58",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/vpd\",\"variable\":\"vpd\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:vpd-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:32.463709Z",
+      "finished_utc": "2026-12-15T20:33:32.530464Z",
+      "inputs": [
+        "asset:57",
+        "asset:58"
+      ],
+      "upstream": [
+        "process:vpd-2025-02-05"
+      ],
+      "output_asset": "asset:59",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/vpd/vpd_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:vs-2025-02-05",
+      "role": "process",
+      "function_name": "process_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "03d2067ed699c25a1626ed638d90cb70cca1ab2ff73c9b840981bbab2dbcf3c0",
+      "started_utc": "2026-12-15T20:33:34.453572Z",
+      "finished_utc": "2026-12-15T20:33:34.506818Z",
+      "inputs": [
+        "asset:61"
+      ],
+      "upstream": [],
+      "output_asset": "asset:62",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/vs\",\"variable\":\"vs\",\"date\":[\"2025-02-05\",\"2025-02-05\"]}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:vs-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_gridmet",
+      "package_version": "2.1.2",
+      "function_sha256": "847a72180924f6f45af24330ceed8d7295f15b933dfe44619f4b8001693c5584",
+      "started_utc": "2026-12-15T20:33:34.509936Z",
+      "finished_utc": "2026-12-15T20:33:34.570703Z",
+      "inputs": [
+        "asset:61",
+        "asset:62"
+      ],
+      "upstream": [
+        "process:vs-2025-02-05"
+      ],
+      "output_asset": "asset:63",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/vs/vs_2025.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset:1",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/bi/bi_2025.nc",
+      "scope": "external_source",
+      "sha256": "ad419bb08c492774cf465c7bb10ef5b05d29f7f68955b6a882bdfc88777136cc",
+      "bytes": 64829299,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:2",
+      "path": "science/bi-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:bi-2025-02-05"
+    },
+    {
+      "id": "asset:3",
+      "path": "science/bi-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "b68f1e563be9d70ca04e84fefccf48b25545155fa6b4744ed70d566c6e4f5229",
+      "bytes": 71,
+      "producer_event": "calculate:bi-2025-02-05"
+    },
+    {
+      "id": "asset:4",
+      "path": "science/bi-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "7e07095a28fd4fb9ac77176cf11cf213ad4afaabc4699705948d1294178605ac",
+      "bytes": 98,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:5",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/erc/erc_2025.nc",
+      "scope": "external_source",
+      "sha256": "79f126d0b193786946563bd42e79693a4b840974c85ec1b01d948584bb241f99",
+      "bytes": 88732709,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:6",
+      "path": "science/erc-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:erc-2025-02-05"
+    },
+    {
+      "id": "asset:7",
+      "path": "science/erc-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "70f74b216f3cb9e89b54fd1c39ff509e73671382d2c6ef3c7d719f5b6d16404a",
+      "bytes": 72,
+      "producer_event": "calculate:erc-2025-02-05"
+    },
+    {
+      "id": "asset:8",
+      "path": "science/erc-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "c2d7fd35951a831d01efe7c030caff72574edc35a180816a9a807621475bb814",
+      "bytes": 98,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:9",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/etr/etr_2025.nc",
+      "scope": "external_source",
+      "sha256": "78e60ca29674b21cdbe6d02d5707a28ac16519171f01e3c0148de8121f6c2c91",
+      "bytes": 93084661,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:10",
+      "path": "science/etr-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:etr-2025-02-05"
+    },
+    {
+      "id": "asset:11",
+      "path": "science/etr-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "dd031f92251b386ab998fba6ef7ebaed01584dd6313aa29dd79e85d0d380e329",
+      "bytes": 74,
+      "producer_event": "calculate:etr-2025-02-05"
+    },
+    {
+      "id": "asset:12",
+      "path": "science/etr-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "cb367657695e0b8b8afb06be9657bd876b5e6850cf384da471f883fdbfab6a1a",
+      "bytes": 102,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:13",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/fm100/fm100_2025.nc",
+      "scope": "external_source",
+      "sha256": "93f58e7b1481a58177b1936d3395d6846b4beb9fcbc1f9b2c2a522e40b592234",
+      "bytes": 137188004,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:14",
+      "path": "science/fm100-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:fm100-2025-02-05"
+    },
+    {
+      "id": "asset:15",
+      "path": "science/fm100-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "c0315a29e859bbf9300c35d1ab0f2c95c778838947574646c6ff0e6d4d208656",
+      "bytes": 77,
+      "producer_event": "calculate:fm100-2025-02-05"
+    },
+    {
+      "id": "asset:16",
+      "path": "science/fm100-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "e649e6e0775bdc65a989cd84203f099dabd05cd20d178c95e107f09dc9a2adbf",
+      "bytes": 104,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:17",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/fm1000/fm1000_2025.nc",
+      "scope": "external_source",
+      "sha256": "2158e6cf4e8abd87c659fc2996c182382e14e315f823058dbfa14f6cacc98647",
+      "bytes": 135445972,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:18",
+      "path": "science/fm1000-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:fm1000-2025-02-05"
+    },
+    {
+      "id": "asset:19",
+      "path": "science/fm1000-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "c9b850fe5fa554b59841393f84fc7c1bdc416760e1556a2cdb1047d9d33acaad",
+      "bytes": 78,
+      "producer_event": "calculate:fm1000-2025-02-05"
+    },
+    {
+      "id": "asset:20",
+      "path": "science/fm1000-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "216a6b2d6999e91a78479304f97b5ce883a880b16fd41361b0e1a5e4f494e469",
+      "bytes": 104,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:21",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/pet/pet_2025.nc",
+      "scope": "external_source",
+      "sha256": "43c12f8ecd937ad4f946d1ca19c4df5e9cb620343d6b9b7559326499720334c8",
+      "bytes": 70389911,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:22",
+      "path": "science/pet-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:pet-2025-02-05"
+    },
+    {
+      "id": "asset:23",
+      "path": "science/pet-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "bc863ab7fc017f5590426c539d6cb24184eeb34e8c21b3d43d56cdfcd6abb8c0",
+      "bytes": 74,
+      "producer_event": "calculate:pet-2025-02-05"
+    },
+    {
+      "id": "asset:24",
+      "path": "science/pet-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "22bec329e497f96aa3b627f7a64dce3b26d70f3f952811895a7ce04cef1b2bc6",
+      "bytes": 102,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:25",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/pr/pr_2025.nc",
+      "scope": "external_source",
+      "sha256": "d5b1b1cc8c1af17fbd7d3bb0f376088d3cc627a489f06aa5402aa8ad9be151b7",
+      "bytes": 59045725,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:26",
+      "path": "science/pr-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:pr-2025-02-05"
+    },
+    {
+      "id": "asset:27",
+      "path": "science/pr-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "924496a64a39b22ced88fa9bb7e27816456bf197d329eae8d3a31022eda8b7af",
+      "bytes": 69,
+      "producer_event": "calculate:pr-2025-02-05"
+    },
+    {
+      "id": "asset:28",
+      "path": "science/pr-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "ae0c76321b297e0378cb2377097efa5108c062fa761d4d8133453ae696d1924b",
+      "bytes": 94,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:29",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/rmax/rmax_2025.nc",
+      "scope": "external_source",
+      "sha256": "88822d789142316e65d3b5d815c12d31c992d4732a5389f172ebddb567a5c87b",
+      "bytes": 175390786,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:30",
+      "path": "science/rmax-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:rmax-2025-02-05"
+    },
+    {
+      "id": "asset:31",
+      "path": "science/rmax-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "3adb5d7a187afd8639cfe1d46159328cc26730563a4a6e14f56827d2753b35bb",
+      "bytes": 76,
+      "producer_event": "calculate:rmax-2025-02-05"
+    },
+    {
+      "id": "asset:32",
+      "path": "science/rmax-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "29b25e82d59d80e818b2f25e1f9119aa4c614773f7e9cf907165ab563cadf4a4",
+      "bytes": 104,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:33",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/rmin/rmin_2025.nc",
+      "scope": "external_source",
+      "sha256": "d055302b8b90f49a8e2744b09624df108031f028487e96de49ace5775ff2def1",
+      "bytes": 196329919,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:34",
+      "path": "science/rmin-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:rmin-2025-02-05"
+    },
+    {
+      "id": "asset:35",
+      "path": "science/rmin-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "dfe346e3f64f25a087f4e978dbd77e7da272b7f88daa175b6e10c445100c1eb0",
+      "bytes": 77,
+      "producer_event": "calculate:rmin-2025-02-05"
+    },
+    {
+      "id": "asset:36",
+      "path": "science/rmin-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "4194cd4fb81c9c31de0b21495f2dcd03d73b49ff57692948bb0565ad16c240b8",
+      "bytes": 106,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:37",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/sph/sph_2025.nc",
+      "scope": "external_source",
+      "sha256": "6b709fb187a4ad05eae1746866e62a4ed11d8df0673018e883eaf8e11520b8db",
+      "bytes": 187991883,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:38",
+      "path": "science/sph-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:sph-2025-02-05"
+    },
+    {
+      "id": "asset:39",
+      "path": "science/sph-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "d0b1e4a8bf77f99768e4c544199b38f5a831f3257d19e806a09fb8fe4c202a59",
+      "bytes": 82,
+      "producer_event": "calculate:sph-2025-02-05"
+    },
+    {
+      "id": "asset:40",
+      "path": "science/sph-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "eb1f81d0eeaea9bd6fd16a7f3d48f20c77ddd4abf6856415e85cf3a7eac286af",
+      "bytes": 118,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:41",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/srad/srad_2025.nc",
+      "scope": "external_source",
+      "sha256": "eddba336f8d5c8b12d38235d54df6fe3f6dd9e5867deaf80cd7555187300af8b",
+      "bytes": 205861745,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:42",
+      "path": "science/srad-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:srad-2025-02-05"
+    },
+    {
+      "id": "asset:43",
+      "path": "science/srad-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "c5954bbdee68bbaf5d1b9134e4c4ba6ac17415b60009b11b20d05303e0d90107",
+      "bytes": 78,
+      "producer_event": "calculate:srad-2025-02-05"
+    },
+    {
+      "id": "asset:44",
+      "path": "science/srad-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "017a74a8b98bcf27327e16f8c73a6f2df07ee804f6b5cb5f970783d78ab05381",
+      "bytes": 108,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:45",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/th/th_2025.nc",
+      "scope": "external_source",
+      "sha256": "9b01a692fdcae7754cdb737126590364e871f9804f86682730c8c6a23e9b1bab",
+      "bytes": 28089159,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:46",
+      "path": "science/th-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:th-2025-02-05"
+    },
+    {
+      "id": "asset:47",
+      "path": "science/th-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "b9e1f30bb036e83628f6191a2a395454785250ff46966e78f8cdf92e68eef7d4",
+      "bytes": 72,
+      "producer_event": "calculate:th-2025-02-05"
+    },
+    {
+      "id": "asset:48",
+      "path": "science/th-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "1a4f01caf1cc9c1f988be9916607aaf056285e139108bd6024b1ff07ce73dde7",
+      "bytes": 100,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:49",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/tmmn/tmmn_2025.nc",
+      "scope": "external_source",
+      "sha256": "62b0a40cf97a8112ee96b6968a62471e77231a697d57b4809049691b4e00b417",
+      "bytes": 153438217,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:50",
+      "path": "science/tmmn-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:tmmn-2025-02-05"
+    },
+    {
+      "id": "asset:51",
+      "path": "science/tmmn-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "543d1d6ed42c57e88990f3d9e0e6b7a0a858397c789cded712f500b66fc814fd",
+      "bytes": 79,
+      "producer_event": "calculate:tmmn-2025-02-05"
+    },
+    {
+      "id": "asset:52",
+      "path": "science/tmmn-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "9c70d471dfc8983388a8c292ac03baeadbd5a841e0bbcbf12d3658a369d9a994",
+      "bytes": 110,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:53",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/tmmx/tmmx_2025.nc",
+      "scope": "external_source",
+      "sha256": "b8583ca388c016ceb2f6c071072e91bf29c106a57de5b2f372b05f5684c8e746",
+      "bytes": 151880260,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:54",
+      "path": "science/tmmx-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:tmmx-2025-02-05"
+    },
+    {
+      "id": "asset:55",
+      "path": "science/tmmx-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "40fe1b2954f240b89249eb2631fe40dc2408cd8a80c00546f2d0f28d73f6492e",
+      "bytes": 79,
+      "producer_event": "calculate:tmmx-2025-02-05"
+    },
+    {
+      "id": "asset:56",
+      "path": "science/tmmx-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "1f9971091e6d87d7bae8f929ef289c88f72e040f3f52499d65225622c088486a",
+      "bytes": 110,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:57",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/vpd/vpd_2025.nc",
+      "scope": "external_source",
+      "sha256": "4ee7918c61431e23fcf93b01a76b15993f5cdd236e2ecf1439a4a1b45e9f5992",
+      "bytes": 137656814,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:58",
+      "path": "science/vpd-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:vpd-2025-02-05"
+    },
+    {
+      "id": "asset:59",
+      "path": "science/vpd-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "076e6dd3b3b8e2faf3e603d19aa504b95c6e3885b42affbfa38fc22fddc71ea1",
+      "bytes": 76,
+      "producer_event": "calculate:vpd-2025-02-05"
+    },
+    {
+      "id": "asset:60",
+      "path": "science/vpd-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "29baa2534c02ddbc9c37ef548dbb2ec3147bba5bd2920e49516cc7cae1dcb873",
+      "bytes": 106,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:61",
+      "path": "/ddn/gs1/home/gemechunb/amadeus-direct-request-review/tools/schema-integration/gridmet-schema-test/outputs/run-ae1adb1cc291ba7a91cf/raw/vs/vs_2025.nc",
+      "scope": "external_source",
+      "sha256": "cc5b654c51c6bae8e55dd2d9dd1f015712dc6cd71ba302ece1da9cc152218e42",
+      "bytes": 59785856,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:62",
+      "path": "science/vs-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661,
+      "producer_event": "process:vs-2025-02-05"
+    },
+    {
+      "id": "asset:63",
+      "path": "science/vs-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "c589bd40c51cb64be5f6b31b87a3320222e94aabc1c68980b6a14f08111e1592",
+      "bytes": 73,
+      "producer_event": "calculate:vs-2025-02-05"
+    },
+    {
+      "id": "asset:64",
+      "path": "science/vs-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "4e2493f2324cf5fc0b0475505deb28b6b0d615e60b45a591b1ea5f635208ecb9",
+      "bytes": 102,
+      "producer_event": "registered_only"
+    }
+  ],
+  "runtime_contract_sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333"
+}

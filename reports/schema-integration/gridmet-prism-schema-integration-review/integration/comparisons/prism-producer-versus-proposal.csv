@@ -1,0 +1,8 @@
+variable,old_product_variable,producer_product_variable,producer_product,canonical_variable,native_unit,action
+ppt,not present,amadeus:pvar/prism_ppt_daily_4km.ppt,amadeus:product/prism_ppt_daily_4km,amadeus:var/precipitation_daily_amount,mm,new daily producer binding qualified natively
+tmin,not present,amadeus:pvar/prism_tmin_daily_4km.tmin,amadeus:product/prism_tmin_daily_4km,amadeus:var/air_temperature_daily_minimum,Cel,new daily producer binding qualified natively
+tmax,amadeus:pvar/prism.tmax,amadeus:pvar/prism_tmax_daily_4km.tmax,amadeus:product/prism_tmax_daily_4km,amadeus:var/air_temperature_daily_maximum,Cel,new native producer-identifier evidence; original accepted proposal unchanged
+tmean,not present,amadeus:pvar/prism_tmean_daily_4km.tmean,amadeus:product/prism_tmean_daily_4km,amadeus:var/prism_tmean_extrema_midpoint,Cel,new daily producer binding qualified natively
+tdmean,not present,amadeus:pvar/prism_tdmean_daily_4km.tdmean,amadeus:product/prism_tdmean_daily_4km,amadeus:var/prism_dew_point_temperature_daily_mean,Cel,new daily producer binding qualified natively
+vpdmin,not present,amadeus:pvar/prism_vpdmin_daily_4km.vpdmin,amadeus:product/prism_vpdmin_daily_4km,amadeus:var/prism_vapor_pressure_deficit_daily_minimum,hPa,new daily producer binding qualified natively
+vpdmax,not present,amadeus:pvar/prism_vpdmax_daily_4km.vpdmax,amadeus:product/prism_vpdmax_daily_4km,amadeus:var/prism_vapor_pressure_deficit_daily_maximum,hPa,new daily producer binding qualified natively

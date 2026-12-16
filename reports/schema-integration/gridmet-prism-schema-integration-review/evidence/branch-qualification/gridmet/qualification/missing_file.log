@@ -1,0 +1,3 @@
+Error in normalizePath(file.path(run, f), mustWork = TRUE) : 
+  path[1]="/tmp/gridmet-prism-prepush-qualification-20261215/gridmet-qualification/guard-missing_file/parquet/results.parquet": No such file or directory
+Execution halted

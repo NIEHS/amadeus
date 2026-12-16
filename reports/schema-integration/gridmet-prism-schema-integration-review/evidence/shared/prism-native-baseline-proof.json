@@ -1,0 +1,14 @@
+{
+  "native_reference_date_calculations": 931,
+  "target_imported_from_accepted_ordinary": true,
+  "historical_window": "1991-2020, +/-15 days around target calendar date; 930 reference dates per site",
+  "processing_package_versions": [
+    "2.0.4"
+  ],
+  "recorded_acquisition_versions": [
+    "2.1.2"
+  ],
+  "publication": "reports/prism-workflow/heat/run-20261215T181257Z-file6ec752d8b6e",
+  "technical_accepted": true,
+  "scientific_approved": false
+}

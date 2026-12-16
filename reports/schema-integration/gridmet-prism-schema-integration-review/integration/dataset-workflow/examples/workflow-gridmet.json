@@ -1,0 +1,6 @@
+{
+  "ordinary_request": "gridmet.json",
+  "source_index": "/absolute/path/to/verified-source-index.csv",
+  "heat_request": "../../examples/gridmet-custom-2001-2020.json",
+  "reference_publication": "/absolute/path/to/complete/accepted/producer-identifier-reference-publication"
+}

@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "technical_accepted": true,
+  "children": {
+    "ordinary": {
+      "path": "ordinary",
+      "acceptance_sha256": "adff3e532353558690e55e26a68f7b50003ddc3b11c5e5bd11520bee7bbdefe1"
+    },
+    "heat": {
+      "path": "heat/run-20261215T203406Z-file6eb312614be",
+      "acceptance_sha256": "c76c46e4b6692da8620382c260f707d78a2960e536400ce4b1bcec1e77f9a137"
+    }
+  },
+  "dataset": "gridmet",
+  "catalog_source_kind": "pinned_producer_snapshot",
+  "producer_approved": false,
+  "runtime_contract_sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333",
+  "scope": "Sequential ordinary publication and optional direct derivation; each child independently guarded; not a cross-publication atomic transaction",
+  "scientific_approved": false,
+  "production_approved": false
+}

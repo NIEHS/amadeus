@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "technical_accepted": true,
+  "children": {
+    "ordinary": {
+      "path": "ordinary",
+      "acceptance_sha256": "5dea9e9a625da4aa25a47184257a428c26ae95e307c2ff23ab3991fa59b28f0d"
+    },
+    "heat": {
+      "path": "heat/run-20261215T203254Z-file6eb11179957",
+      "acceptance_sha256": "dad73e601e2a7c32ea1cebe2e11509437fea36a41dd8a95f0c33c120b550f615"
+    }
+  },
+  "dataset": "prism",
+  "catalog_source_kind": "pinned_producer_snapshot",
+  "producer_approved": false,
+  "runtime_contract_sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333",
+  "scope": "Sequential ordinary publication and optional direct derivation; each child independently guarded; not a cross-publication atomic transaction",
+  "scientific_approved": false,
+  "production_approved": false
+}

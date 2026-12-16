@@ -1,0 +1,26 @@
+order,item,file,what_to_show
+01,Overview,README.md,"Purpose, scope and package map"
+02,Connected record walkthrough,RECORD-WALKTHROUGH.md,One record per dataset across four checkpoints and an expected rejection
+03,Four checkpoints,VALIDATION-PROTOCOL.md,"Input, script, rule, output and evidence per checkpoint"
+04,Producer catalog gridMET,integration/catalog/gridmet.json,Unmodified producer dataset metadata
+05,Producer catalog PRISM,integration/catalog/prism.json,Unmodified producer metadata; replaces local proposal
+06,Mapping and support,integration/dataset-workflow/catalog-build/field-mapping.csv,Producer fields to executable profile facts
+07,Ordinary model,integration/dataset-workflow/model/amadeus_ordinary.yaml,"Shared request, observation and publication definitions"
+08,Generated contract,integration/dataset-workflow/contracts/publication.schema.json,Build-generated structure used against actual instance
+09,Runner,integration/dataset-workflow/R/run_workflow.R,Coordinates native ordinary execution and optional heat
+10,Ordinary boundary,integration/dataset-workflow/R/storage.R,"Schema, SQL, Parquet readback and acceptance"
+11,Heat boundary,integration/R/storage_boundary.R,"Shared metric policy, storage rules and acceptance"
+12,gridMET instance,evidence/gridmet/snapshot/ordinary/schema-instance.json,Actual accepted ordinary instance
+13,PRISM instance,evidence/prism/snapshot/ordinary/schema-instance.json,Same structure applied to second dataset
+14,Heat results gridMET,evidence/gridmet/snapshot/heat/query-original-comparisons.csv,Mean and selected-year heat differences
+15,Heat results PRISM,evidence/prism/snapshot/heat/query-results.csv,Percentile thresholds using shared calculation
+16,Rejection coverage,evidence/branch-qualification/ordinary-boundary/boundary-tests.csv,Positive and deliberate invalid ordinary cases
+17,Heat rejection coverage,evidence/branch-qualification/prism/qualification/negative-rules.csv,All 37 heat rules independently exercised
+18,Fresh branch equality,evidence/branch-qualification/value-regression.csv,Current branch native outputs compared to prior evidence
+19,Saved replay,evidence/branch-qualification/saved-replay/replay-summary.csv,"Portable owned-publication guards, SQL and query evidence"
+20,Limits and next decisions,GAPS-AND-DECISIONS.csv,Traceable actions and needed evidence
+21,User testing,USER-TESTING.md,Saved and provisioned native execution instructions
+22,Saved replay quick start,QUICK-START.md,"Prerequisites, replay command and expected outcomes"
+23,Heat request inputs,METRIC-INPUTS.md,"User-selected fields, defaults and profile-controlled settings"
+24,Execution report,TEST-REPORT-TEMPLATE.md,Template linking checkpoint outcomes to test evidence
+25,Implementation directory layout,DIRECTORY-LAYOUT.md,Current directories and historical publication compatibility
