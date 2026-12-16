@@ -1,5 +1,12 @@
 # amadeus 2.1.3
 
+## TRI CSV compatibility
+
+- Fixed `process_tri()` and `get_tri_info()` when annual CSV files have
+  different column counts, column orders, or numeric header prefixes. Each
+  file's headers are normalized before combining columns by name, with absent
+  fields filled with `NA` in the combined raw data.
+
 ## Annual AQS data
 
 - Added `resolution_temporal = "annual"` to `download_aqs()` for annual
