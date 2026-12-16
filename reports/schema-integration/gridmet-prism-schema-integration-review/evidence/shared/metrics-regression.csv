@@ -1,0 +1,3 @@
+dataset,baseline,metric_results_compared,same_scientific_values_as_prior_review,catalog_identity_changed
+gridmet,2001-2020,8,True,False
+prism,2001-2020,8,True,True

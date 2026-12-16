@@ -1,0 +1,3 @@
+dataset,producer_bindings,ordinary_variables,ordinary_records,metric_observations,comparison_results,percentile_results,ordinary_sql_rules,metric_sql_rules,target_extraction_repeated_in_final_derivation,all_qualified_checks_passed
+gridmet,48,16,32,1864,4,4,20,37,False,True
+prism,39,7,14,1864,4,4,20,37,False,True

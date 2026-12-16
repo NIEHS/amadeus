@@ -1,0 +1,22 @@
+{
+  "finite_values": "SELECT count(*) FROM observations WHERE value IS NULL OR NOT isfinite(value)",
+  "complete_request_membership": "SELECT count(*) FROM ((SELECT dataset,variable,site_id,CAST(date AS DATE) date FROM expected EXCEPT ALL SELECT dataset,variable,site_id,date FROM observations) UNION ALL (SELECT dataset,variable,site_id,date FROM observations EXCEPT ALL SELECT dataset,variable,site_id,CAST(date AS DATE) date FROM expected))",
+  "unique_observation_ids": "SELECT count(*) FROM (SELECT id FROM observations GROUP BY id HAVING count(*)<>1)",
+  "unique_observation_grain": "SELECT count(*) FROM (SELECT dataset,variable,site_id,date FROM observations GROUP BY dataset,variable,site_id,date HAVING count(*)<>1)",
+  "catalog_unit_binding": "SELECT count(*) FROM observations o LEFT JOIN policy p ON o.dataset=p.dataset AND o.variable=p.variable WHERE p.variable IS NULL OR o.product_variable<>p.product_variable OR o.canonical_variable<>p.canonical_variable OR o.unit<>p.unit",
+  "location_binding": "SELECT count(*) FROM observations o LEFT JOIN locations l ON o.site_id=l.site_id WHERE l.site_id IS NULL OR NOT isfinite(o.lon) OR NOT isfinite(o.lat) OR abs(o.lon-CAST(l.lon AS DOUBLE))>1e-9 OR abs(o.lat-CAST(l.lat AS DOUBLE))>1e-9",
+  "physical_interval": "SELECT count(*) FROM observations o JOIN policy p ON o.dataset=p.dataset AND o.variable=p.variable WHERE o.valid_time_start IS NULL OR o.valid_time_end IS NULL OR o.valid_time_start<>CAST(o.date AS TIMESTAMP)+CAST(p.label_offset_seconds AS BIGINT)*INTERVAL '1 second' OR o.valid_time_end-o.valid_time_start<>CAST(p.duration_seconds AS BIGINT)*INTERVAL '1 second' ",
+  "ordinary_asset_binding": "SELECT count(*) FROM observations o LEFT JOIN assets a ON o.calculated_asset=a.id LEFT JOIN events e ON o.producer_event=e.id WHERE a.id IS NULL OR e.id IS NULL OR a.scope<>'publication_relative' OR a.producer_event<>e.id OR e.output_asset<>a.id OR e.role<>'calculate' OR e.function_name<>'calculate_'||o.dataset",
+  "ordinary_native_values": "SELECT count(*) FROM observations o LEFT JOIN native n ON o.calculated_asset=n.asset AND o.site_id=n.site_id WHERE n.asset IS NULL OR n.native_value IS NULL OR NOT isfinite(n.native_value) OR abs(o.value-n.native_value)>1e-7",
+  "independent_source_control": "SELECT count(*) FROM observations o LEFT JOIN controls c ON o.calculated_asset=c.asset AND o.site_id=c.site_id AND o.date=CAST(c.date AS DATE) WHERE c.asset IS NULL OR c.value IS NULL OR c.control_value IS NULL OR NOT isfinite(c.control_value) OR abs(o.value-c.value)>1e-7 OR abs(c.value-c.control_value)>1e-7",
+  "unique_native_evidence": "SELECT count(*) FROM (SELECT asset,site_id FROM native GROUP BY asset,site_id HAVING count(*)<>1)",
+  "unique_control_evidence": "SELECT count(*) FROM (SELECT asset,site_id,date FROM controls GROUP BY asset,site_id,date HAVING count(*)<>1)",
+  "source_lineage": "SELECT count(*) FROM observations o LEFT JOIN assets a ON o.source_asset=a.id WHERE a.id IS NULL OR a.scope<>'external_source' OR NOT EXISTS (SELECT 1 FROM event_inputs i WHERE i.event=o.producer_event AND i.asset=o.source_asset)",
+  "unique_event_ids": "SELECT count(*) FROM (SELECT id FROM events GROUP BY id HAVING count(*)<>1)",
+  "event_intervals": "SELECT count(*) FROM events WHERE CAST(finished_utc AS TIMESTAMP)<CAST(started_utc AS TIMESTAMP)",
+  "event_assets": "SELECT count(*) FROM events e LEFT JOIN assets a ON e.output_asset=a.id WHERE a.id IS NULL OR a.producer_event<>e.id",
+  "event_input_exists": "SELECT count(*) FROM event_inputs i LEFT JOIN events e ON i.event=e.id LEFT JOIN assets a ON i.asset=a.id WHERE e.id IS NULL OR a.id IS NULL",
+  "upstream_exists": "SELECT count(*) FROM upstream u LEFT JOIN events e ON u.event=e.id LEFT JOIN events p ON u.parent=p.id WHERE e.id IS NULL OR p.id IS NULL",
+  "processing_lineage": "SELECT count(*) FROM observations o WHERE NOT EXISTS (SELECT 1 FROM upstream u JOIN events p ON u.parent=p.id JOIN event_inputs i ON i.event=p.id AND i.asset=o.source_asset WHERE u.event=o.producer_event AND p.role='process' AND p.function_name='process_'||o.dataset)",
+  "provenance_cycles": "WITH RECURSIVE walk(origin,node,path,cycle) AS (SELECT event,parent,'|'||event||'|'||parent||'|',event=parent FROM upstream UNION ALL SELECT w.origin,u.parent,w.path||u.parent||'|',contains(w.path,'|'||u.parent||'|') FROM walk w JOIN upstream u ON w.node=u.event WHERE NOT w.cycle) SELECT count(*) FROM walk WHERE cycle"
+}

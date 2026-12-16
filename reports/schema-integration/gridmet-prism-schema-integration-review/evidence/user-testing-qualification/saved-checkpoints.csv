@@ -1,0 +1,5 @@
+"checkpoint","status","detail"
+"1. Build/pin","reused evidence","Pinned current inputs checked by replay; no new LinkML build"
+"2. Request/source/native execution","not exercised","No new acquisition, processing or calculation"
+"3. Post-calculation acceptance","reused evidence","Saved acceptance verified; 20 ordinary and 37 heat positive SQL rules rerun per dataset"
+"4. Publication verification/query","passed","Owned artifacts guarded and saved databases queried"

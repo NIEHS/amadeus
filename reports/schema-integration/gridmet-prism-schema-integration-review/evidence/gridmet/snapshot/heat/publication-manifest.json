@@ -1,0 +1,510 @@
+{
+  "revision": "temperature-publication-v1",
+  "files": {
+    "contract/percentile-threshold.sql": {
+      "sha256": "8d80e6a80d40e14dfb7955de7e3816eaecf2363f49d951e1a292ba72f02c89b2",
+      "bytes": 973
+    },
+    "contract/prism-request.schema.json": {
+      "sha256": "29b584e05bf24659337cdd6845971c7e4042b4ad363d0647d224a9cb6f1668c9",
+      "bytes": 1805
+    },
+    "contract/queries.json": {
+      "sha256": "121447ab4fedbdd2a02c4873391d39977824fefc1d5e03537a186556052c0157",
+      "bytes": 2482
+    },
+    "contract/query-lineage.sql": {
+      "sha256": "ddf6d186871411dfb565cd2d5189b5c08784c9c10a48fe217814f4cf98916586",
+      "bytes": 344
+    },
+    "contract/query-original-comparisons.sql": {
+      "sha256": "bb0c7d1ba0cbe7a5a07b47fad341b31c759396a50563f944338225478fe34065",
+      "bytes": 648
+    },
+    "contract/query-parent-binding.sql": {
+      "sha256": "81528fbc716576c2608c515e92ece72d6656f9abaf504a7d80dc8db6b7b21647",
+      "bytes": 809
+    },
+    "contract/query-results.sql": {
+      "sha256": "dcd5e4cf12fb17d8db9da9f6faea77b0c02e1f73faf5b8c4ca9230835df2515e",
+      "bytes": 570
+    },
+    "contract/request.schema.json": {
+      "sha256": "700ddd47ce5a55853cc235df183e5e2026379605831dc31ea9b4a241911d4361",
+      "bytes": 1822
+    },
+    "contract/rules.json": {
+      "sha256": "ec56754ec99ed0e8ce430c0e33e3d3e52976dc62585417c5617ab3d032bf31b8",
+      "bytes": 15624
+    },
+    "contract/storage-fields.json": {
+      "sha256": "75a74955f38602506e0c863f808f22340826a788c7e69bac8013d6478b17b010",
+      "bytes": 21339
+    },
+    "contract/storage-tables.sql": {
+      "sha256": "3c6fed1d7c25f70c4c130f388881e60ea21752b1b72d5f230b441adf64b1b1c5",
+      "bytes": 5091
+    },
+    "contract/target-minus-reference.sql": {
+      "sha256": "f5d5f99bf5e84b3bd4f22d36d734cbff36e6c603bb86ddf2630dcf348d4cc7f8",
+      "bytes": 478
+    },
+    "contract/target-minus-single-year.sql": {
+      "sha256": "6e90be2a3cc358c683b360c7e64d54fe4bcbf4a096d688fb868ad091a0457c0c",
+      "bytes": 495
+    },
+    "contract/temperature-publication.schema.json": {
+      "sha256": "4b3d9d895ea02ccb05287d62a476b027c5bae70543346cb5e554ffc93723f707",
+      "bytes": 34027
+    },
+    "database-receipt.json": {
+      "sha256": "c243e702729b7fa823f612b19d5f1362db11fd7ffcdf359af7805f8a2ad077a3",
+      "bytes": 862
+    },
+    "database/temperature.duckdb": {
+      "sha256": "9d192423ef49deb817639fd85ce8bb40332589a1a0e9059a91062c66466873db",
+      "bytes": 9449472
+    },
+    "environment.json": {
+      "sha256": "db20f67d86c7660f2453a0b3580348d3cb74b203c2b6c09d9592d851c822cc08",
+      "bytes": 348
+    },
+    "fresh-parent-audit.json": {
+      "sha256": "870b4b5b1ed25fdfb9c8ae51286d84bb30df52c8f35958024464ae156bee7719",
+      "bytes": 286
+    },
+    "inputs/catalog-context-manifest.json": {
+      "sha256": "b8d0f2d4450ab2a268e1d34a4d5ee2f3e6ebd39ac27069738d4d65c39ad5d1a0",
+      "bytes": 1144
+    },
+    "inputs/catalog-context.json": {
+      "sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275",
+      "bytes": 175084
+    },
+    "inputs/catalog.schema.json": {
+      "sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+      "bytes": 234809
+    },
+    "inputs/configuration.json": {
+      "sha256": "8658e615bb48acc882d11babc3c46738b757e535275265a4c5f21b6fac348958",
+      "bytes": 180
+    },
+    "inputs/effective-reference-periods.json": {
+      "sha256": "aa30145ab81818aa42642b03bd33557bcb5587d1dcab71b67451db4c5f8140ac",
+      "bytes": 1076
+    },
+    "inputs/ordinary-parent/1f9971091e6d87d7bae8f929ef289c88f72e040f3f52499d65225622c088486a-tmmx-2025-02-05-control.csv": {
+      "sha256": "1f9971091e6d87d7bae8f929ef289c88f72e040f3f52499d65225622c088486a",
+      "bytes": 110
+    },
+    "inputs/ordinary-parent/2151cba2203aab9f8b606a000f72fe6ccbc6dbb48c14c6cabc657b827fd78af7-schema-instance.json": {
+      "sha256": "2151cba2203aab9f8b606a000f72fe6ccbc6dbb48c14c6cabc657b827fd78af7",
+      "bytes": 69916
+    },
+    "inputs/ordinary-parent/3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31-tmmx-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "inputs/ordinary-parent/40fe1b2954f240b89249eb2631fe40dc2408cd8a80c00546f2d0f28d73f6492e-tmmx-2025-02-05-ordinary.csv": {
+      "sha256": "40fe1b2954f240b89249eb2631fe40dc2408cd8a80c00546f2d0f28d73f6492e",
+      "bytes": 79
+    },
+    "inputs/ordinary-parent/adff3e532353558690e55e26a68f7b50003ddc3b11c5e5bd11520bee7bbdefe1-acceptance.json": {
+      "sha256": "adff3e532353558690e55e26a68f7b50003ddc3b11c5e5bd11520bee7bbdefe1",
+      "bytes": 275
+    },
+    "inputs/ordinary-parent/ce026dfd62853501fb0910726df7c614cce8cbf831881ddd0fefc56d20359ecd-publication-manifest.json": {
+      "sha256": "ce026dfd62853501fb0910726df7c614cce8cbf831881ddd0fefc56d20359ecd",
+      "bytes": 10549
+    },
+    "inputs/parent.duckdb": {
+      "sha256": "3b94fc713b4b51953edb9f2f2153f0999516c2fc103142db51305fb06b9f456c",
+      "bytes": 1585152
+    },
+    "inputs/profile.json": {
+      "sha256": "487307e8d708a5c2bf983904c277f2a7b9dc7c934b769c997b06c4ff10bff34d",
+      "bytes": 1136
+    },
+    "inputs/reference-parent/104861cefc1b410eda750bac596534c18a1a5fc12ffdcbcb14f64f07d82fe7a5-1-tmmx-raleigh-1991-window.nc": {
+      "sha256": "104861cefc1b410eda750bac596534c18a1a5fc12ffdcbcb14f64f07d82fe7a5",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/1389dcdd3bef9181b9aa7888120d7230a61fccd68d19f1fceeb5ea27a44bcaef-acceptance.json": {
+      "sha256": "1389dcdd3bef9181b9aa7888120d7230a61fccd68d19f1fceeb5ea27a44bcaef",
+      "bytes": 513
+    },
+    "inputs/reference-parent/1852ba03f690c0c7ca746a3a86e6a5d8a308298d42a18ed1e0c6b9cdc622f103-47-tmmx-denver-2007-window.nc": {
+      "sha256": "1852ba03f690c0c7ca746a3a86e6a5d8a308298d42a18ed1e0c6b9cdc622f103",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/19ae41be36d346d42fe97d14b27cf3b28025abda623ee64ab8bd2d6df5db20e8-59-tmmx-denver-2019-window.nc": {
+      "sha256": "19ae41be36d346d42fe97d14b27cf3b28025abda623ee64ab8bd2d6df5db20e8",
+      "bytes": 4028
+    },
+    "inputs/reference-parent/1f397c0a0f2e126e5134ac3551933a21cc68cb2ea2358aa2b10a7fae0395f31b-27-tmmx-raleigh-2017-window.nc": {
+      "sha256": "1f397c0a0f2e126e5134ac3551933a21cc68cb2ea2358aa2b10a7fae0395f31b",
+      "bytes": 4028
+    },
+    "inputs/reference-parent/2a1932c1ea6e36b81a00fbd0f0e6bf43314e9b86105ab773a429d3facaa7d0c4-7-tmmx-raleigh-1997-window.nc": {
+      "sha256": "2a1932c1ea6e36b81a00fbd0f0e6bf43314e9b86105ab773a429d3facaa7d0c4",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/2e6fa0b7d5dbeeae9d4d0697906f5627855893e85eca33c40bcf4b11e0c970e7-16-tmmx-raleigh-2006-window.nc": {
+      "sha256": "2e6fa0b7d5dbeeae9d4d0697906f5627855893e85eca33c40bcf4b11e0c970e7",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/317eee0337cf0e55e26c910774ae77c6f7f4b008b1b85a925665325499e018e4-53-tmmx-denver-2013-window.nc": {
+      "sha256": "317eee0337cf0e55e26c910774ae77c6f7f4b008b1b85a925665325499e018e4",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/366fd3e8a1761b072ec8c2aae262fc91eae1a5ae62891fbd57b4978c3d935f1f-34-tmmx-denver-1994-window.nc": {
+      "sha256": "366fd3e8a1761b072ec8c2aae262fc91eae1a5ae62891fbd57b4978c3d935f1f",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/3ecb7c82409dbc7cd1be83299bfa267e4fe2b78227a9261af82021cccb6ce71d-33-tmmx-denver-1993-window.nc": {
+      "sha256": "3ecb7c82409dbc7cd1be83299bfa267e4fe2b78227a9261af82021cccb6ce71d",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/40f90f8577768b63d99b3621eefbc78a348cbb7ad717f2e04b0ca3d0752bda46-reference-observations.json": {
+      "sha256": "40f90f8577768b63d99b3621eefbc78a348cbb7ad717f2e04b0ca3d0752bda46",
+      "bytes": 1220624
+    },
+    "inputs/reference-parent/464b3ee044eb7cb0b322ad3a9933d163dbb4e91f8e785b8ec48db1abd9aff759-24-tmmx-raleigh-2014-window.nc": {
+      "sha256": "464b3ee044eb7cb0b322ad3a9933d163dbb4e91f8e785b8ec48db1abd9aff759",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/49cdf59dc8efb09e21e4b55c02d4b89ffd0bc49406a8d51ac839a800dc81f297-55-tmmx-denver-2015-window.nc": {
+      "sha256": "49cdf59dc8efb09e21e4b55c02d4b89ffd0bc49406a8d51ac839a800dc81f297",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/4abe87dce35bc4c18952cbc859bf88ba4d148e0b72bd7bf1653768435e0cafc4-36-tmmx-denver-1996-window.nc": {
+      "sha256": "4abe87dce35bc4c18952cbc859bf88ba4d148e0b72bd7bf1653768435e0cafc4",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/50536500f789c2b92132acb5a17a7022390b3aeeaaff3ac623c369c0d077bf5b-39-tmmx-denver-1999-window.nc": {
+      "sha256": "50536500f789c2b92132acb5a17a7022390b3aeeaaff3ac623c369c0d077bf5b",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/54b9d5037ffe7e6ae8bca05fa8d3c1eae88ef21f31555bb45bffadc07354e8ce-21-tmmx-raleigh-2011-window.nc": {
+      "sha256": "54b9d5037ffe7e6ae8bca05fa8d3c1eae88ef21f31555bb45bffadc07354e8ce",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/5c0c21dddaf9491ab2d37a15614f33ea96f13d24bc44716d96c36522f97af321-25-tmmx-raleigh-2015-window.nc": {
+      "sha256": "5c0c21dddaf9491ab2d37a15614f33ea96f13d24bc44716d96c36522f97af321",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/61a5d84e84bfbbb125edfde898f6e60f7d258e7ff3482845518513cee7025e30-6-tmmx-raleigh-1996-window.nc": {
+      "sha256": "61a5d84e84bfbbb125edfde898f6e60f7d258e7ff3482845518513cee7025e30",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/6266405cec968773f578b8adbacb745c2d4f6529fe7e7f3eb82705db5ec1ff94-35-tmmx-denver-1995-window.nc": {
+      "sha256": "6266405cec968773f578b8adbacb745c2d4f6529fe7e7f3eb82705db5ec1ff94",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/6676d2186442536ee98901608e72e879c8937700873337713dbf2c25f3a83a1f-49-tmmx-denver-2009-window.nc": {
+      "sha256": "6676d2186442536ee98901608e72e879c8937700873337713dbf2c25f3a83a1f",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/6bfc8f82909a103b203733b45eb4e6e2ecb79259c93c12766efdfd98b3115f6d-3-tmmx-raleigh-1993-window.nc": {
+      "sha256": "6bfc8f82909a103b203733b45eb4e6e2ecb79259c93c12766efdfd98b3115f6d",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/6d68057f0c8571001a21b20906b0bb3bae1093a50369cce843b464bc088d8759-5-tmmx-raleigh-1995-window.nc": {
+      "sha256": "6d68057f0c8571001a21b20906b0bb3bae1093a50369cce843b464bc088d8759",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/6e3ee3831d880117a75226462cfe3f966e334886873609c90acdcb54e78b1675-ordinary-2021.csv": {
+      "sha256": "6e3ee3831d880117a75226462cfe3f966e334886873609c90acdcb54e78b1675",
+      "bytes": 79
+    },
+    "inputs/reference-parent/6e850bb8c0a64862f6074e3f2bebb0f68f030d539470484c90a162f67af65cc4-28-tmmx-raleigh-2018-window.nc": {
+      "sha256": "6e850bb8c0a64862f6074e3f2bebb0f68f030d539470484c90a162f67af65cc4",
+      "bytes": 4028
+    },
+    "inputs/reference-parent/6fb0d7c61c0e6ddec60e072f49a62685c643fafd7332b24931fb35e16402ed31-4-tmmx-raleigh-1994-window.nc": {
+      "sha256": "6fb0d7c61c0e6ddec60e072f49a62685c643fafd7332b24931fb35e16402ed31",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/79de20253b89909d2cbfb43d66154820764bbc339677db2c9640f67d5c803bdd-50-tmmx-denver-2010-window.nc": {
+      "sha256": "79de20253b89909d2cbfb43d66154820764bbc339677db2c9640f67d5c803bdd",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/7c0f5b5e0946af4a4fae9d82672892498fa1d346219ce2b6ef028e07f83e8a69-processed-2021.json": {
+      "sha256": "7c0f5b5e0946af4a4fae9d82672892498fa1d346219ce2b6ef028e07f83e8a69",
+      "bytes": 146
+    },
+    "inputs/reference-parent/7cd6907750c4e177cac13d830962b2084f1bfe376c2b74c4f2852ea43c689ffe-51-tmmx-denver-2011-window.nc": {
+      "sha256": "7cd6907750c4e177cac13d830962b2084f1bfe376c2b74c4f2852ea43c689ffe",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/7d5a4daee3afb21eb8b6a570e13e2d9d9957c3bc70ddef055ec1fed7d962fac5-8-tmmx-raleigh-1998-window.nc": {
+      "sha256": "7d5a4daee3afb21eb8b6a570e13e2d9d9957c3bc70ddef055ec1fed7d962fac5",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/7f13cc3cbf1452291d058e0a0bfb6d48438d82f049a9bb424aa82f4edc76e625-41-tmmx-denver-2001-window.nc": {
+      "sha256": "7f13cc3cbf1452291d058e0a0bfb6d48438d82f049a9bb424aa82f4edc76e625",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/82456d3200d98215548f99ba2c657b34dc19cc42ac3cb5f3cb007682f65bfe8b-38-tmmx-denver-1998-window.nc": {
+      "sha256": "82456d3200d98215548f99ba2c657b34dc19cc42ac3cb5f3cb007682f65bfe8b",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/844c0544a0d19bafa5216f2a48aece4921f91af9f72195108b51a42d3707b0a2-58-tmmx-denver-2018-window.nc": {
+      "sha256": "844c0544a0d19bafa5216f2a48aece4921f91af9f72195108b51a42d3707b0a2",
+      "bytes": 4028
+    },
+    "inputs/reference-parent/871ea8865444ea18b12d53a4deabdcd27ce1d7a5ce1df16c914466a3e74b4fa9-45-tmmx-denver-2005-window.nc": {
+      "sha256": "871ea8865444ea18b12d53a4deabdcd27ce1d7a5ce1df16c914466a3e74b4fa9",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/8be2c4ca8b75b177cf10df6ab1498d07ec36df4f8bbc0069354ea5b0b1afd009-publication-manifest.json": {
+      "sha256": "8be2c4ca8b75b177cf10df6ab1498d07ec36df4f8bbc0069354ea5b0b1afd009",
+      "bytes": 18562
+    },
+    "inputs/reference-parent/93a2e54cea12745629c4e7baa906df0bdff83293cf1e25f57fff8edd6c6fe39e-26-tmmx-raleigh-2016-window.nc": {
+      "sha256": "93a2e54cea12745629c4e7baa906df0bdff83293cf1e25f57fff8edd6c6fe39e",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/9c7cde9d4721a4860c5c141a9baf059a46e4b1084aaa1e34335ddf1836bb6dd5-46-tmmx-denver-2006-window.nc": {
+      "sha256": "9c7cde9d4721a4860c5c141a9baf059a46e4b1084aaa1e34335ddf1836bb6dd5",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/a57eed13262f68c502a27fe5a9a52601c59e21b7bad1cbbcfe12497777dc7790-37-tmmx-denver-1997-window.nc": {
+      "sha256": "a57eed13262f68c502a27fe5a9a52601c59e21b7bad1cbbcfe12497777dc7790",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/ab743802e8ae6b9917c2ccd6f61a9503067eedd70db92cd36f0a2a999ce112f0-schema-instance.json": {
+      "sha256": "ab743802e8ae6b9917c2ccd6f61a9503067eedd70db92cd36f0a2a999ce112f0",
+      "bytes": 1863901
+    },
+    "inputs/reference-parent/b5b6dd0a52ff46558b66e4e5230f420a3b47197ae2bac816f99db3d070e33cb6-14-tmmx-raleigh-2004-window.nc": {
+      "sha256": "b5b6dd0a52ff46558b66e4e5230f420a3b47197ae2bac816f99db3d070e33cb6",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/b74c472322e301bd8ca5177ab815fd2b3b66bd46428bde7df052ffb0a385c304-12-tmmx-raleigh-2002-window.nc": {
+      "sha256": "b74c472322e301bd8ca5177ab815fd2b3b66bd46428bde7df052ffb0a385c304",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/b94764d9f08ba6928aa3e25e55ef9b79ca25b76ed0c702d65d06153c370bd008-54-tmmx-denver-2014-window.nc": {
+      "sha256": "b94764d9f08ba6928aa3e25e55ef9b79ca25b76ed0c702d65d06153c370bd008",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/bd8b5afb81a589b0a01ea0a68508840eccb39bf99b9fe2397e956b13e8edcfb2-23-tmmx-raleigh-2013-window.nc": {
+      "sha256": "bd8b5afb81a589b0a01ea0a68508840eccb39bf99b9fe2397e956b13e8edcfb2",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/bdc647290b86f6ec88b56f7bd222b6307e7b88569798b981b5f1838867aba560-30-tmmx-raleigh-2020-window.nc": {
+      "sha256": "bdc647290b86f6ec88b56f7bd222b6307e7b88569798b981b5f1838867aba560",
+      "bytes": 4132
+    },
+    "inputs/reference-parent/c47bf195e38c12e9fc1bfdbae41cf0061a11a771e406d07b4609d1d9a037dcf2-56-tmmx-denver-2016-window.nc": {
+      "sha256": "c47bf195e38c12e9fc1bfdbae41cf0061a11a771e406d07b4609d1d9a037dcf2",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/c60decf884d8bd96ccb720179a5a0eed289d35060d80cb3c71faee55c6f839ee-13-tmmx-raleigh-2003-window.nc": {
+      "sha256": "c60decf884d8bd96ccb720179a5a0eed289d35060d80cb3c71faee55c6f839ee",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/cc3a7a3a703009097b62a57d8a665fdbc975d66800c17224af2364e1a8b6bb8d-15-tmmx-raleigh-2005-window.nc": {
+      "sha256": "cc3a7a3a703009097b62a57d8a665fdbc975d66800c17224af2364e1a8b6bb8d",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/d13e5d3813a6623cfcd68048f4e1ff1eb9508d0bdee43b14d96b6443bed3b268-57-tmmx-denver-2017-window.nc": {
+      "sha256": "d13e5d3813a6623cfcd68048f4e1ff1eb9508d0bdee43b14d96b6443bed3b268",
+      "bytes": 4028
+    },
+    "inputs/reference-parent/d58d8a33dc819e3a45c148510d58b46bef1c4de382f7a1e368c052cff3951253-43-tmmx-denver-2003-window.nc": {
+      "sha256": "d58d8a33dc819e3a45c148510d58b46bef1c4de382f7a1e368c052cff3951253",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/d7a2965530038a22c077db017fe9cda6f4d5777f94b8c6c5d8f2bd21015bd104-32-tmmx-denver-1992-window.nc": {
+      "sha256": "d7a2965530038a22c077db017fe9cda6f4d5777f94b8c6c5d8f2bd21015bd104",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/d9d0782297747867c8108eb5d3593448bc97344f063bb975063b4e1f5cd1ffd5-42-tmmx-denver-2002-window.nc": {
+      "sha256": "d9d0782297747867c8108eb5d3593448bc97344f063bb975063b4e1f5cd1ffd5",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/dc0e03558f6386215b4696d285fdb5347fba391eafc733e2329b609398324a01-48-tmmx-denver-2008-window.nc": {
+      "sha256": "dc0e03558f6386215b4696d285fdb5347fba391eafc733e2329b609398324a01",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/e3326424aaf2b20d861276797d67229e961f9269db444752438efe3a34cc68e2-44-tmmx-denver-2004-window.nc": {
+      "sha256": "e3326424aaf2b20d861276797d67229e961f9269db444752438efe3a34cc68e2",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/e475c39dcbc5e4d1eacccb388f40996f89b1eea55783aaab2bc69ef1d93fa8aa-2-tmmx-raleigh-1992-window.nc": {
+      "sha256": "e475c39dcbc5e4d1eacccb388f40996f89b1eea55783aaab2bc69ef1d93fa8aa",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/ea3cfbde3b701fd4f0b677040e553416f9c258d317069cc1eb669be8718dd2a3-17-tmmx-raleigh-2007-window.nc": {
+      "sha256": "ea3cfbde3b701fd4f0b677040e553416f9c258d317069cc1eb669be8718dd2a3",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/ed1e0093dd147436bc3313ad96b44223bd313c1d67948ad35b834a578d69eb0b-9-tmmx-raleigh-1999-window.nc": {
+      "sha256": "ed1e0093dd147436bc3313ad96b44223bd313c1d67948ad35b834a578d69eb0b",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/edfead1742935d1c381f6cc5ce2665f29d661c33154d20098e3a38bab6350b25-22-tmmx-raleigh-2012-window.nc": {
+      "sha256": "edfead1742935d1c381f6cc5ce2665f29d661c33154d20098e3a38bab6350b25",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/ef5305534eff8ac5829f6b9a309a63d1326be46d2f2afa223b5e8afb902b2860-20-tmmx-raleigh-2010-window.nc": {
+      "sha256": "ef5305534eff8ac5829f6b9a309a63d1326be46d2f2afa223b5e8afb902b2860",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/f04a1001de49a678d423d298cca4414ebd9842949747f430b6697488d08e13f2-31-tmmx-denver-1991-window.nc": {
+      "sha256": "f04a1001de49a678d423d298cca4414ebd9842949747f430b6697488d08e13f2",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/f4c16ee6e0c72560d899d3696611cd7bf90c8f7a2173e23e3809c53f62555fc3-11-tmmx-raleigh-2001-window.nc": {
+      "sha256": "f4c16ee6e0c72560d899d3696611cd7bf90c8f7a2173e23e3809c53f62555fc3",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/f6c8883876c8a91ac218923a16c069507981c5a28b2d7c9d340dae28622ddac8-18-tmmx-raleigh-2008-window.nc": {
+      "sha256": "f6c8883876c8a91ac218923a16c069507981c5a28b2d7c9d340dae28622ddac8",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/f77ce98aefde1ef031cc74928f2f0cffada08be3f6653ffc4d2f261cef661265-40-tmmx-denver-2000-window.nc": {
+      "sha256": "f77ce98aefde1ef031cc74928f2f0cffada08be3f6653ffc4d2f261cef661265",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/f95f6144bb6382aa7516cf0103d5070a6a0a551413963a6b13e4616676b4fa06-10-tmmx-raleigh-2000-window.nc": {
+      "sha256": "f95f6144bb6382aa7516cf0103d5070a6a0a551413963a6b13e4616676b4fa06",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/f9ead21f5d3301bc8160c8a803c32937b95537bd07d7d6bf6e36590208e65d3b-60-tmmx-denver-2020-window.nc": {
+      "sha256": "f9ead21f5d3301bc8160c8a803c32937b95537bd07d7d6bf6e36590208e65d3b",
+      "bytes": 4132
+    },
+    "inputs/reference-parent/fba371819e6bac329bd643e23a12757680b92654aca31d8569cd62189edc98b0-19-tmmx-raleigh-2009-window.nc": {
+      "sha256": "fba371819e6bac329bd643e23a12757680b92654aca31d8569cd62189edc98b0",
+      "bytes": 4024
+    },
+    "inputs/reference-parent/fd3a64d2c5a9282b0bb770e1942df7c9c563849dc31c1f5e1bd6b8881ad7bbf6-29-tmmx-raleigh-2019-window.nc": {
+      "sha256": "fd3a64d2c5a9282b0bb770e1942df7c9c563849dc31c1f5e1bd6b8881ad7bbf6",
+      "bytes": 4028
+    },
+    "inputs/reference-parent/fd7cc91f3495a132030ce8e8407c4436dfdaed8691ab4313b60b013dae8cadb3-52-tmmx-denver-2012-window.nc": {
+      "sha256": "fd7cc91f3495a132030ce8e8407c4436dfdaed8691ab4313b60b013dae8cadb3",
+      "bytes": 4024
+    },
+    "inputs/request.json": {
+      "sha256": "1c84ae6e04fc24b3bef5c17d00754e5214e82ac9aa7dceeccbe3545eea34c93c",
+      "bytes": 309
+    },
+    "inputs/sites.csv": {
+      "sha256": "2f80588cfd0d994f938137c2a34ff8fbf1e8b6ea49b174d842dd345c50b20f3b",
+      "bytes": 66
+    },
+    "parquet/assets.parquet": {
+      "sha256": "4064e82fed18eaa2cf3d7de96383dce9994d1edbbad2de26a147b6f615813ade",
+      "bytes": 16836
+    },
+    "parquet/definitions.parquet": {
+      "sha256": "1ba566e1d1c6ea158e1fc6fcc3cba5bfbbec9d43ad7e85212e0b5d791de87c76",
+      "bytes": 4490
+    },
+    "parquet/events.parquet": {
+      "sha256": "0d96a7e8fed26bc351b00b386f3ab8655c552fec2b88ab226aa56bd0a7f20681",
+      "bytes": 13916
+    },
+    "parquet/observations.parquet": {
+      "sha256": "1d7b83392c3d1918f486ca455c473d93fa8808e84df78e4f1855ed6f4c8e6db5",
+      "bytes": 39374
+    },
+    "parquet/percentile_definitions.parquet": {
+      "sha256": "c24f20848fdabe2ebc7a714d9ad4065feee2c2503ffe5759b13f6e215f288dd9",
+      "bytes": 3865
+    },
+    "parquet/percentile_reference_members.parquet": {
+      "sha256": "344cbea1302b3eee3fd024e887f83c75b6b01a62d4a1c1eb3c8e310b299b3091",
+      "bytes": 24464
+    },
+    "parquet/percentile_reference_sets.parquet": {
+      "sha256": "b1a039f4acdd26d4867035aa2a1c06d3e361ee6f66a17b90b65a4551e0394d0d",
+      "bytes": 1347
+    },
+    "parquet/percentile_results.parquet": {
+      "sha256": "7ae21e13147f6df3ffa3ae888cebc14b4f863a02030bc879bc60a4e12ef357c2",
+      "bytes": 3160
+    },
+    "parquet/reference_members.parquet": {
+      "sha256": "e199e15af98fa7a5cf7715b4098abcc1d933b78deabc4896eff422735621cab8",
+      "bytes": 2190
+    },
+    "parquet/requests.parquet": {
+      "sha256": "71573a6dcc99d038076466b8fd5af49e682e299f14c19edac30252c6a0aed22c",
+      "bytes": 2188
+    },
+    "parquet/results.parquet": {
+      "sha256": "043f946d3e7a205965aa8ba9e6ba586c77c788926e5a3a69c66c27de516581b8",
+      "bytes": 3660
+    },
+    "post-calculation-validation.json": {
+      "sha256": "8ac5a7bd9c67f901cfd9702410866fa5999bee26a0a015bee830b636197c4e81",
+      "bytes": 264
+    },
+    "query-lineage.csv": {
+      "sha256": "c22fe9aa5a678f77c1e8cd5f48247dd400a32b7e04686bc7a99571a8cb097eeb",
+      "bytes": 397745
+    },
+    "query-original-comparisons.csv": {
+      "sha256": "a655ea898275370835a4ce0a1cb237c610a99c4a66b0e1629b32033b2f0d162f",
+      "bytes": 1095
+    },
+    "query-parent-binding.csv": {
+      "sha256": "9fb3b9c1210baf50f4ce4a4efa350f29b49355b289861b6bf8d2c4a4f646e9cc",
+      "bytes": 610
+    },
+    "query-results.csv": {
+      "sha256": "c6c444f9dc94539938940d127bc064e4975c766f34da49131d1b22a159d33261",
+      "bytes": 947
+    },
+    "results.csv": {
+      "sha256": "ea63c3e47a3f2bc87018c740a024167208f5c446ee655ce0c87defb0a452ddbc",
+      "bytes": 890
+    },
+    "schema-instance.json": {
+      "sha256": "1046a28fa3b29142e506f5dd37fd2ea269bef77171c1b7618f2e10cc2afff8fd",
+      "bytes": 1883768
+    },
+    "science/historical_average.csv": {
+      "sha256": "49a44470c59503d3875ab9263e2026131bfd56fd62c37ba86c10af068c6f2282",
+      "bytes": 175
+    },
+    "science/import-ordinary_target.json": {
+      "sha256": "785e0c1ff76840f5738d473dc2bdaf4c69932192d134cb348ff3ac3b72d74ef4",
+      "bytes": 389
+    },
+    "science/import-reference_observations.json": {
+      "sha256": "248c32f67a3783c800e8ffc856ee0d6eb7e624230bb3f9a738df8bede42315e8",
+      "bytes": 133533
+    },
+    "science/members.parquet": {
+      "sha256": "4e12f3cddd22e095d4a82e06bdf43544dcb39ebba66ac4417882731b94a47bd3",
+      "bytes": 10894
+    },
+    "science/observations.parquet": {
+      "sha256": "558bfe3b63063a04944dfb946817e1ea772427b2272c81b0413fd27cd89d20d1",
+      "bytes": 21174
+    },
+    "science/percentile.csv": {
+      "sha256": "12f108d18857900c6452cdeb9eae9429ef043c2caff7c038994016086c9b3374",
+      "bytes": 803
+    },
+    "science/selected_prior_year.csv": {
+      "sha256": "2324866fd5c5923879fc6a9e656ad94107cc2b038b13a65be0d966d2506eb2b7",
+      "bytes": 168
+    },
+    "science/targets.parquet": {
+      "sha256": "a67f4f9143e20f6a160302d41237388f0e7015e0df63dd8a98a262b4e136cba2",
+      "bytes": 889
+    },
+    "storage-boundary.log": {
+      "sha256": "0687ec50f6195d1d99fe70228f48e1e8cb57b847dd0ce187428554ecdafcd361",
+      "bytes": 49
+    }
+  },
+  "scope": "Complete owned new cached-source publication; external raw source grids remain explicit; unsigned local chain"
+}

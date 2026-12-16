@@ -1,0 +1,11 @@
+{
+  "technical_checks_passed": true,
+  "records": 32,
+  "named_sql_rules": 20,
+  "parquet_readback": true,
+  "persistent_reopen": true,
+  "database_sha256": "9aaf984ac1b25ae7172ea5d3e5e82810003d86cb21fb949d1733c5bc64358abc",
+  "metrics_required": false,
+  "scientific_approved": false,
+  "production_approved": false
+}

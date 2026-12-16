@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "HeatMetric": {
+      "description": "",
+      "enum": [
+        "selected_prior_year",
+        "historical_average",
+        "percentile"
+      ],
+      "title": "HeatMetric",
+      "type": "string"
+    },
+    "HeatProfile": {
+      "description": "",
+      "enum": [
+        "gridmet-tmax-reference-review-v1"
+      ],
+      "title": "HeatProfile",
+      "type": "string"
+    }
+  },
+  "$id": "https://w3id.org/niehs/amadeus/gridmet/heat-metrics/HeatExposureRequest",
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "additionalProperties": false,
+  "description": "Dataset request specialization. Keeps the existing user JSON fields and restricts the profile to the qualified gridMET candidate.",
+  "metamodel_version": "1.12.0",
+  "properties": {
+    "historical_baseline_end_year": {
+      "description": "Inclusive last year; all years in the interval are used.",
+      "minimum": 1979,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "historical_baseline_start_year": {
+      "description": "Inclusive first year for the historical-average comparison only.",
+      "minimum": 1979,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/HeatMetric"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "profile": {
+      "$ref": "#/$defs/HeatProfile"
+    },
+    "reference_year": {
+      "minimum": 1979,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sites_csv": {
+      "type": "string"
+    },
+    "target_date": {
+      "format": "date",
+      "type": "string"
+    }
+  },
+  "required": [
+    "profile",
+    "target_date",
+    "sites_csv",
+    "metrics"
+  ],
+  "title": "amadeus-schema",
+  "type": "object",
+  "version": "0.6.0-prism-full-baseline-review"
+}

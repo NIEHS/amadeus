@@ -1,0 +1,10 @@
+{
+  "dataset": "gridmet",
+  "variables": [
+    "pr"
+  ],
+  "start_date": "2025-02-05",
+  "end_date": "2025-02-05",
+  "sites_csv": "sites.csv",
+  "missingness_policy": "reject_nonfinite"
+}

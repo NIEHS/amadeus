@@ -1,0 +1,91 @@
+{
+  "repository": "https://github.com/NIEHS/amadeus_schema",
+  "branch": "validated_global_dataset_catalogs",
+  "commit": "4885102cb86a56990a6b1f42446513dfc0d6f202",
+  "files": {
+    "catalog/gridmet.json": {
+      "repository_path": "build/catalog/global_dataset_catalogs/gridmet.json",
+      "sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275"
+    },
+    "catalog-source/gridmet-metadata.yaml": {
+      "repository_path": "catalog_sources/global_dataset_catalogs/gridmet.yaml",
+      "sha256": "93d60085ce5496a0cfc16c4663900e02d5408977ddd6e2a5b08ded94694ca6c2"
+    },
+    "catalog/prism.json": {
+      "repository_path": "build/catalog/global_dataset_catalogs/prism.json",
+      "sha256": "2bbe0a7e85e54451a82cbf90f5edc84623f565d34ef42318ef01765f23785fa7"
+    },
+    "catalog-source/prism-metadata.yaml": {
+      "repository_path": "catalog_sources/global_dataset_catalogs/prism.yaml",
+      "sha256": "409c78fece9bc7d73a7523d89a68f1179b17a69f1b79c2a55a27e4e3a8c61b1a"
+    },
+    "catalog/catalog.schema.json": {
+      "repository_path": "build/catalog/amadeus_schema.schema.json",
+      "sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52"
+    },
+    "catalog-source/shared-model/amadeus_common.yaml": {
+      "repository_path": "src/amadeus_schema/schema/amadeus_common.yaml",
+      "sha256": "bd2a7673baa5b468eac065f685170f7b9d3a1c38811f7bbd38020b70e9f100c2"
+    },
+    "catalog-source/shared-model/amadeus_catalog.yaml": {
+      "repository_path": "src/amadeus_schema/schema/amadeus_catalog.yaml",
+      "sha256": "4ae8afe6d74d8915c87bc639e6c702d967be45468f595f879a2df420ed4ada8b"
+    },
+    "catalog-source/shared-model/amadeus_schema.yaml": {
+      "repository_path": "src/amadeus_schema/schema/amadeus_schema.yaml",
+      "sha256": "18a418294133d8ba7d6a3ea52f38c12b8952eeef54c74f338e0bd65888df2ac1"
+    },
+    "catalog-source/shared-model/amadeus_value.yaml": {
+      "repository_path": "src/amadeus_schema/schema/amadeus_value.yaml",
+      "sha256": "8b6d5d640a18cb2c225b63b28c7ffc7503a8ac0f96b52453675dfb50f0b3e3fc"
+    },
+    "catalog-source/shared-model/amadeus_request.yaml": {
+      "repository_path": "src/amadeus_schema/schema/amadeus_request.yaml",
+      "sha256": "2f5670224727478da143bb23cbf819e3b31017b2d9a08f4a81faac332a050e79"
+    },
+    "catalog-source/shared-model/amadeus_provenance.yaml": {
+      "repository_path": "src/amadeus_schema/schema/amadeus_provenance.yaml",
+      "sha256": "fcfbec8df00fb12c64de73ce6846f183215a071f181607d38f6a790ccde3295b"
+    },
+    "catalog-source/catalog_build_manifest.json": {
+      "repository_path": "build/catalog/catalog_build_manifest.json",
+      "sha256": "e3f6e838bbaff0bbb00b1072cf235545fb83b1d3fd283e408a2e400b709a9af2"
+    },
+    "catalog-source/catalog_validation.json": {
+      "repository_path": "build/catalog/catalog_validation.json",
+      "sha256": "e78099baa2bc96554b6d52efeb26a0fd98bd80acf14861718d82ceffd51b6f46"
+    },
+    "catalog-source/metadata_gap_report.json": {
+      "repository_path": "build/catalog/metadata_gap_report.json",
+      "sha256": "e7f4efbe25fbeda2e3af301af931badc7eaf3dd4834734e02c2ce4b938677cbd"
+    }
+  },
+  "model_input_hash_checks": [
+    {
+      "file": "src/amadeus_schema/schema/amadeus_common.yaml",
+      "matches_producer_build_manifest": true
+    },
+    {
+      "file": "src/amadeus_schema/schema/amadeus_catalog.yaml",
+      "matches_producer_build_manifest": true
+    },
+    {
+      "file": "src/amadeus_schema/schema/amadeus_schema.yaml",
+      "matches_producer_build_manifest": true
+    },
+    {
+      "file": "src/amadeus_schema/schema/amadeus_value.yaml",
+      "matches_producer_build_manifest": true
+    },
+    {
+      "file": "src/amadeus_schema/schema/amadeus_request.yaml",
+      "matches_producer_build_manifest": true
+    },
+    {
+      "file": "src/amadeus_schema/schema/amadeus_provenance.yaml",
+      "matches_producer_build_manifest": true
+    }
+  ],
+  "companion_schema_hash_matches": true,
+  "producer_generation_rerun": false
+}

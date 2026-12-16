@@ -1,0 +1,13 @@
+# Keep this review's documentation and build/replay tools despite repository-wide ignores.
+!/integration/docs/
+!/integration/docs/**
+!/integration/tools/
+!/integration/tools/**
+!/integration/dataset-workflow/tools/
+!/integration/dataset-workflow/tools/**
+!/tools/
+!/tools/**
+replays/
+local/
+__pycache__/
+*.Rhistory

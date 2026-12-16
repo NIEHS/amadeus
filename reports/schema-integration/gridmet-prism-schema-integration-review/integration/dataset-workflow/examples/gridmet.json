@@ -1,0 +1,25 @@
+{
+  "dataset": "gridmet",
+  "variables": [
+    "bi",
+    "erc",
+    "etr",
+    "fm100",
+    "fm1000",
+    "pet",
+    "pr",
+    "rmax",
+    "rmin",
+    "sph",
+    "srad",
+    "th",
+    "tmmn",
+    "tmmx",
+    "vpd",
+    "vs"
+  ],
+  "start_date": "2025-02-05",
+  "end_date": "2025-02-05",
+  "sites_csv": "sites.csv",
+  "missingness_policy": "reject_nonfinite"
+}

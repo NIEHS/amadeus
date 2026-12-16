@@ -1,0 +1,173 @@
+{
+  "files": {
+    "contract/publication.schema.json": {
+      "sha256": "fd9e83bf1086e8b80750f15640ba967f871870989cffb2b379ab591b268eaf90",
+      "bytes": 189502
+    },
+    "contract/request.schema.json": {
+      "sha256": "e1d045b6b9dc94e2b10fc30cb673ba5245bff6f6ba4a3a00afbeb350e08da878",
+      "bytes": 189269
+    },
+    "contract/rules.json": {
+      "sha256": "184ab9c961603ffdee4fe328de43ac8d889ef0dd882411c957be64efcde5bdd8",
+      "bytes": 4441
+    },
+    "contract/runtime-contract.json": {
+      "sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333",
+      "bytes": 7519
+    },
+    "database-receipt.json": {
+      "sha256": "2795ee4e37be036fd891b6b876d77ad5b8b3cbfd4acfdf9936ca61ece6ed5cc9",
+      "bytes": 319
+    },
+    "database/observations.duckdb": {
+      "sha256": "a884c725ea9ce0337aee045ff98b3299686fcbf5070cd58ef3288b4e880b97ad",
+      "bytes": 2895872
+    },
+    "environment.json": {
+      "sha256": "daa24eee7bdc8056a83298db1726449e3ce3cdc13ab11a0e4d64d300574e6c18",
+      "bytes": 182
+    },
+    "ordinary-values.csv": {
+      "sha256": "6e6065828e30ffc547fc63044e27ea1682f42d89ba164590cbd72a9a7f3cf706",
+      "bytes": 4239
+    },
+    "parquet/assets.parquet": {
+      "sha256": "e4d79a6b5047171cc5630c4973efe33bdd14d77c7f5a0e48fd7deb124efe2a35",
+      "bytes": 6012
+    },
+    "parquet/controls.parquet": {
+      "sha256": "354beaa87b7be75c874ccf3ac61a47b0cebe823b1b858b5aac5c8e8fe479a85f",
+      "bytes": 1063
+    },
+    "parquet/event_inputs.parquet": {
+      "sha256": "65237f1b7c0d250a31303d7a6bb018bdc2b23368a67f0c3e830ced85f326f40d",
+      "bytes": 774
+    },
+    "parquet/events.parquet": {
+      "sha256": "a1e2e73fb0f461d5f71e569b8c6e22d61a516f5d1ccc6fb3deb3799efdc9c3e8",
+      "bytes": 4937
+    },
+    "parquet/expected.parquet": {
+      "sha256": "04637afece90a8a2ed17ea0c9f86df091fa7da1d020ddf9582500014d8b18fc4",
+      "bytes": 706
+    },
+    "parquet/locations.parquet": {
+      "sha256": "68aa2261cdf1ca5e0e8e628de32334bb8253ae270784114dac2d29436d2c9b0b",
+      "bytes": 491
+    },
+    "parquet/native.parquet": {
+      "sha256": "2b5ea6b9481f5cf797c97d8ccd1b086c2e1f4eec5c7bc43b146c752ee1579aff",
+      "bytes": 689
+    },
+    "parquet/observations.parquet": {
+      "sha256": "c16410c05e853a3da56edd652f63bcef0e14aa3eede60fc1928ec165f9bc5dfc",
+      "bytes": 3662
+    },
+    "parquet/policy.parquet": {
+      "sha256": "8f2e2c752a86b8ad0d8c776e5a73a28b7b6713c4d5f090ba9266a4d51396b9c5",
+      "bytes": 1719
+    },
+    "parquet/upstream.parquet": {
+      "sha256": "69f735e3be4c6ab34d9e09632e182f50bbf1bc1f1081d73598d9c8ebbb3cd5a8",
+      "bytes": 653
+    },
+    "schema-instance.json": {
+      "sha256": "714b3e8e37613fe9c192fcbae247c3ec935fe6f7f88f1f9c02197993958022b1",
+      "bytes": 40292
+    },
+    "science/ppt-2025-02-05-control.csv": {
+      "sha256": "ae0c76321b297e0378cb2377097efa5108c062fa761d4d8133453ae696d1924b",
+      "bytes": 94
+    },
+    "science/ppt-2025-02-05-ordinary.csv": {
+      "sha256": "23f54c30bad398ecc7e3ea1495d959c9a4c3cd5c3e473ddc0d8e5c5aaf72634b",
+      "bytes": 41
+    },
+    "science/ppt-2025-02-05-raster.json": {
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635
+    },
+    "science/tdmean-2025-02-05-control.csv": {
+      "sha256": "5fd692a974374e43f8bf0861d1c3cfa96ae95f3f2cb713ab01e72c0be79c066b",
+      "bytes": 154
+    },
+    "science/tdmean-2025-02-05-ordinary.csv": {
+      "sha256": "4b6a412bd090ecac2c93145247dc715b687f7fc61a1363ca44529b4482cd47db",
+      "bytes": 74
+    },
+    "science/tdmean-2025-02-05-raster.json": {
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635
+    },
+    "science/tmax-2025-02-05-control.csv": {
+      "sha256": "b8e041ed837f82dc1fca8b14cc2581f876f513c6530f73bfb66d988faaae3efb",
+      "bytes": 152
+    },
+    "science/tmax-2025-02-05-ordinary.csv": {
+      "sha256": "551d5b44f2918309acc29cfc9a46e6e90a26825020ecd9e96336ba0e60bb6461",
+      "bytes": 71
+    },
+    "science/tmax-2025-02-05-raster.json": {
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635
+    },
+    "science/tmean-2025-02-05-control.csv": {
+      "sha256": "455543466814f78b5ff5ce92a2ba48fac89801ee7dacecc33237a308dc808ec1",
+      "bytes": 158
+    },
+    "science/tmean-2025-02-05-ordinary.csv": {
+      "sha256": "86fb4e891acf7693301e4db9c49b83805869ad8f7cc484c9516b1df1b9682e11",
+      "bytes": 75
+    },
+    "science/tmean-2025-02-05-raster.json": {
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635
+    },
+    "science/tmin-2025-02-05-control.csv": {
+      "sha256": "f4ccd419bafcb3d0ec7490ce94abb24f1f5e5b299b35c5cfba37f6c7caf89ff6",
+      "bytes": 156
+    },
+    "science/tmin-2025-02-05-ordinary.csv": {
+      "sha256": "02bce826a52e3019018e04d82709c90a6ddb4f58acf7f5522e1640bb7ee1a22a",
+      "bytes": 73
+    },
+    "science/tmin-2025-02-05-raster.json": {
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635
+    },
+    "science/vpdmax-2025-02-05-control.csv": {
+      "sha256": "9e88518543a6206e43552b29ab3a5cdbedf8f9084f7870f3e583605af272be3d",
+      "bytes": 154
+    },
+    "science/vpdmax-2025-02-05-ordinary.csv": {
+      "sha256": "a8f0e049964ad6f4992c1c7c17bfffd9ed7b738ae70eae71eba85c1c8e5cbd68",
+      "bytes": 74
+    },
+    "science/vpdmax-2025-02-05-raster.json": {
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635
+    },
+    "science/vpdmin-2025-02-05-control.csv": {
+      "sha256": "f616df0140b42d356dec18f9378d8b93a8f62133901cec0a084dd2e2d42191c7",
+      "bytes": 156
+    },
+    "science/vpdmin-2025-02-05-ordinary.csv": {
+      "sha256": "db1f27203f0111bd2bf0b4896b5e9ba1b62b216e8318387a996fdb43ca019b79",
+      "bytes": 75
+    },
+    "science/vpdmin-2025-02-05-raster.json": {
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635
+    },
+    "source-index.csv": {
+      "sha256": "4134f401240aa3be2013ca6c294374b62c03b5bd42feff23a85c0ad25bd32ba3",
+      "bytes": 8864
+    },
+    "validation-results.json": {
+      "sha256": "621adf12c01e453cb132686232d0ce02245f7b8ed2950d6109736ee1ed8085c5",
+      "bytes": 4521
+    }
+  },
+  "scope": "Owned ordinary-output publication; external source bytes remain explicit"
+}

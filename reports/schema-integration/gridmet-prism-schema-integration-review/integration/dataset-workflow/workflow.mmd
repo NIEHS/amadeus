@@ -1,0 +1,23 @@
+flowchart TB
+    A["Authoring sources: shared LinkML YAML + pinned gridMET/PRISM catalogs + explicit policies"]
+    A --> B["CP1 · Build/pin: validate catalogs; generate schemas/profiles; pin SQL and artifact identities"]
+    U["User: request JSON + sites + source index + accessible source files"]
+    D["Explicit source acquisition/preparation outside the coordinator; cached history retains its declared scope"] --> U
+    U --> C["CP2 · Request/source checks: selection, source identity, units, time and native binding"]
+    B -. "Pinned contract: metadata bindings, schemas, rules and versions" .-> C
+    C --> N["Existing Amadeus process → calculate; external runner observes successful calls and asset links"]
+    N --> I["Actual schema instance: request + observations + events + assets + contract identity"]
+    I --> V["CP3 · Shared boundary: JSON Schema + 20 staging DuckDB semantic SQL rules"]
+    B -. "Schemas, profiles and SQL" .-> V
+    V --> P["Typed Parquet write/readback → persisted database verification"]
+    P --> R["Manifest + database receipt + technical acceptance"]
+    R --> Q["CP4 · Guard owned artifacts/database identity; query values and lineage"]
+    R --> H["Optional: accepted Tmax + accepted references → metric SQL → heat instance + 37-rule storage acceptance"]
+    HR["Optional user configuration: heat request + compatible accepted reference inputs"] --> H
+    H --> Q
+    V -->|"Failure"| F["No technical acceptance for the failed publication; retain available failure diagnostics"]
+    C -->|"Invalid input"| F
+    N -->|"Native failure"| F
+    T["Testing helper: dependencies, input workspace, saved/native modes, invalid-copy demonstrations, reports"] -. "Workflow mode: invokes coordinator" .-> C
+    T -. "Saved mode: retained publication rules/guards/queries; no new native execution" .-> Q
+    X["IMPLEMENTED · Bounded daily point evidence · Independent user and scientific approvals pending"] -.-> Q

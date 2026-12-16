@@ -1,0 +1,948 @@
+{
+  "schema_version": "ordinary-dataset-publication-v1",
+  "request": {
+    "dataset": "prism",
+    "variables": [
+      "ppt",
+      "tdmean",
+      "tmax",
+      "tmean",
+      "tmin",
+      "vpdmax",
+      "vpdmin"
+    ],
+    "start_date": "2025-02-05",
+    "end_date": "2025-02-05",
+    "sites_csv": "sites.csv",
+    "missingness_policy": "reject_nonfinite"
+  },
+  "locations": [
+    {
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796
+    },
+    {
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392
+    }
+  ],
+  "observations": [
+    {
+      "id": "prism:ppt:raleigh:2025-02-05",
+      "dataset": "prism",
+      "variable": "ppt",
+      "product_variable": "amadeus:pvar/prism_ppt_daily_4km.ppt",
+      "canonical_variable": "amadeus:var/precipitation_daily_amount",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "mm",
+      "value": 0,
+      "source_asset": "asset:1",
+      "calculated_asset": "asset:6",
+      "producer_event": "calculate:ppt-2025-02-05"
+    },
+    {
+      "id": "prism:ppt:denver:2025-02-05",
+      "dataset": "prism",
+      "variable": "ppt",
+      "product_variable": "amadeus:pvar/prism_ppt_daily_4km.ppt",
+      "canonical_variable": "amadeus:var/precipitation_daily_amount",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "mm",
+      "value": 0,
+      "source_asset": "asset:1",
+      "calculated_asset": "asset:6",
+      "producer_event": "calculate:ppt-2025-02-05"
+    },
+    {
+      "id": "prism:tdmean:raleigh:2025-02-05",
+      "dataset": "prism",
+      "variable": "tdmean",
+      "product_variable": "amadeus:pvar/prism_tdmean_daily_4km.tdmean",
+      "canonical_variable": "amadeus:var/prism_dew_point_temperature_daily_mean",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": 6.1766996383667,
+      "source_asset": "asset:8",
+      "calculated_asset": "asset:13",
+      "producer_event": "calculate:tdmean-2025-02-05"
+    },
+    {
+      "id": "prism:tdmean:denver:2025-02-05",
+      "dataset": "prism",
+      "variable": "tdmean",
+      "product_variable": "amadeus:pvar/prism_tdmean_daily_4km.tdmean",
+      "canonical_variable": "amadeus:var/prism_dew_point_temperature_daily_mean",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": -6.36249971389771,
+      "source_asset": "asset:8",
+      "calculated_asset": "asset:13",
+      "producer_event": "calculate:tdmean-2025-02-05"
+    },
+    {
+      "id": "prism:tmax:raleigh:2025-02-05",
+      "dataset": "prism",
+      "variable": "tmax",
+      "product_variable": "amadeus:pvar/prism_tmax_daily_4km.tmax",
+      "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": 25.516300201416,
+      "source_asset": "asset:15",
+      "calculated_asset": "asset:20",
+      "producer_event": "calculate:tmax-2025-02-05"
+    },
+    {
+      "id": "prism:tmax:denver:2025-02-05",
+      "dataset": "prism",
+      "variable": "tmax",
+      "product_variable": "amadeus:pvar/prism_tmax_daily_4km.tmax",
+      "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": 5.06329965591431,
+      "source_asset": "asset:15",
+      "calculated_asset": "asset:20",
+      "producer_event": "calculate:tmax-2025-02-05"
+    },
+    {
+      "id": "prism:tmean:raleigh:2025-02-05",
+      "dataset": "prism",
+      "variable": "tmean",
+      "product_variable": "amadeus:pvar/prism_tmean_daily_4km.tmean",
+      "canonical_variable": "amadeus:var/prism_tmean_extrema_midpoint",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": 15.3030500411987,
+      "source_asset": "asset:22",
+      "calculated_asset": "asset:27",
+      "producer_event": "calculate:tmean-2025-02-05"
+    },
+    {
+      "id": "prism:tmean:denver:2025-02-05",
+      "dataset": "prism",
+      "variable": "tmean",
+      "product_variable": "amadeus:pvar/prism_tmean_daily_4km.tmean",
+      "canonical_variable": "amadeus:var/prism_tmean_extrema_midpoint",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": -0.532500028610229,
+      "source_asset": "asset:22",
+      "calculated_asset": "asset:27",
+      "producer_event": "calculate:tmean-2025-02-05"
+    },
+    {
+      "id": "prism:tmin:raleigh:2025-02-05",
+      "dataset": "prism",
+      "variable": "tmin",
+      "product_variable": "amadeus:pvar/prism_tmin_daily_4km.tmin",
+      "canonical_variable": "amadeus:var/air_temperature_daily_minimum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": 5.08979988098145,
+      "source_asset": "asset:29",
+      "calculated_asset": "asset:34",
+      "producer_event": "calculate:tmin-2025-02-05"
+    },
+    {
+      "id": "prism:tmin:denver:2025-02-05",
+      "dataset": "prism",
+      "variable": "tmin",
+      "product_variable": "amadeus:pvar/prism_tmin_daily_4km.tmin",
+      "canonical_variable": "amadeus:var/air_temperature_daily_minimum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "Cel",
+      "value": -6.12829971313477,
+      "source_asset": "asset:29",
+      "calculated_asset": "asset:34",
+      "producer_event": "calculate:tmin-2025-02-05"
+    },
+    {
+      "id": "prism:vpdmax:raleigh:2025-02-05",
+      "dataset": "prism",
+      "variable": "vpdmax",
+      "product_variable": "amadeus:pvar/prism_vpdmax_daily_4km.vpdmax",
+      "canonical_variable": "amadeus:var/prism_vapor_pressure_deficit_daily_maximum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "hPa",
+      "value": 21.8551998138428,
+      "source_asset": "asset:36",
+      "calculated_asset": "asset:41",
+      "producer_event": "calculate:vpdmax-2025-02-05"
+    },
+    {
+      "id": "prism:vpdmax:denver:2025-02-05",
+      "dataset": "prism",
+      "variable": "vpdmax",
+      "product_variable": "amadeus:pvar/prism_vpdmax_daily_4km.vpdmax",
+      "canonical_variable": "amadeus:var/prism_vapor_pressure_deficit_daily_maximum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "hPa",
+      "value": 4.67079973220825,
+      "source_asset": "asset:36",
+      "calculated_asset": "asset:41",
+      "producer_event": "calculate:vpdmax-2025-02-05"
+    },
+    {
+      "id": "prism:vpdmin:raleigh:2025-02-05",
+      "dataset": "prism",
+      "variable": "vpdmin",
+      "product_variable": "amadeus:pvar/prism_vpdmin_daily_4km.vpdmin",
+      "canonical_variable": "amadeus:var/prism_vapor_pressure_deficit_daily_minimum",
+      "site_id": "raleigh",
+      "lon": -78.6382,
+      "lat": 35.7796,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "hPa",
+      "value": 1.08609998226166,
+      "source_asset": "asset:43",
+      "calculated_asset": "asset:48",
+      "producer_event": "calculate:vpdmin-2025-02-05"
+    },
+    {
+      "id": "prism:vpdmin:denver:2025-02-05",
+      "dataset": "prism",
+      "variable": "vpdmin",
+      "product_variable": "amadeus:pvar/prism_vpdmin_daily_4km.vpdmin",
+      "canonical_variable": "amadeus:var/prism_vapor_pressure_deficit_daily_minimum",
+      "site_id": "denver",
+      "lon": -104.9903,
+      "lat": 39.7392,
+      "date": "2025-02-05",
+      "valid_time_start": "2025-02-04T12:00:00Z",
+      "valid_time_end": "2025-02-05T12:00:00Z",
+      "unit": "hPa",
+      "value": 0.458999991416931,
+      "source_asset": "asset:43",
+      "calculated_asset": "asset:48",
+      "producer_event": "calculate:vpdmin-2025-02-05"
+    }
+  ],
+  "events": [
+    {
+      "id": "process:ppt-2025-02-05",
+      "role": "process",
+      "function_name": "process_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "13e85cf51fc3ff7105acfed8c1daf8584fcdfb01c70fb9bf4f7b6f9c8dbf9790",
+      "started_utc": "2026-12-15T20:32:41.173155Z",
+      "finished_utc": "2026-12-15T20:32:41.252790Z",
+      "inputs": [
+        "asset:1",
+        "asset:2",
+        "asset:3",
+        "asset:4"
+      ],
+      "upstream": [],
+      "output_asset": "asset:5",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/ppt/20250205/data_files/prism_ppt_us_25m_20250205.nc\",\"element\":\"ppt\",\"time\":\"20250205\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:ppt-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "47ae25d3ca514155ebfc406a94ccc0e5984c2a06641934fdd45e3d4919a7e096",
+      "started_utc": "2026-12-15T20:32:41.259520Z",
+      "finished_utc": "2026-12-15T20:32:41.297977Z",
+      "inputs": [
+        "asset:1",
+        "asset:5"
+      ],
+      "upstream": [
+        "process:ppt-2025-02-05"
+      ],
+      "output_asset": "asset:6",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/ppt/20250205/data_files/prism_ppt_us_25m_20250205.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:tdmean-2025-02-05",
+      "role": "process",
+      "function_name": "process_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "13e85cf51fc3ff7105acfed8c1daf8584fcdfb01c70fb9bf4f7b6f9c8dbf9790",
+      "started_utc": "2026-12-15T20:32:41.393658Z",
+      "finished_utc": "2026-12-15T20:32:41.442447Z",
+      "inputs": [
+        "asset:8",
+        "asset:9",
+        "asset:10",
+        "asset:11"
+      ],
+      "upstream": [],
+      "output_asset": "asset:12",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tdmean/20250205/data_files/prism_tdmean_us_25m_20250205.nc\",\"element\":\"tdmean\",\"time\":\"20250205\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:tdmean-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "47ae25d3ca514155ebfc406a94ccc0e5984c2a06641934fdd45e3d4919a7e096",
+      "started_utc": "2026-12-15T20:32:41.447288Z",
+      "finished_utc": "2026-12-15T20:32:41.598197Z",
+      "inputs": [
+        "asset:8",
+        "asset:12"
+      ],
+      "upstream": [
+        "process:tdmean-2025-02-05"
+      ],
+      "output_asset": "asset:13",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tdmean/20250205/data_files/prism_tdmean_us_25m_20250205.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:tmax-2025-02-05",
+      "role": "process",
+      "function_name": "process_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "13e85cf51fc3ff7105acfed8c1daf8584fcdfb01c70fb9bf4f7b6f9c8dbf9790",
+      "started_utc": "2026-12-15T20:32:41.701704Z",
+      "finished_utc": "2026-12-15T20:32:41.709990Z",
+      "inputs": [
+        "asset:15",
+        "asset:16",
+        "asset:17",
+        "asset:18"
+      ],
+      "upstream": [],
+      "output_asset": "asset:19",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/temperature-metrics-reuse/cache/prism/20250205/data_files/prism_tmax_us_25m_20250205.nc\",\"element\":\"tmax\",\"time\":\"20250205\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:tmax-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "47ae25d3ca514155ebfc406a94ccc0e5984c2a06641934fdd45e3d4919a7e096",
+      "started_utc": "2026-12-15T20:32:41.713319Z",
+      "finished_utc": "2026-12-15T20:32:41.732941Z",
+      "inputs": [
+        "asset:15",
+        "asset:19"
+      ],
+      "upstream": [
+        "process:tmax-2025-02-05"
+      ],
+      "output_asset": "asset:20",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/temperature-metrics-reuse/cache/prism/20250205/data_files/prism_tmax_us_25m_20250205.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:tmean-2025-02-05",
+      "role": "process",
+      "function_name": "process_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "13e85cf51fc3ff7105acfed8c1daf8584fcdfb01c70fb9bf4f7b6f9c8dbf9790",
+      "started_utc": "2026-12-15T20:32:41.799302Z",
+      "finished_utc": "2026-12-15T20:32:41.806789Z",
+      "inputs": [
+        "asset:22",
+        "asset:23",
+        "asset:24",
+        "asset:25"
+      ],
+      "upstream": [],
+      "output_asset": "asset:26",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmean/20250205/data_files/prism_tmean_us_25m_20250205.nc\",\"element\":\"tmean\",\"time\":\"20250205\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:tmean-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "47ae25d3ca514155ebfc406a94ccc0e5984c2a06641934fdd45e3d4919a7e096",
+      "started_utc": "2026-12-15T20:32:41.809895Z",
+      "finished_utc": "2026-12-15T20:32:41.829128Z",
+      "inputs": [
+        "asset:22",
+        "asset:26"
+      ],
+      "upstream": [
+        "process:tmean-2025-02-05"
+      ],
+      "output_asset": "asset:27",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmean/20250205/data_files/prism_tmean_us_25m_20250205.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:tmin-2025-02-05",
+      "role": "process",
+      "function_name": "process_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "13e85cf51fc3ff7105acfed8c1daf8584fcdfb01c70fb9bf4f7b6f9c8dbf9790",
+      "started_utc": "2026-12-15T20:32:41.893926Z",
+      "finished_utc": "2026-12-15T20:32:41.901468Z",
+      "inputs": [
+        "asset:29",
+        "asset:30",
+        "asset:31",
+        "asset:32"
+      ],
+      "upstream": [],
+      "output_asset": "asset:33",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmin/20250205/data_files/prism_tmin_us_25m_20250205.nc\",\"element\":\"tmin\",\"time\":\"20250205\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:tmin-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "47ae25d3ca514155ebfc406a94ccc0e5984c2a06641934fdd45e3d4919a7e096",
+      "started_utc": "2026-12-15T20:32:41.904594Z",
+      "finished_utc": "2026-12-15T20:32:41.923735Z",
+      "inputs": [
+        "asset:29",
+        "asset:33"
+      ],
+      "upstream": [
+        "process:tmin-2025-02-05"
+      ],
+      "output_asset": "asset:34",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmin/20250205/data_files/prism_tmin_us_25m_20250205.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:vpdmax-2025-02-05",
+      "role": "process",
+      "function_name": "process_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "13e85cf51fc3ff7105acfed8c1daf8584fcdfb01c70fb9bf4f7b6f9c8dbf9790",
+      "started_utc": "2026-12-15T20:32:41.992749Z",
+      "finished_utc": "2026-12-15T20:32:42.000161Z",
+      "inputs": [
+        "asset:36",
+        "asset:37",
+        "asset:38",
+        "asset:39"
+      ],
+      "upstream": [],
+      "output_asset": "asset:40",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmax/20250205/data_files/prism_vpdmax_us_25m_20250205.nc\",\"element\":\"vpdmax\",\"time\":\"20250205\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:vpdmax-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "47ae25d3ca514155ebfc406a94ccc0e5984c2a06641934fdd45e3d4919a7e096",
+      "started_utc": "2026-12-15T20:32:42.003292Z",
+      "finished_utc": "2026-12-15T20:32:42.022342Z",
+      "inputs": [
+        "asset:36",
+        "asset:40"
+      ],
+      "upstream": [
+        "process:vpdmax-2025-02-05"
+      ],
+      "output_asset": "asset:41",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmax/20250205/data_files/prism_vpdmax_us_25m_20250205.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "process:vpdmin-2025-02-05",
+      "role": "process",
+      "function_name": "process_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "13e85cf51fc3ff7105acfed8c1daf8584fcdfb01c70fb9bf4f7b6f9c8dbf9790",
+      "started_utc": "2026-12-15T20:32:42.086385Z",
+      "finished_utc": "2026-12-15T20:32:42.095912Z",
+      "inputs": [
+        "asset:43",
+        "asset:44",
+        "asset:45",
+        "asset:46"
+      ],
+      "upstream": [],
+      "output_asset": "asset:47",
+      "arguments_json": "{\"path\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmin/20250205/data_files/prism_vpdmin_us_25m_20250205.nc\",\"element\":\"vpdmin\",\"time\":\"20250205\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    },
+    {
+      "id": "calculate:vpdmin-2025-02-05",
+      "role": "calculate",
+      "function_name": "calculate_prism",
+      "package_version": "2.1.2",
+      "function_sha256": "47ae25d3ca514155ebfc406a94ccc0e5984c2a06641934fdd45e3d4919a7e096",
+      "started_utc": "2026-12-15T20:32:42.099005Z",
+      "finished_utc": "2026-12-15T20:32:42.117972Z",
+      "inputs": [
+        "asset:43",
+        "asset:47"
+      ],
+      "upstream": [
+        "process:vpdmin-2025-02-05"
+      ],
+      "output_asset": "asset:48",
+      "arguments_json": "{\"locs_id\":\"site_id\",\"locations\":[{\"site_id\":\"raleigh\",\"lon\":-78.6382,\"lat\":35.7796},{\"site_id\":\"denver\",\"lon\":-104.9903,\"lat\":39.7392}],\"source\":\"/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmin/20250205/data_files/prism_vpdmin_us_25m_20250205.nc\"}",
+      "capture_scope": "Observed successful native call; raster output hash identifies a metadata summary only; cached acquisition history not asserted"
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset:1",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/ppt/20250205/data_files/prism_ppt_us_25m_20250205.nc",
+      "scope": "external_source",
+      "sha256": "d76b1b39349ce18f58b58f7c03c9176422e22d43d1a45ac15037d85d3ed65033",
+      "bytes": 455854,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:2",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/ppt/20250205/data_files/prism_ppt_us_25m_20250205.xml",
+      "scope": "external_source",
+      "sha256": "cf51c78c3b0c352583a356d2525cfd1119cdd922c60d01f4a8ac30dbe51a86d1",
+      "bytes": 9869,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:3",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/ppt/20250205/data_files/prism_ppt_us_25m_20250205.info.txt",
+      "scope": "external_source",
+      "sha256": "a8c4cea606b79622c7544b55162c02bcc07a5abf7027d0ffd5c6fa074d441681",
+      "bytes": 688,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:4",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/ppt/20250205/acquisition.json",
+      "scope": "external_source",
+      "sha256": "786d4060d68d6919980bcba7fff954193eeb989176ebb672a9cffc341d762cec",
+      "bytes": 1441,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:5",
+      "path": "science/ppt-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635,
+      "producer_event": "process:ppt-2025-02-05"
+    },
+    {
+      "id": "asset:6",
+      "path": "science/ppt-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "23f54c30bad398ecc7e3ea1495d959c9a4c3cd5c3e473ddc0d8e5c5aaf72634b",
+      "bytes": 41,
+      "producer_event": "calculate:ppt-2025-02-05"
+    },
+    {
+      "id": "asset:7",
+      "path": "science/ppt-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "ae0c76321b297e0378cb2377097efa5108c062fa761d4d8133453ae696d1924b",
+      "bytes": 94,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:8",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tdmean/20250205/data_files/prism_tdmean_us_25m_20250205.nc",
+      "scope": "external_source",
+      "sha256": "f4fa3ae67ca623e434c8ac43e293ce57f99e1265325ab90ad7fdb9d7274cdc96",
+      "bytes": 1560343,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:9",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tdmean/20250205/data_files/prism_tdmean_us_25m_20250205.xml",
+      "scope": "external_source",
+      "sha256": "e7cf530b78f156343904bc5e0414d1d7db2f98b9905911d06205e70101d23717",
+      "bytes": 9945,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:10",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tdmean/20250205/data_files/prism_tdmean_us_25m_20250205.info.txt",
+      "scope": "external_source",
+      "sha256": "ed52ff44eb22a8008db3815dc4ce08886e5e10f429b7f6f73a52891cfb05048b",
+      "bytes": 697,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:11",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tdmean/20250205/acquisition.json",
+      "scope": "external_source",
+      "sha256": "b3aef19ba5e35c498a4c159212266bd39e24818b36dcd10bab035dd9ad04712e",
+      "bytes": 1465,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:12",
+      "path": "science/tdmean-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635,
+      "producer_event": "process:tdmean-2025-02-05"
+    },
+    {
+      "id": "asset:13",
+      "path": "science/tdmean-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "4b6a412bd090ecac2c93145247dc715b687f7fc61a1363ca44529b4482cd47db",
+      "bytes": 74,
+      "producer_event": "calculate:tdmean-2025-02-05"
+    },
+    {
+      "id": "asset:14",
+      "path": "science/tdmean-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "5fd692a974374e43f8bf0861d1c3cfa96ae95f3f2cb713ab01e72c0be79c066b",
+      "bytes": 154,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:15",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/temperature-metrics-reuse/cache/prism/20250205/data_files/prism_tmax_us_25m_20250205.nc",
+      "scope": "external_source",
+      "sha256": "c0a3e83f65d2b9f932e60eb056521c11bec8425b66cfb798b7eab256d665935e",
+      "bytes": 1578743,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:16",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/temperature-metrics-reuse/cache/prism/20250205/data_files/prism_tmax_us_25m_20250205.xml",
+      "scope": "external_source",
+      "sha256": "fb93e1fd5b7a0c6017370590a999d45994482375017d29be21a3fd9b040c4845",
+      "bytes": 9887,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:17",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/temperature-metrics-reuse/cache/prism/20250205/data_files/prism_tmax_us_25m_20250205.info.txt",
+      "scope": "external_source",
+      "sha256": "1d5bd47cb24dcfee0cee457dd514da7242f0b2939ebcf63041b793138c8410a9",
+      "bytes": 683,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:18",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/temperature-metrics-reuse/cache/prism/20250205/acquisition.json",
+      "scope": "external_source",
+      "sha256": "d90c27e342e060d741f0daee3fce28e4176ab30ee90f4b2ba883296640eefceb",
+      "bytes": 1124,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:19",
+      "path": "science/tmax-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635,
+      "producer_event": "process:tmax-2025-02-05"
+    },
+    {
+      "id": "asset:20",
+      "path": "science/tmax-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "551d5b44f2918309acc29cfc9a46e6e90a26825020ecd9e96336ba0e60bb6461",
+      "bytes": 71,
+      "producer_event": "calculate:tmax-2025-02-05"
+    },
+    {
+      "id": "asset:21",
+      "path": "science/tmax-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "b8e041ed837f82dc1fca8b14cc2581f876f513c6530f73bfb66d988faaae3efb",
+      "bytes": 152,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:22",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmean/20250205/data_files/prism_tmean_us_25m_20250205.nc",
+      "scope": "external_source",
+      "sha256": "dd20bcbc6147f8b65b33c7217644d2992e20b9bd2de1dcf80318d156b1927b9b",
+      "bytes": 1569324,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:23",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmean/20250205/data_files/prism_tmean_us_25m_20250205.xml",
+      "scope": "external_source",
+      "sha256": "c933ed158bef14637c296c5a16bc9a17c6f651b510e78653ce742de5a6142ab2",
+      "bytes": 9864,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:24",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmean/20250205/data_files/prism_tmean_us_25m_20250205.info.txt",
+      "scope": "external_source",
+      "sha256": "2e5085645d829fb269a97dcdbde81cef4255919c53e110d86d3eb13da3a25ea5",
+      "bytes": 827,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:25",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmean/20250205/acquisition.json",
+      "scope": "external_source",
+      "sha256": "191045354659168a17d053009bee98bcb699eb7c08c0090e9e59f5ab94783dee",
+      "bytes": 1457,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:26",
+      "path": "science/tmean-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635,
+      "producer_event": "process:tmean-2025-02-05"
+    },
+    {
+      "id": "asset:27",
+      "path": "science/tmean-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "86fb4e891acf7693301e4db9c49b83805869ad8f7cc484c9516b1df1b9682e11",
+      "bytes": 75,
+      "producer_event": "calculate:tmean-2025-02-05"
+    },
+    {
+      "id": "asset:28",
+      "path": "science/tmean-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "455543466814f78b5ff5ce92a2ba48fac89801ee7dacecc33237a308dc808ec1",
+      "bytes": 158,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:29",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmin/20250205/data_files/prism_tmin_us_25m_20250205.nc",
+      "scope": "external_source",
+      "sha256": "c9f60cbb974c3dff85bc906bb8bce1bfe43f8401e985f4b29a58d9630023411f",
+      "bytes": 1594298,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:30",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmin/20250205/data_files/prism_tmin_us_25m_20250205.xml",
+      "scope": "external_source",
+      "sha256": "2d41f65294e2c1832635690b194e2869a9cf46db3f372dd5281c6a5f758e781b",
+      "bytes": 9887,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:31",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmin/20250205/data_files/prism_tmin_us_25m_20250205.info.txt",
+      "scope": "external_source",
+      "sha256": "14d8cc7f3a735051f1e8c7dc630b4a25912702e52248353a252d903d5172760a",
+      "bytes": 683,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:32",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/tmin/20250205/acquisition.json",
+      "scope": "external_source",
+      "sha256": "644a312621d9046ad6b99baaf15234901bddc029e7ca26f30ee4af1c70074d08",
+      "bytes": 1449,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:33",
+      "path": "science/tmin-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635,
+      "producer_event": "process:tmin-2025-02-05"
+    },
+    {
+      "id": "asset:34",
+      "path": "science/tmin-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "02bce826a52e3019018e04d82709c90a6ddb4f58acf7f5522e1640bb7ee1a22a",
+      "bytes": 73,
+      "producer_event": "calculate:tmin-2025-02-05"
+    },
+    {
+      "id": "asset:35",
+      "path": "science/tmin-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "f4ccd419bafcb3d0ec7490ce94abb24f1f5e5b299b35c5cfba37f6c7caf89ff6",
+      "bytes": 156,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:36",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmax/20250205/data_files/prism_vpdmax_us_25m_20250205.nc",
+      "scope": "external_source",
+      "sha256": "1ebc9da94d2e584ede6dd689a9515db525230b36fe54d16c9989c43a6b17395d",
+      "bytes": 1594905,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:37",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmax/20250205/data_files/prism_vpdmax_us_25m_20250205.xml",
+      "scope": "external_source",
+      "sha256": "0f88e02e8a20bf3b3bad8de9e68b838c85e503c67a9a19fdf4e820637420fa2b",
+      "bytes": 9969,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:38",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmax/20250205/data_files/prism_vpdmax_us_25m_20250205.info.txt",
+      "scope": "external_source",
+      "sha256": "8c2e80a14f21244e6c960098d4e7ef7e9552f22da19898dfe4df70d74377078d",
+      "bytes": 698,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:39",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmax/20250205/acquisition.json",
+      "scope": "external_source",
+      "sha256": "0b227faabeeb891ab7c98693d3aca4578b19bc58092c1268d34d42d1f4532743",
+      "bytes": 1465,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:40",
+      "path": "science/vpdmax-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635,
+      "producer_event": "process:vpdmax-2025-02-05"
+    },
+    {
+      "id": "asset:41",
+      "path": "science/vpdmax-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "a8f0e049964ad6f4992c1c7c17bfffd9ed7b738ae70eae71eba85c1c8e5cbd68",
+      "bytes": 74,
+      "producer_event": "calculate:vpdmax-2025-02-05"
+    },
+    {
+      "id": "asset:42",
+      "path": "science/vpdmax-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "9e88518543a6206e43552b29ab3a5cdbedf8f9084f7870f3e583605af272be3d",
+      "bytes": 154,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:43",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmin/20250205/data_files/prism_vpdmin_us_25m_20250205.nc",
+      "scope": "external_source",
+      "sha256": "487234143168868ca93ef085dce43eebd04b81c74f99cbb8d7aa21ab46d2cb3d",
+      "bytes": 1629419,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:44",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmin/20250205/data_files/prism_vpdmin_us_25m_20250205.xml",
+      "scope": "external_source",
+      "sha256": "bee93fe87427d83f9da90a103a7ca6ce95c70761f7ac36ace9d05273757ffc12",
+      "bytes": 9969,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:45",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmin/20250205/data_files/prism_vpdmin_us_25m_20250205.info.txt",
+      "scope": "external_source",
+      "sha256": "4ecd8a88da66f17fea94c5f83d64c0a7b2d05c9987fd46bada2bf3137ad55880",
+      "bytes": 698,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:46",
+      "path": "/ddn/gs1/home/gemechunb/amadeus_schema/prototypes/general-dataset-producer-integration/cache/prism-qualification/vpdmin/20250205/acquisition.json",
+      "scope": "external_source",
+      "sha256": "073395587ad6dc495b79d7274557cb4335e856d396db941f29cd83d6539c6a1d",
+      "bytes": 1465,
+      "producer_event": "registered_only"
+    },
+    {
+      "id": "asset:47",
+      "path": "science/vpdmin-2025-02-05-raster.json",
+      "scope": "publication_relative",
+      "sha256": "51cac2df7ceb712730951b9e55c7f47819e21bc67dfa64ce7d656524703d9c1e",
+      "bytes": 635,
+      "producer_event": "process:vpdmin-2025-02-05"
+    },
+    {
+      "id": "asset:48",
+      "path": "science/vpdmin-2025-02-05-ordinary.csv",
+      "scope": "publication_relative",
+      "sha256": "db1f27203f0111bd2bf0b4896b5e9ba1b62b216e8318387a996fdb43ca019b79",
+      "bytes": 75,
+      "producer_event": "calculate:vpdmin-2025-02-05"
+    },
+    {
+      "id": "asset:49",
+      "path": "science/vpdmin-2025-02-05-control.csv",
+      "scope": "publication_relative",
+      "sha256": "f616df0140b42d356dec18f9378d8b93a8f62133901cec0a084dd2e2d42191c7",
+      "bytes": 156,
+      "producer_event": "registered_only"
+    }
+  ],
+  "runtime_contract_sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333"
+}

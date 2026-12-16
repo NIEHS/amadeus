@@ -1,0 +1,9 @@
+area,authority,implementation,test_evidence,human_approval_status
+catalog_identity,Producer commit/hash and matching model/schema,ordinary/tools/import_catalogs.py,reports/catalog-import-tests.csv,pending
+native_variable_binding,Producer variable + source filename/XML/acquisition evidence,ordinary/R/run.R,reports/source-binding-tests-final/source-binding-tests.csv,pending
+native_units_and_time,Producer metadata plus explicit reviewed execution policy,ordinary/profiles.json; ordinary/R/run.R,reports/end-to-end-summary.csv,pending
+ordinary_acceptance,Generated ordinary schema + 20 named rules,ordinary/R/storage.R; ordinary/contracts/rules.json,reports/boundary-tests-final/boundary-tests.csv,pending
+metric_definitions_and_references,Shared LinkML classes + selected policy/request,profiles/; R/reference_policy.R; R/metrics.R,reports/metrics-regression.csv,pending
+metric_acceptance,Publication schema + 37 semantic rules,R/storage_boundary.R; contracts/rules.json,reports/final-prism-qualification/qualification.json,pending
+provenance_truth,Actual observations/receipts and retained scoped events,R/import_observations.R; R/common.R,reports/prism-native-baseline-proof.json,pending
+publication_integrity,"Manifests, required artifacts and stored identities",ordinary/R/query.R; R/query_store.R,reports/final-gridmet-qualification/qualification.json,pending

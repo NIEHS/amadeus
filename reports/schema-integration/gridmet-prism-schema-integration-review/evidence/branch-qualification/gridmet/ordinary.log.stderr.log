@@ -1,0 +1,164 @@
+Registered S3 method overwritten by 'stars':
+  method                  from
+  st_interpolate_aw.stars sf  
+Warning: program compiled against libxml 210 using older 209
+Cleaning bi data from bi_2025.nc...
+
+Returning burning index data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating bi covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning erc data from erc_2025.nc...
+
+Returning energy release component data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating erc covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning etr data from etr_2025.nc...
+
+Returning reference alfalfa evaportranspiration data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating etr covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning fm100 data from fm100_2025.nc...
+
+Returning 100-hour dead fuel moisture data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating fm100 covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning fm1000 data from fm1000_2025.nc...
+
+Returning 1000-hour dead fuel moisture data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating fm1000 covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning pet data from pet_2025.nc...
+
+Returning reference grass evaportranspiration data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating pet covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning pr data from pr_2025.nc...
+
+Returning precipitation data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating pr covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning rmax data from rmax_2025.nc...
+
+Returning maximum near-surface relative humidity data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating rmax covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning rmin data from rmin_2025.nc...
+
+Returning minimum near-surface relative humidity data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating rmin covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning sph data from sph_2025.nc...
+
+Returning near-surface specific humidity data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating sph covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning srad data from srad_2025.nc...
+
+Returning surface downwelling solar radiation data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating srad covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning th data from th_2025.nc...
+
+Returning wind direction at 10 m data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating th covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning tmmn data from tmmn_2025.nc...
+
+Returning minimum near-surface air temperature data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating tmmn covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning tmmx data from tmmx_2025.nc...
+
+Returning maximum near-surface air temperature data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating tmmx covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning vpd data from vpd_2025.nc...
+
+Returning mean vapor pressure deficit data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating vpd covariates for 2025-02-05...
+
+Returning extracted covariates.
+
+Cleaning vs data from vs_2025.nc...
+
+Returning wind speed at 10 m data from 2025-02-05 to 2025-02-05.
+
+Detected `data.frame` extraction locations...
+
+Calculating vs covariates for 2025-02-05...
+
+Returning extracted covariates.
+

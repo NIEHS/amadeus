@@ -1,0 +1,3 @@
+"dataset","test","observed","expected","passed"
+"gridmet","wrong_unit_sql_rule","violations 1","catalog_unit_binding returns one or more violations",TRUE
+"gridmet","changed_parquet_query_guard","query rejected; exit 1","CHANGED_PUBLICATION_FILE",TRUE
