@@ -1,20 +1,10 @@
 name: Notify Amadeus of catalog artifact changes
 
 on:
-  push:
+  workflow_run:
+    workflows: [Validate published catalogs]
     branches: [validated_global_dataset_catalogs]
-    paths:
-      - 'build/catalog/**'
-      - 'scripts/validate*.py'
-      - '.github/workflows/notify-amadeus-catalogs.yaml'
-  # Only trusted inline code runs here. Never check out or execute PR code.
-  pull_request_target:
-    branches: [validated_global_dataset_catalogs]
-    types: [opened, synchronize, reopened]
-    paths:
-      - 'build/catalog/**'
-      - 'scripts/validate*.py'
-      - '.github/workflows/notify-amadeus-catalogs.yaml'
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -22,10 +12,16 @@ permissions:
 
 jobs:
   notify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       (github.event.workflow_run.event == 'push' ||
+        github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Dispatch a catalog-validation event to Amadeus
+      - name: Request catalog synchronization in Amadeus
         env:
           AMADEUS_CATALOG_DISPATCH_TOKEN: ${{ secrets.AMADEUS_CATALOG_DISPATCH_TOKEN }}
           PUBLICATION_BRANCH: validated_global_dataset_catalogs
@@ -37,22 +33,22 @@ jobs:
           from urllib.error import HTTPError
           from urllib.request import Request, urlopen
 
-          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
           branch = os.environ['PUBLICATION_BRANCH']
-          pr = event.get('pull_request')
-          if not pr and os.environ['GITHUB_REF'] != 'refs/heads/' + branch:
+          source_sha = os.environ['GITHUB_SHA']
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_run':
+              event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+              source_sha = event['workflow_run']['head_sha']
+          elif os.environ['GITHUB_REF'] != 'refs/heads/' + branch:
               raise SystemExit('Select ' + branch + ' when manually requesting synchronization')
           token = os.environ.get('AMADEUS_CATALOG_DISPATCH_TOKEN', '')
           if not token:
               raise SystemExit('Missing AMADEUS_CATALOG_DISPATCH_TOKEN: configure a fine-grained token with Contents: write on NIEHS/amadeus')
           payload = {
               'source_repository': os.environ['GITHUB_REPOSITORY'],
-              'source_branch': pr['base']['ref'] if pr else branch,
-              'source_sha': pr['head']['sha'] if pr else os.environ['GITHUB_SHA'],
-              'source_event': 'pull_request' if pr else 'push'
+              'source_branch': branch,
+              'source_sha': source_sha,
+              'source_event': 'push'
           }
-          if pr:
-              payload['pull_request_number'] = pr['number']
           body = json.dumps({'event_type': 'schema-catalogs-changed',
                              'client_payload': payload}).encode()
           url = os.environ.get('GITHUB_API_URL', 'https://api.github.com').rstrip('/')
@@ -67,5 +63,5 @@ jobs:
                       raise SystemExit('GitHub did not accept the catalog dispatch: HTTP ' + str(response.status))
           except HTTPError as error:
               raise SystemExit('Catalog dispatch rejected: HTTP ' + str(error.code) + '; check destination token scope and repository access') from None
-          print('Requested Amadeus catalog validation for ' + payload['source_sha'] + '; source PRs cannot publish')
+          print('Requested Amadeus catalog synchronization for ' + payload['source_sha'])
           PYTHON

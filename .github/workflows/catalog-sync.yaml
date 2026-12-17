@@ -7,6 +7,11 @@ on:
   repository_dispatch:
     types: [schema-catalogs-changed]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated source snapshot to the Amadeus default branch
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,8 +22,10 @@ jobs:
     # configured repository and branch, even when notifications arrive late.
     if: >-
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      (github.event_name != 'repository_dispatch' ||
-        (github.event.client_payload.source_event == 'push' &&
+      (github.event_name == 'push' ||
+        (github.event_name == 'workflow_dispatch' && inputs.publish) ||
+        (github.event_name == 'repository_dispatch' &&
+         github.event.client_payload.source_event == 'push' &&
          github.event.client_payload.source_repository == (vars.CATALOG_SOURCE_REPOSITORY || 'NIEHS/amadeus_schema') &&
          github.event.client_payload.source_branch == (vars.CATALOG_SOURCE_BRANCH || 'validated_global_dataset_catalogs')))
     runs-on: ubuntu-24.04
@@ -47,10 +54,32 @@ jobs:
         working-directory: amadeus
         env:
           TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+          SOURCE_REPOSITORY: ${{ vars.CATALOG_SOURCE_REPOSITORY || 'NIEHS/amadeus_schema' }}
+          SOURCE_BRANCH: ${{ vars.CATALOG_SOURCE_BRANCH || 'validated_global_dataset_catalogs' }}
         run: |
           source_checkout=../schema-source
           source_commit=$(git -C "$source_checkout" rev-parse HEAD)
           source_url=$(git -C "$source_checkout" remote get-url origin)
+
+          # Only a successful validation of this exact publication commit can
+          # authorize copying. Dispatch metadata and PR checks cannot do so.
+          runs=$(curl --fail --silent --show-error --retry 3 --max-time 30 --get \
+            --header 'Accept: application/vnd.github+json' \
+            --data-urlencode "branch=$SOURCE_BRANCH" \
+            --data-urlencode "head_sha=$source_commit" \
+            --data-urlencode 'status=success' \
+            --data-urlencode 'per_page=100' \
+            "$GITHUB_API_URL/repos/$SOURCE_REPOSITORY/actions/workflows/validate-published-catalogs.yaml/runs")
+          if ! jq -e --arg sha "$source_commit" --arg branch "$SOURCE_BRANCH" '
+            any(.workflow_runs[];
+              .head_sha == $sha and .head_branch == $branch and
+              .status == "completed" and .conclusion == "success" and
+              (.event == "push" or .event == "workflow_dispatch"))
+          ' <<< "$runs" > /dev/null; then
+            echo "::error::No successful published-catalog validation for $SOURCE_REPOSITORY at $source_commit on $SOURCE_BRANCH."
+            exit 1
+          fi
+
           destination=inst/schema-catalog
           staging=$(mktemp -d "$RUNNER_TEMP/catalog-sync.XXXXXX")
           trap 'rm -rf -- "$staging"' EXIT
