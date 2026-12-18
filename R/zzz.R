@@ -79,4 +79,5 @@
 .onLoad <- function(libname, pkgname) {
   .amadeus$list_merra2 <- metadata_merra2()
   .amadeus$df_merra2 <- metadata_merra2(list = FALSE)
+  .amadeus$df_hrrr <- metadata_hrrr()
 }

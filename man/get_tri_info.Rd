@@ -36,6 +36,13 @@ information (\code{TRI_CHEMICAL_COMPOUND_ID}, \code{CHEMICAL}, \code{CASN}). Set
 \code{type = "industries"} to return industry sector information
 (\code{INDUSTRY_SECTOR_CODE}, \code{INDUSTRY_SECTOR}).
 }
+\details{
+All CSV files in \code{path} are read and combined before year filtering.
+Annual files may differ in column count, column order, or numeric header
+prefixes. Each file's column names are normalized before shared fields are
+combined by name. Fields absent from a file are filled with \code{NA} in the
+combined raw data.
+}
 \examples{
 \dontrun{
 get_tri_info(path = "./data")
