@@ -28,6 +28,32 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "download_merra2(collection=FWI/native): downloads both collections",
+  {
+    skip_if_no_live_tests()
+    testthat::skip_if(!nzchar(Sys.getenv("NASA_EARTHDATA_TOKEN")),
+                      "no NASA Earthdata token")
+    dir <- withr::local_tempdir()
+    collections <- c("globalfwi_merra2_corrected_daily", "inst1_2d_asm_Nx")
+    result <- amadeus::download_merra2(
+      collection = collections,
+      date = "2022-01-01",
+      directory_to_save = dir,
+      acknowledgement = TRUE
+    )
+    files <- file.path(dir, collections, c(
+      "FWI.MERRA2.CORRECTED.Daily.Default.20220101.nc",
+      "MERRA2_400.inst1_2d_asm_Nx.20220101.nc4"
+    ))
+    testthat::expect_equal(result$failed, 0)
+    for (file in files) {
+      testthat::expect_true(file.exists(file))
+      testthat::expect_gt(file.info(file)$size, 0)
+    }
+  }
+)
+
+testthat::test_that(
   paste0(
     "download_merra2(collection='tavg1_2d_slv_Nx', date=<single>): ",
     "downloads single-level meteorology file"

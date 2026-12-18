@@ -449,20 +449,11 @@ testthat::test_that("download_merra2 supports mixed FWI and standard requests", 
   )
   fake_nc4 <- "MERRA2_400.inst1_2d_asm_Nx.20240811.nc4"
   fake_xml <- paste0(fake_nc4, ".xml")
-  fake_html <- sprintf(
-    '<html><a href="%s">%s</a><a href="%s">%s</a></html>',
-    fake_nc4,
-    fake_nc4,
-    fake_xml,
-    fake_xml
-  )
   testthat::local_mocked_bindings(
     req_perform = function(req, path = NULL, ...) {
-      httr2::response(
-        status_code = 200L,
-        url = req$url,
-        headers = list(`Content-Type` = "text/html"),
-        body = charToRaw(fake_html)
+      make_merra2_cmr_response(
+        req,
+        list(paste0("https://example.org/data/", c(fake_nc4, fake_xml)))
       )
     },
     .package = "httr2"
