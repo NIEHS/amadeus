@@ -1,5 +1,12 @@
 # Package index
 
+### Metadata
+
+Data source Metadata
+
+- [`metadata_hrrr()`](https://niehs.github.io/amadeus/reference/metadata_hrrr.md)
+  : Get HRRR variable lookup information
+
 ### Download
 
 Functions which download data from URLs
@@ -68,7 +75,7 @@ Functions which import and clean raw data
 - [`process_covariates()`](https://niehs.github.io/amadeus/reference/process_covariates.md)
   : Process raw data wrapper function
 - [`process_aqs()`](https://niehs.github.io/amadeus/reference/process_aqs.md)
-  : Process U.S. EPA AQS daily CSV data
+  : Process U.S. EPA AQS daily, hourly, or annual CSV data
 - [`process_blackmarble()`](https://niehs.github.io/amadeus/reference/process_blackmarble.md)
   : Assign VIIRS Black Marble products corner coordinates to retrieve a
   merged raster

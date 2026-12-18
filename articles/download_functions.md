@@ -3,9 +3,6 @@
 ``` r
 
 library(amadeus)
-#> Registered S3 method overwritten by 'stars':
-#>   method                  from
-#>   st_interpolate_aw.stars sf
 ```
 
 ## Motivation
@@ -668,6 +665,6 @@ download_hms
 #>     }
 #>     download_return(download_result, hash, chr_dir_to_save)
 #> }
-#> <bytecode: 0x6219f1ecccf8>
+#> <bytecode: 0x5628c33952c8>
 #> <environment: namespace:amadeus>
 ```

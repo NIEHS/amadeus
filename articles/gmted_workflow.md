@@ -62,6 +62,11 @@ processed_data <- process_covariates(
 
 ## Calculate covariates at points
 
+GMTED covariates are timeless. Results contain the location identifier
+and elevation covariate, plus geometry when requested. Join GMTED
+results by `site_id`; the 2010 product release year is not returned as a
+time column.
+
 ``` r
 
 
@@ -113,5 +118,5 @@ print(polygon_values)
 
 ``` r
 
-ggplot(data = point_values) + geom_sf(aes(color = gmted_0))
+ggplot(data = point_values) + geom_sf(aes(color = be30_0))
 ```

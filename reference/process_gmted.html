@@ -9,7 +9,7 @@ returning a single SpatRaster object."><meta property="og:image" content="https:
 
     <a class="navbar-brand me-2" href="../index.html">amadeus</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,7 @@ returning a single <code>SpatRaster</code> object.</p>
 
 
 <dl><dt id="arg-variable">variable<a class="anchor" aria-label="anchor" href="#arg-variable"></a></dt>
-<dd><p>vector(1). Vector containing the GMTED statistic first and
+<dd><p>character(2). Vector containing the GMTED statistic first and
 the resolution second. (Example: variable = c("Breakline Emphasis",
 "7.5 arc-seconds")).</p><ul><li><p>Statistic options: "Breakline Emphasis", "Systematic Subsample",
 "Median Statistic", "Minimum Statistic", "Mean Statistic",
@@ -96,8 +96,9 @@ folder containing .adf files.</p></dd>
 
 
 <dt id="arg-extent">extent<a class="anchor" aria-label="anchor" href="#arg-extent"></a></dt>
-<dd><p>numeric(4) or SpatExtent giving the extent of the raster
-if <code>NULL</code> (default), the entire raster is loaded</p></dd>
+<dd><p>NULL, numeric(4), or SpatExtent. Optional read window in the
+raster CRS, ordered as <code>c(xmin, xmax, ymin, ymax)</code>. If <code>NULL</code> (default),
+the entire raster is loaded.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -110,8 +111,14 @@ if <code>NULL</code> (default), the entire raster is loaded</p></dd>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
-    <p><code>SpatRaster</code> layer name indicates selected variable and resolution, and year
-of release (2010).</p>
+    <p>The <code>SpatRaster</code> layer name is constructed from the selected statistic,
+resolution, and release year (2010), for example <code>"elevation_be75_2010"</code>.
+Generic archive filenames such as <code>"w001001.adf"</code> do not determine the
+layer name.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="download_gmted.html">download_gmted()</a></code>, <code><a href="calculate_gmted.html">calculate_gmted()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

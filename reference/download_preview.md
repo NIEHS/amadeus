@@ -58,7 +58,7 @@ download_preview(
 #> [1] "https://example.com/data.zip"
 #> 
 #> $destfiles
-#> [1] "/tmp/Rtmp62PB4F/data.zip"
+#> [1] "/tmp/Rtmp2SxRwk/data.zip"
 #> 
 #> $n_files
 #> [1] 1

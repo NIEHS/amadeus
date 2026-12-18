@@ -47,6 +47,14 @@ get_tri_info(
 
 a `data.frame` containing the requested TRI lookup table.
 
+## Details
+
+All CSV files in `path` are read and combined before year filtering.
+Annual files may differ in column count, column order, or numeric header
+prefixes. Each file's column names are normalized before shared fields
+are combined by name. Fields absent from a file are filled with `NA` in
+the combined raw data.
+
 ## Author
 
 Kyle Messier

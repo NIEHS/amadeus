@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">amadeus</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,6 +63,20 @@
       <small>Source: <a href="https://github.com/NIEHS/amadeus/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.1.3" id="amadeus-213">amadeus 2.1.3<a class="anchor" aria-label="anchor" href="#amadeus-213"></a></h2>
+<div class="section level3">
+<h3 id="tri-csv-compatibility-2-1-3">TRI CSV compatibility<a class="anchor" aria-label="anchor" href="#tri-csv-compatibility-2-1-3"></a></h3>
+<ul><li>Fixed <code><a href="../reference/process_tri.html">process_tri()</a></code> and <code><a href="../reference/get_tri_info.html">get_tri_info()</a></code> when annual CSV files have different column counts, column orders, or numeric header prefixes. Each file’s headers are normalized before combining columns by name, with absent fields filled with <code>NA</code> in the combined raw data.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="annual-aqs-data-2-1-3">Annual AQS data<a class="anchor" aria-label="anchor" href="#annual-aqs-data-2-1-3"></a></h3>
+<ul><li>Added <code>resolution_temporal = "annual"</code> to <code><a href="../reference/download_aqs.html">download_aqs()</a></code> for annual concentration summaries by monitor. Annual archives contain all AQS parameters, so <code>parameter_code</code> does not affect annual archive selection.</li>
+<li>Added annual support to all three <code><a href="../reference/process_aqs.html">process_aqs()</a></code> modes. Date selections include whole calendar years, annual <code>time</code> values use <code>"YYYY"</code>, and <code>"date-location"</code> expands retained locations by year. Annual summaries retain their sampling durations, event variants, and completeness metadata without averaging distinct records or dropping incomplete summaries.</li>
+<li>Added optional <code>parameter_code</code> filtering to <code><a href="../reference/process_aqs.html">process_aqs()</a></code> for all temporal resolutions and modes. Each input file is now checked for the columns required by the selected resolution, mode, and measurement fields before files are combined.</li>
+<li>Updated AQS documentation and examples, and expanded tests using small subsets of actual annual data to cover processing, validation, spatial subsets, and empty selections.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.0" id="amadeus-210">amadeus 2.1.0<a class="anchor" aria-label="anchor" href="#amadeus-210"></a></h2>
 <div class="section level3">

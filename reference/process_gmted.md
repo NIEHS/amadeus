@@ -13,7 +13,7 @@ process_gmted(variable = NULL, path = NULL, extent = NULL, ...)
 
 - variable:
 
-  vector(1). Vector containing the GMTED statistic first and the
+  character(2). Vector containing the GMTED statistic first and the
   resolution second. (Example: variable = c("Breakline Emphasis", "7.5
   arc-seconds")).
 
@@ -31,8 +31,9 @@ process_gmted(variable = NULL, path = NULL, extent = NULL, ...)
 
 - extent:
 
-  numeric(4) or SpatExtent giving the extent of the raster if `NULL`
-  (default), the entire raster is loaded
+  NULL, numeric(4), or SpatExtent. Optional read window in the raster
+  CRS, ordered as `c(xmin, xmax, ymin, ymax)`. If `NULL` (default), the
+  entire raster is loaded.
 
 - ...:
 
@@ -44,8 +45,15 @@ a `SpatRaster` object
 
 ## Note
 
-`SpatRaster` layer name indicates selected variable and resolution, and
-year of release (2010).
+The `SpatRaster` layer name is constructed from the selected statistic,
+resolution, and release year (2010), for example
+`"elevation_be75_2010"`. Generic archive filenames such as
+`"w001001.adf"` do not determine the layer name.
+
+## See also
+
+[`download_gmted()`](https://niehs.github.io/amadeus/reference/download_gmted.md),
+[`calculate_gmted()`](https://niehs.github.io/amadeus/reference/calculate_gmted.md)
 
 ## Author
 

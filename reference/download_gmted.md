@@ -29,15 +29,16 @@ download_gmted(
 
 - statistic:
 
-  character(1). One of `"Breakline Emphasis"` (default),
+  character vector. One or more of `"Breakline Emphasis"`,
   `"Systematic Subsample"`, `"Median Statistic"`, `"Minimum Statistic"`,
   `"Mean Statistic"`, `"Maximum Statistic"`, or
-  `"Standard Deviation Statistic"`.
+  `"Standard Deviation Statistic"`. Defaults to all seven statistics.
 
 - resolution:
 
-  character(1). One of `"7.5 arc-seconds"` (default),
-  `"15 arc-seconds"`, or `"30 arc-seconds"`.
+  character vector. One or more of `"7.5 arc-seconds"`,
+  `"15 arc-seconds"`, or `"30 arc-seconds"`. Defaults to all three
+  resolutions.
 
 - directory_to_save:
 
@@ -108,9 +109,18 @@ list.
 
 ## Details
 
-`statistic` and `resolution` each select one value. Matching is
-case-sensitive, and unambiguous abbreviations are accepted. If omitted,
-each argument uses its first listed choice.
+Every selected statistic is combined with every selected resolution.
+Repeated selections are removed after matching, so each distinct
+statistic-resolution combination is requested once. For example, two
+statistics and three resolutions produce six archive requests. Omitting
+both arguments requests all 21 combinations; specify both arguments to
+request a single archive.
+
+Matching uses `match.arg(..., several.ok = TRUE)`: it is case-sensitive,
+and unambiguous abbreviations are accepted. Unmatched or ambiguous
+entries are discarded when at least one entry in that argument matches;
+an error is raised when none match. Different abbreviations that resolve
+to the same choice are treated as repeated selections.
 
 ## Note
 
@@ -142,6 +152,11 @@ elevation data 2010 (GMTED2010).” Open-File Report 2011-1073, U.S.
 Geological Survey. Series: Open-File Report,
 <https://doi.org/10.3133/ofr20111073>.
 
+## See also
+
+[`process_gmted()`](https://niehs.github.io/amadeus/reference/process_gmted.md),
+[`calculate_gmted()`](https://niehs.github.io/amadeus/reference/calculate_gmted.md)
+
 ## Author
 
 Mitchell Manware, Insang Song
@@ -153,6 +168,14 @@ if (FALSE) { # \dontrun{
 download_gmted(
   statistic = "Breakline Emphasis",
   resolution = "7.5 arc-seconds",
+  directory_to_save = tempdir(),
+  acknowledgement = TRUE
+)
+
+# Download four archives: each statistic at each resolution.
+download_gmted(
+  statistic = c("Mean Statistic", "Maximum Statistic"),
+  resolution = c("15 arc-seconds", "30 arc-seconds"),
   directory_to_save = tempdir(),
   acknowledgement = TRUE
 )

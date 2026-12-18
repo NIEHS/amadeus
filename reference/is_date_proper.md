@@ -1,6 +1,8 @@
-# Check date format
+# Check whether date input can be formatted
 
-Check date input strings conform to the required format.
+Attempt to format date input with
+[`base::strftime()`](https://rdrr.io/r/base/strptime.html) and stop if
+that operation raises an error.
 
 ## Usage
 
@@ -12,20 +14,37 @@ is_date_proper(instr = NULL, format = "%Y-%m-%d")
 
 - instr:
 
-  character(1). String to check.
+  character, Date, or POSIXt. Date values passed to
+  [`base::strftime()`](https://rdrr.io/r/base/strptime.html). The
+  default is `NULL`.
 
 - format:
 
-  character(1). Matching format to be checked. Default is `"%Y-%m-%d"`,
-  which can detect `"%Y/%m/%d`. See
-  [`strftime`](https://rdrr.io/r/base/strptime.html) for details of
-  formatting this string.
+  character(1). Output format passed to
+  [`base::strftime()`](https://rdrr.io/r/base/strptime.html). Defaults
+  to `"%Y-%m-%d"`.
 
 ## Value
 
-No returning value. It stops the function if `instr` doesn't conform to
-the `format`.
+`NULL`, invisibly, when formatting succeeds; otherwise an error.
+
+## Details
+
+This helper checks whether formatting raises an error. It does not
+enforce an exact input spelling, compare the formatted output with the
+input, or reject missing results produced without an error.
+
+## See also
+
+[`sequence_dates()`](https://niehs.github.io/amadeus/reference/sequence_dates.md),
+[`base::strftime()`](https://rdrr.io/r/base/strptime.html)
 
 ## Author
 
 Insang Song
+
+## Examples
+
+``` r
+is_date_proper("2021-05-04")
+```

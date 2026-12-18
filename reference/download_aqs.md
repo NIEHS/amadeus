@@ -1,8 +1,8 @@
 # Download air quality data
 
-The `download_aqs()` function accesses and downloads Air Quality System
-(AQS) data from the U.S. Environmental Protection Agency's (EPA)
-Pre-Generated Data Files.
+The `download_aqs()` function accesses and downloads daily, hourly, or
+annual Air Quality System (AQS) data from the U.S. Environmental
+Protection Agency's (EPA) Pre-Generated Data Files.
 
 ## Usage
 
@@ -28,12 +28,14 @@ download_aqs(
 
 - parameter_code:
 
-  integer(1). EPA pollutant parameter code. See Details for a short list
-  of common codes.
+  integer(1). EPA pollutant parameter code for daily or hourly
+  downloads. Ignored for annual archive selection because annual files
+  include all parameters. See Details for a short list of common codes.
 
 - resolution_temporal:
 
-  character(1). "daily" or "hourly".
+  character(1). One of `"daily"`, `"hourly"`, or `"annual"`. Default is
+  `"daily"`.
 
 - year:
 
@@ -105,6 +107,12 @@ containing the combined MD5 hash of `data_files/`.
 
 ## Details
 
+Daily and hourly downloads contain data for the selected
+`parameter_code`. Annual downloads use the
+`annual_conc_by_monitor_<year>.zip` archives, which contain annual
+concentration summaries by monitor for all AQS parameters;
+`parameter_code` is ignored when selecting annual archives.
+
 Common AQS parameter codes include:
 
 - `88101` — PM2.5 - Local Conditions
@@ -157,6 +165,14 @@ if (FALSE) { # \dontrun{
 download_aqs(
   parameter_code = 88101,
   resolution_temporal = "daily",
+  year = 2023,
+  directory_to_save = tempdir(),
+  acknowledgement = TRUE
+)
+
+# Download annual concentration summaries for all AQS parameters.
+download_aqs(
+  resolution_temporal = "annual",
   year = 2023,
   directory_to_save = tempdir(),
   acknowledgement = TRUE

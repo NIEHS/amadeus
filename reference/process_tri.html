@@ -9,7 +9,7 @@ returning a single SpatVector (points) object for the selected year."><meta prop
 
     <a class="navbar-brand me-2" href="../index.html">amadeus</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -156,6 +156,14 @@ if <code>NULL</code> (default), the entire raster is loaded</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>a <code>SpatVector</code> object (points) in <code>year</code>
 <code>year</code> is stored in a field named <code>"year"</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>All CSV files in <code>path</code> are read and combined before year filtering.
+Annual files may differ in column count, column order, or numeric header
+prefixes. Each file's column names are normalized before shared fields are
+combined by name. Fields absent from a file are filled with <code>NA</code> in the
+combined raw data.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>

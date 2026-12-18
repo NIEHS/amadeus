@@ -1,14 +1,9 @@
-# Process U.S. EPA AQS daily CSV data
+# Process U.S. EPA AQS daily, hourly, or annual CSV data
 
-The `process_aqs()` function cleans and imports raw air quality
-monitoring sites from pre-generated daily CSV files, returning a single
-`SpatVector` or `sf` object. `date` is used to filter the raw data read
-from csv files. Filtered rows are then processed according to `mode`
-argument. Some sites report multiple measurements per day with and
-without [exceptional
-events](https://www.epa.gov/sites/default/files/2016-10/documents/exceptional_events.pdf)
-the internal procedure of this function keeps "Included" if there are
-multiple event types per site-time.
+Import pre-generated daily, hourly, or annual AQS CSV files, filter
+records by time and optionally parameter, and return measurement records
+or extraction locations. Spatial outputs and coordinate columns use
+WGS84 (EPSG:4326).
 
 ## Usage
 
@@ -20,8 +15,9 @@ process_aqs(
   data_field = "Arithmetic.Mean",
   return_format = c("terra", "sf", "data.table"),
   extent = NULL,
-  resolution_temporal = c("daily", "hourly"),
+  resolution_temporal = c("daily", "hourly", "annual"),
   tz = c("local", "gmt"),
+  parameter_code = NULL,
   ...
 )
 ```
@@ -30,64 +26,139 @@ process_aqs(
 
 - path:
 
-  character(1). Directory path to daily measurement data.
+  character. One directory containing CSV files, or one or more CSV file
+  paths. Directory searches are not recursive. Each file is checked for
+  the AQS columns required by the selected temporal resolution, mode,
+  and `data_field` before files are combined.
 
 - date:
 
-  character(1 or 2). Date (1) or start and end dates (2). Should be in
-  `"YYYY-MM-DD"` format and sorted.
+  character(1 or 2). A single date or inclusive range endpoints in
+  `"YYYY-MM-DD"` format. Endpoints may be supplied in either order.
+  Daily and hourly filtering uses the date column selected by `tz`.
+  Annual filtering uses `Year` and includes every calendar year covered
+  by the date range. A partial-year range or single date selects whole
+  annual summaries: `"2020-07-01"` selects records for 2020.
 
 - mode:
 
-  character(1). One of
+  character(1). One of:
 
-  - "date-location" (all dates \* all locations)
+  - `"date-location"` (default): each retained site and coordinate
+    combination at every requested date for daily data, all 24 hours of
+    each date for hourly data, or every requested year for annual data.
+    Annual expansion includes requested years without observations for a
+    retained location. Measurement columns are omitted.
 
-  - "available-data" (date-location pairs with available data)
+  - `"available-data"`: distinct retained measurement or summary
+    records, including time, `data_field`, and measurement and
+    quality-control metadata.
 
-  - "location" (unique locations).
+  - `"location"`: unique site and coordinate combinations, without time
+    or measurement columns, after time and parameter filtering.
 
 - data_field:
 
-  character(1). Data field to extract.
+  character. Measurement column name(s), using the names produced by
+  [`utils::read.csv()`](https://rdrr.io/r/utils/read.table.html), such
+  as `"Arithmetic.Mean"`. Used only for `mode = "available-data"`. When
+  omitted, defaults to `"Arithmetic.Mean"` for daily and annual data and
+  `"Sample.Measurement"` for hourly data. An explicitly supplied value
+  is used unchanged. Annual fields also include
+  `"Arithmetic.Standard.Dev"` and `"X98th.Percentile"`.
 
 - return_format:
 
-  character(1). `"terra"` or `"sf"` or `"data.table"`.
+  character(1). `"terra"` (default), `"sf"`, or `"data.table"`.
 
 - extent:
 
-  numeric(4). Spatial extent of the resulting object. The order should
-  be `c(xmin, xmax, ymin, ymax)`. The coordinate system should be WGS84
-  (EPSG:4326).
+  NULL, numeric(4), or SpatExtent. Optional spatial subset in WGS84,
+  ordered as `c(xmin, xmax, ymin, ymax)`. Applied to `"terra"` and
+  `"sf"` results. Ignored with a warning for `"data.table"` results.
 
 - resolution_temporal:
 
-  character(1). Daily or hourly data, must match `resolution_temporal`
-  argument passed to
-  [`amadeus::download_aqs`](https://niehs.github.io/amadeus/reference/download_aqs.md)
+  character(1). `"daily"` (default), `"hourly"`, or `"annual"`. Must
+  match the files being read and the resolution requested from
+  [`download_aqs()`](https://niehs.github.io/amadeus/reference/download_aqs.md).
+  Annual files contain concentration summaries by monitor.
 
 - tz:
 
-  character(1). "local" or "gmt" for time zone associated with hourly
-  data.
+  character(1). `"local"` (default) selects `Date.Local` and
+  `Time.Local`; `"gmt"` selects `Date.GMT` and `Time.GMT` for hourly
+  data. This selects existing CSV fields rather than converting
+  timestamps. Daily data always use `Date.Local`; requesting `"gmt"`
+  prints a message. Annual data use `Year`; `tz` has no effect on annual
+  results.
+
+- parameter_code:
+
+  NULL or integer(1 or more). Optional EPA parameter codes to retain.
+  Default `NULL` retains all parameters. Otherwise, supply a non-empty
+  vector of positive whole numbers without missing values. Applies to
+  all temporal resolutions and modes. Annual downloads contain all
+  parameters; use this argument to select parameters during processing.
 
 - ...:
 
-  Placeholders.
+  Reserved arguments. Currently unused.
 
 ## Value
 
-a SpatVector, sf, or data.table object depending on the `return_format`
+A SpatVector, sf, or data.table according to `return_format`, with
+`site_id`, `lon`, and `lat`. When present, `time` is a character column:
+`"YYYY-MM-DD"` for daily data, `"YYYY-MM-DD HH:MM"` for hourly data, or
+`"YYYY"` for annual data. Annual available-data results also include an
+integer `Year` column. Selections without matching records return zero
+rows. Measurement columns retain their CSV names. The `Datum` column is
+removed.
+
+## Details
+
+Daily records are retained when `Sample.Duration` starts with `"24"` or,
+when present, `Observation.Count` equals 24. Hourly and annual records
+are not filtered by sample duration. In daily available-data mode,
+`Event.Type = "Excluded"` rows are removed when multiple retained
+records share a `site_id` and time.
+
+Annual records use `Year` rather than observation dates or times. Each
+input file must contain non-missing, whole-number `Year` values. Annual
+summaries can differ by monitor (`POC`), sample duration, pollutant
+standard, metric, method, and event treatment. All annual event variants
+and incomplete summaries are retained; no completeness or certification
+filter is applied.
+
+The function filters out non-CONUS site-code prefixes, transforms NAD83
+coordinates to WGS84, and retains existing WGS84 records. Records with
+other datum labels are not retained. `site_id` concatenates zero-padded
+state, county, site, and parameter codes, so different parameters at one
+monitoring site have different identifiers.
+
+All available-data results retain `POC` and `Units.of.Measure`. Daily
+and hourly results retain `Method.Code`; annual results retain
+`Method.Name`. Hourly results also retain `Date.Local`, `Method.Type`,
+`Qualifier`, and `MDL`. Daily and annual results retain
+`Sample.Duration`, `Observation.Count`, `Event.Type`, and
+`Pollutant.Standard`.
+
+Annual available-data results additionally retain `Year`,
+`Parameter.Code`, `Parameter.Name`, `Metric.Used`,
+`Observation.Percent`, `Completeness.Indicator`, `Valid.Day.Count`,
+`Required.Day.Count`, and `Certification.Indicator`. `Metric.Used`
+identifies the summary metric underlying the annual measurements.
+Multiple records per site and time can remain when retained fields
+differ. Exact duplicates in the retained columns are removed;
+measurements are not averaged.
 
 ## Note
 
-Choose `date` and `mode` values with caution. The function may return a
-massive data.table depending on the time range, resulting in a long
-processing time or even a crash if data is too large for your computing
-environment to process. AQS data are generally intended for use as
-dependent variables, so `process_aqs()` does not have a companion route
-in
+In `"date-location"` mode, output size grows with the number of
+locations and dates, with an additional factor of 24 for hourly data.
+Annual output grows with the number of retained locations and requested
+years. AQS data are generally intended for use as dependent variables,
+so `process_aqs()` does not have a companion route in
 [`calculate_covariates()`](https://niehs.github.io/amadeus/reference/calculate_covariates.md).
 
 ## See also
@@ -96,6 +167,10 @@ in
 
 - [EPA, n.d., *AQS Parameter
   Codes*](https://aqs.epa.gov/aqsweb/documents/codetables/parameters.csv)
+
+## Author
+
+amadeus contributors
 
 ## Examples
 
@@ -108,6 +183,27 @@ aqs <- process_aqs(
   date = c("2022-12-01", "2023-01-31"),
   mode = "date-location",
   return_format = "terra"
+)
+
+# Hourly measurements use Sample.Measurement when data_field is omitted.
+hourly <- process_aqs(
+  path = "./data/hourly_88101_2020.csv",
+  date = c("2020-01-01", "2020-01-31"),
+  mode = "available-data",
+  resolution_temporal = "hourly",
+  return_format = "data.table"
+)
+
+# Select PM2.5 summaries from an annual file containing all parameters.
+# Any date in 2020 selects the full year's summaries.
+annual <- process_aqs(
+  path = "./data/annual_conc_by_monitor_2020.csv",
+  date = "2020-07-01",
+  mode = "available-data",
+  resolution_temporal = "annual",
+  parameter_code = 88101,
+  data_field = c("Arithmetic.Mean", "X98th.Percentile"),
+  return_format = "data.table"
 )
 } # }
 ```

@@ -66,6 +66,7 @@
 <url><loc>https://niehs.github.io/amadeus/reference/calculate_gridmet.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/calculate_groads.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/calculate_hms.html</loc></url>
+<url><loc>https://niehs.github.io/amadeus/reference/calculate_hrrr.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/calculate_huc.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/calculate_koppen_geiger.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/calculate_lagged.html</loc></url>
@@ -140,6 +141,7 @@
 <url><loc>https://niehs.github.io/amadeus/reference/dt_as_mysftime.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/extent_to_modis_tiles.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/extract_urls.html</loc></url>
+<url><loc>https://niehs.github.io/amadeus/reference/fl_dates.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/generate_date_sequence.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/generate_time_sequence.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/get_geos_info.html</loc></url>
@@ -150,6 +152,7 @@
 <url><loc>https://niehs.github.io/amadeus/reference/goes_parse_start_datetime.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/index.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/is_date_proper.html</loc></url>
+<url><loc>https://niehs.github.io/amadeus/reference/metadata_hrrr.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/narr_variable.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/normalize_by_time_unit.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/process_aqs.html</loc></url>
@@ -171,6 +174,7 @@
 <url><loc>https://niehs.github.io/amadeus/reference/process_gridmet_codes.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/process_groads.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/process_hms.html</loc></url>
+<url><loc>https://niehs.github.io/amadeus/reference/process_hrrr.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/process_huc.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/process_improve.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/process_koppen_geiger.html</loc></url>
@@ -195,6 +199,7 @@
 <url><loc>https://niehs.github.io/amadeus/reference/process_variable_codes.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/read_commands.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/rename_time.html</loc></url>
+<url><loc>https://niehs.github.io/amadeus/reference/resolve_paths.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/sequence_dates.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/setup_nasa_token.html</loc></url>
 <url><loc>https://niehs.github.io/amadeus/reference/sf_as_mysftime.html</loc></url>
