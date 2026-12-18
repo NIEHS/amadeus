@@ -222,6 +222,12 @@ download_tri <- function(
 #' @author Kyle Messier
 #' @return a `SpatVector` object (points) in `year`
 #' `year` is stored in a field named `"year"`.
+#' @details
+#' All CSV files in `path` are read and combined before year filtering.
+#' Annual files may differ in column count, column order, or numeric header
+#' prefixes. Each file's column names are normalized before shared fields are
+#' combined by name. Fields absent from a file are filled with `NA` in the
+#' combined raw data.
 #' @note Use [get_tri_info()] to inspect
 #' available TRI chemical IDs/names/CAS numbers and industry sector codes in
 #' local TRI files. Visit [TRI Data and Tools](https://www.epa.gov/toxics-release-inventory-tri-program/tri-toolbox)
@@ -527,13 +533,17 @@ tri_read_raw <- function(path = NULL) {
   if (length(csvs_tri_from) < 1) {
     stop("No TRI CSV files found in `path`.\n")
   }
-  csvs_tri <- lapply(csvs_tri_from, read.csv)
-  dt_tri <- data.table::rbindlist(csvs_tri)
-  tri_cns <- colnames(dt_tri)
-  tri_cns <- sub(".*?\\.\\.", "", tri_cns)
-  tri_cns <- sub("^[^A-Za-z]*", "", tri_cns)
-  tri_cns <- gsub("\\.", "_", tri_cns)
-  dt_tri <- stats::setNames(dt_tri, tri_cns)
+  # Column counts, order, and numeric header prefixes can change across years.
+  # Normalize each file before aligning shared fields and filling absent ones.
+  csvs_tri <- lapply(csvs_tri_from, function(path_csv) {
+    df_tri <- read.csv(path_csv)
+    tri_cns <- colnames(df_tri)
+    tri_cns <- sub(".*?\\.\\.", "", tri_cns)
+    tri_cns <- sub("^[^A-Za-z]*", "", tri_cns)
+    tri_cns <- gsub("\\.", "_", tri_cns)
+    stats::setNames(df_tri, tri_cns)
+  })
+  dt_tri <- data.table::rbindlist(csvs_tri, use.names = TRUE, fill = TRUE)
   dt_tri <- as.data.frame(dt_tri, stringsAsFactors = FALSE)
   return(dt_tri)
 }
@@ -554,6 +564,7 @@ tri_read_raw <- function(path = NULL) {
 #' @param include_na logical(1). If `FALSE` (default), rows where lookup fields
 #'   are all missing are removed.
 #' @param ... Placeholders.
+#' @inherit process_tri details
 #' @return a `data.frame` containing the requested TRI lookup table.
 #' @author Kyle Messier
 #' @examples

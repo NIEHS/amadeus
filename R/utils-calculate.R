@@ -676,8 +676,12 @@ calc_message <- function(
 #' @param locs_vector SpatVector(1). Cleaned `SpatVector` object passed
 #' from \code{calc_prepare_locs()}. Contains location point/polygon values.
 #' @param locs_df data.frame(1). Cleaned `data.frame` object passed from
-#' \code{calc_prepare_locs()}. Contains location identifiers.
-#' @param fun character(1). Summary function. Passed to \code{terra::extract()}.
+#' \code{calc_prepare_locs()}. Contains location identifiers, with one row
+#' per feature in `locs_vector`, in the same order.
+#' @param fun character(1). Summary operation for polygon or weighted point
+#'   extraction, passed to [exactextractr::exact_extract()]. Defaults to
+#'   `"mean"`; with weights, `"mean"` and `"sum"` use their weighted
+#'   equivalents. Unweighted points return cell values directly.
 #' @param variable integer. Position within the layer name containing the
 #' variable name/code.
 #' @param time integer. Position within the layer name containing the time
@@ -695,12 +699,36 @@ calc_message <- function(
 #' @param weights NULL, SpatRaster, polygon SpatVector/sf, or file path.
 #'   Optional weighting surface used for weighted extraction.
 #' @param ... Placeholders.
+#' @details
+#' Unweighted point extraction uses terra feature IDs to match each extracted
+#' value to its original location metadata. Multipoint features can therefore
+#' produce multiple rows with the same identifier. Metadata are matched afresh
+#' for each raster layer; output rows retain raster-layer and extraction order.
 #' @importFrom terra nlyr
 #' @importFrom terra extract
 #' @importFrom exactextractr exact_extract
 #' @importFrom sf st_as_sf
 #' @return a `data.frame` object
+#' @author amadeus contributors
+#' @seealso [calc_prepare_locs()], [calc_return_locs()],
+#'   [exactextractr::exact_extract()]
 #' @keywords internal auxiliary
+#' @examples
+#' from <- terra::rast(
+#'   nrows = 1, ncols = 1, xmin = 0, xmax = 1, ymin = 0, ymax = 1,
+#'   crs = "EPSG:4326"
+#' )
+#' terra::values(from) <- 10
+#' names(from) <- "temperature"
+#' sites <- calc_prepare_locs(
+#'   from, data.frame(site_id = "A", lon = 0.5, lat = 0.5),
+#'   locs_id = "site_id", radius = 0
+#' )
+#' calc_worker(
+#'   dataset = "skip", from = from,
+#'   locs_vector = sites[[1]], locs_df = sites[[2]],
+#'   time = NULL, time_type = "timeless", radius = 0
+#' )
 #' @export
 calc_worker <- function(
   dataset,
@@ -728,6 +756,7 @@ calc_worker <- function(
     fun = fun,
     weighted = !is.null(weights_prepared)
   )
+  locs_df_original <- locs_df
   for (l in seq_len(terra::nlyr(from))) {
     #### select data layer
     data_layer <- from[[l]]
@@ -794,10 +823,12 @@ calc_worker <- function(
           data_layer,
           locs_vector,
           method = "simple",
-          ID = FALSE,
+          ID = TRUE,
           bind = FALSE,
           na.rm = TRUE
         )
+        locs_df <- locs_df_original[sites_extracted_layer[[1L]], , drop = FALSE]
+        sites_extracted_layer <- sites_extracted_layer[, -1L, drop = FALSE]
       } else {
         weighted_geoms <- amadeus::calc_prepare_exact_geoms(
           locs_vector = locs_vector,

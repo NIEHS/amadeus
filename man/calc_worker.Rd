@@ -29,9 +29,13 @@ calc_worker(
 from \code{calc_prepare_locs()}. Contains location point/polygon values.}
 
 \item{locs_df}{data.frame(1). Cleaned \code{data.frame} object passed from
-\code{calc_prepare_locs()}. Contains location identifiers.}
+\code{calc_prepare_locs()}. Contains location identifiers, with one row
+per feature in \code{locs_vector}, in the same order.}
 
-\item{fun}{character(1). Summary function. Passed to \code{terra::extract()}.}
+\item{fun}{character(1). Summary operation for polygon or weighted point
+extraction, passed to \code{\link[exactextractr:exact_extract]{exactextractr::exact_extract()}}. Defaults to
+\code{"mean"}; with weights, \code{"mean"} and \code{"sum"} use their weighted
+equivalents. Unweighted points return cell values directly.}
 
 \item{variable}{integer. Position within the layer name containing the
 variable name/code.}
@@ -64,6 +68,36 @@ a \code{data.frame} object
 \description{
 Extract covariate values from \code{SpatRaster} object passed from
 \code{process_*()}.
+}
+\details{
+Unweighted point extraction uses terra feature IDs to match each extracted
+value to its original location metadata. Multipoint features can therefore
+produce multiple rows with the same identifier. Metadata are matched afresh
+for each raster layer; output rows retain raster-layer and extraction order.
+}
+\examples{
+from <- terra::rast(
+  nrows = 1, ncols = 1, xmin = 0, xmax = 1, ymin = 0, ymax = 1,
+  crs = "EPSG:4326"
+)
+terra::values(from) <- 10
+names(from) <- "temperature"
+sites <- calc_prepare_locs(
+  from, data.frame(site_id = "A", lon = 0.5, lat = 0.5),
+  locs_id = "site_id", radius = 0
+)
+calc_worker(
+  dataset = "skip", from = from,
+  locs_vector = sites[[1]], locs_df = sites[[2]],
+  time = NULL, time_type = "timeless", radius = 0
+)
+}
+\seealso{
+\code{\link[=calc_prepare_locs]{calc_prepare_locs()}}, \code{\link[=calc_return_locs]{calc_return_locs()}},
+\code{\link[exactextractr:exact_extract]{exactextractr::exact_extract()}}
+}
+\author{
+amadeus contributors
 }
 \keyword{auxiliary}
 \keyword{internal}
