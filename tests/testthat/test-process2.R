@@ -215,7 +215,8 @@ testthat::test_that(
     # This helper parses filenames only; FWI does not need a downloaded file.
     fwi <- "FWI.MERRA2.CORRECTED.Daily.Default.20240811.nc"
     testthat::expect_identical(
-      process_collection(fwi, source = "merra2", collection = TRUE), "fwi"
+      process_collection(fwi, source = "merra2", collection = TRUE),
+      "globalfwi_merra2_corrected_daily"
     )
     testthat::expect_identical(
       process_collection(fwi, source = "MERRA2", date = TRUE), "20240811"
