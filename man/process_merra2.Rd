@@ -19,7 +19,8 @@ process_merra2(
 Format YYYY-MM-DD (ex. September 1, 2023 = "2023-09-01").}
 
 \item{variable}{character(1). MERRA2 variable name(s). For daily corrected
-Fire Weather Index files (\code{collection = "fwi"} during download), use one
+Fire Weather Index files
+(\code{collection = "globalfwi_merra2_corrected_daily"} during download), use one
 of \code{"DC"}, \code{"DMC"}, \code{"FFMC"}, \code{"ISI"}, \code{"BUI"}, or \code{"FWI"} (or the full raw
 layer name).}
 

@@ -9,7 +9,7 @@ An environment with an empty parent environment. After \code{\link[=.onLoad]{.on
 the following columns:
 \describe{
 \item{collection_id}{Collection identifier accepted by
-\code{\link[=download_merra2]{download_merra2()}}, including \code{"fwi"}.}
+\code{\link[=download_merra2]{download_merra2()}}, including \code{"globalfwi_merra2_corrected_daily"}.}
 \item{esdt_name}{Earth Science Data Type (ESDT) short name.}
 \item{DOI}{Digital Object Identifier for the product.}
 \item{base_url}{Base URL used to construct download URLs.}
