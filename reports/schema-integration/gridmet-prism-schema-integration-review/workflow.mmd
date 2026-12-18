@@ -1,0 +1,22 @@
+flowchart TB
+    P["Producer: pinned gridMET + PRISM catalogs\nMatching catalog schema + original LinkML YAML\nOriginal producer generation not repeated"]
+    C["Consumer shared LinkML modules + ordinary model\nExplicit native units, intervals and supported-binding policy"]
+    P --> B
+    C --> B
+    B["1 · Build and pin\nValidate catalogs, resolve mappings\nGenerate JSON Schema and execution profiles\nFingerprint 70 contract files"]
+    B --> N
+    U["Request + sites + verified sources\nPRISM paired XML and acquisition evidence"] --> N
+    N["2 · Bind request and observe execution\nNative Amadeus process → calculate\nSource identity, native-value parity, finite values\nCapture real calls, arguments, versions and lineage"]
+    N --> O
+    B -. "Pinned contract" .-> O
+    O["3 · Post-calculation storage boundary\nInstance schema + request/result binding\n20 ordinary SQL rules → typed Parquet readback\nDuckDB + manifest + technical acceptance"]
+    O --> H
+    R["Optional heat request + accepted references\nOriginal history retained\nSelectable mean baseline, prior year, P90/P95"] --> H
+    B -. "Shared heat definitions + SQL" .-> H
+    H["Optional shared heat derivation and boundary\nSQL arithmetic + 37 semantic rules\nOwn Parquet / DuckDB / acceptance\nOrdinary child stays independently accepted"]
+    O --> Q
+    H --> Q
+    Q["4 · Verify and query\nGuard complete publication and DB identities\nRead-only values + lineage + linked metric queries"]
+    Q --> E["Review evidence\nInstances + receipts + rejection tests\nSaved replay → outside native test → approval decisions"]
+    X["PRISM reuse: same model, runner, boundary, SQL and queries\nDataset-specific adapter/profile keeps source meaning explicit\nAI assists development/review only; no runtime AI"]
+    X -.-> B

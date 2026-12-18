@@ -1,0 +1,203 @@
+id: https://w3id.org/niehs/amadeus/ordinary-review
+name: amadeus-ordinary-review
+version: 0.1.0-review
+prefixes:
+  linkml: https://w3id.org/linkml/
+default_range: string
+imports:
+  - linkml:types
+  - ../../profiles/amadeus_schema
+classes:
+  OrdinaryDatasetRequest:
+    attributes:
+      dataset:
+        range: string
+        required: true
+        pattern: "^(gridmet|prism)$"
+      variables:
+        range: string
+        required: true
+        multivalued: true
+      start_date:
+        range: date
+        required: true
+      end_date:
+        range: date
+        required: true
+      sites_csv:
+        range: string
+        required: true
+      missingness_policy:
+        range: string
+        required: true
+        pattern: "^reject_nonfinite$"
+  OrdinaryLocation:
+    attributes:
+      site_id:
+        range: string
+        required: true
+        pattern: ".+"
+      lon:
+        range: double
+        required: true
+      lat:
+        range: double
+        required: true
+  OrdinaryObservation:
+    attributes:
+      id:
+        range: string
+        required: true
+        pattern: ".+"
+      dataset:
+        range: string
+        required: true
+        pattern: "^(gridmet|prism)$"
+      variable:
+        range: string
+        required: true
+        pattern: ".+"
+      product_variable:
+        range: string
+        required: true
+        pattern: ".+"
+      canonical_variable:
+        range: string
+        required: true
+        pattern: ".+"
+      site_id:
+        range: string
+        required: true
+        pattern: ".+"
+      lon:
+        range: double
+        required: true
+      lat:
+        range: double
+        required: true
+      date:
+        range: date
+        required: true
+      valid_time_start:
+        range: datetime
+        required: true
+      valid_time_end:
+        range: datetime
+        required: true
+      unit:
+        range: string
+        required: true
+        pattern: ".+"
+      value:
+        range: double
+        required: true
+      source_asset:
+        range: string
+        required: true
+        pattern: ".+"
+      calculated_asset:
+        range: string
+        required: true
+        pattern: ".+"
+      producer_event:
+        range: string
+        required: true
+        pattern: ".+"
+  OrdinaryAsset:
+    attributes:
+      id:
+        range: string
+        required: true
+        pattern: ".+"
+      path:
+        range: string
+        required: true
+      scope:
+        range: string
+        required: true
+      sha256:
+        range: string
+        required: true
+        pattern: "^[a-f0-9]{64}$"
+      bytes:
+        range: integer
+        required: true
+      producer_event:
+        range: string
+        required: true
+        pattern: ".+"
+  OrdinaryEvent:
+    attributes:
+      id:
+        range: string
+        required: true
+        pattern: ".+"
+      role:
+        range: string
+        required: true
+      function_name:
+        range: string
+        required: true
+      package_version:
+        range: string
+        required: true
+      function_sha256:
+        range: string
+        required: true
+        pattern: "^[a-f0-9]{64}$"
+      started_utc:
+        range: datetime
+        required: true
+      finished_utc:
+        range: datetime
+        required: true
+      inputs:
+        range: string
+        required: true
+        multivalued: true
+      upstream:
+        range: string
+        required: true
+        multivalued: true
+      output_asset:
+        range: string
+        required: true
+        pattern: ".+"
+      arguments_json:
+        range: string
+        required: true
+      capture_scope:
+        range: string
+        required: true
+  OrdinaryDatasetPublication:
+    attributes:
+      schema_version:
+        range: string
+        required: true
+      request:
+        range: OrdinaryDatasetRequest
+        required: true
+      locations:
+        range: OrdinaryLocation
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      observations:
+        range: OrdinaryObservation
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      events:
+        range: OrdinaryEvent
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      assets:
+        range: OrdinaryAsset
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      runtime_contract_sha256:
+        range: string
+        required: true
+        pattern: "^[a-f0-9]{64}$"

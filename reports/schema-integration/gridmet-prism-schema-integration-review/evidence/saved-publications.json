@@ -1,0 +1,30 @@
+{
+  "gridmet": {
+    "archive": "evidence/gridmet/complete-publication.zip",
+    "sha256": "b1c7bdc6e7ced4344595717e40fbcc0b1f4f4927b26d38ea09e548658b169ff2",
+    "bytes": 721592,
+    "files": 212,
+    "expected_rows": [
+      32,
+      4,
+      4
+    ],
+    "scope": "Complete owned ordinary and heat publications; external raw sources excluded; original provenance retained",
+    "new_native_processing_package": "amadeus 2.1.2",
+    "reference_observations": "Reused accepted historical observations; their original version and source identities retained"
+  },
+  "prism": {
+    "archive": "evidence/prism/complete-publication.zip",
+    "sha256": "5422cb9ac9bca22870ea9ea8a598ec7398c66ed97d7401a5026360d4077e4a89",
+    "bytes": 12301600,
+    "files": 4778,
+    "expected_rows": [
+      14,
+      4,
+      4
+    ],
+    "scope": "Complete owned ordinary and heat publications; external raw sources excluded; original provenance retained",
+    "new_native_processing_package": "amadeus 2.1.2",
+    "reference_observations": "Reused accepted historical observations; their original version and source identities retained"
+  }
+}

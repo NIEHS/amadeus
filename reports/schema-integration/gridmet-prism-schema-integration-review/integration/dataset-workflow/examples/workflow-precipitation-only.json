@@ -1,0 +1,4 @@
+{
+  "ordinary_request": "gridmet-precipitation-only.json",
+  "source_index": "/absolute/path/to/verified-source-index.csv"
+}

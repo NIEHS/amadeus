@@ -1,0 +1,281 @@
+{
+  "files": {
+    "contract/publication.schema.json": {
+      "sha256": "fd9e83bf1086e8b80750f15640ba967f871870989cffb2b379ab591b268eaf90",
+      "bytes": 189502
+    },
+    "contract/request.schema.json": {
+      "sha256": "e1d045b6b9dc94e2b10fc30cb673ba5245bff6f6ba4a3a00afbeb350e08da878",
+      "bytes": 189269
+    },
+    "contract/rules.json": {
+      "sha256": "184ab9c961603ffdee4fe328de43ac8d889ef0dd882411c957be64efcde5bdd8",
+      "bytes": 4441
+    },
+    "contract/runtime-contract.json": {
+      "sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333",
+      "bytes": 7519
+    },
+    "database-receipt.json": {
+      "sha256": "1b5a70057429d0a46317db4d16e46800ade05118c8d116470b27e47d0597d5fd",
+      "bytes": 319
+    },
+    "database/observations.duckdb": {
+      "sha256": "9aaf984ac1b25ae7172ea5d3e5e82810003d86cb21fb949d1733c5bc64358abc",
+      "bytes": 2895872
+    },
+    "environment.json": {
+      "sha256": "daa24eee7bdc8056a83298db1726449e3ce3cdc13ab11a0e4d64d300574e6c18",
+      "bytes": 182
+    },
+    "ordinary-values.csv": {
+      "sha256": "5667c072ee24afc6e4d7a45adc83f372412d90781fb55939ddbc72c148fe6fe0",
+      "bytes": 8528
+    },
+    "parquet/assets.parquet": {
+      "sha256": "570bc073e5ab86e8469aa13c7d710f5562ffe1d9b44850185ca03290fec11c34",
+      "bytes": 6826
+    },
+    "parquet/controls.parquet": {
+      "sha256": "1f8d529f257386677670e5a3a373254a56a9b0f031f8ac28159cfd0136e5dd25",
+      "bytes": 1261
+    },
+    "parquet/event_inputs.parquet": {
+      "sha256": "663e0af3f23b44f8fbd3437938428317e62b5c0511f1f51eab41f1cf2312d69a",
+      "bytes": 986
+    },
+    "parquet/events.parquet": {
+      "sha256": "41acd91da82d5c447acceeaea7774e33dd1159943b5b17e59d399825a1de68d0",
+      "bytes": 5960
+    },
+    "parquet/expected.parquet": {
+      "sha256": "8a8a2d52afa8041a07df9cc661c091d21387c4fdc0e7c8b3db1683e10c6160b1",
+      "bytes": 766
+    },
+    "parquet/locations.parquet": {
+      "sha256": "68aa2261cdf1ca5e0e8e628de32334bb8253ae270784114dac2d29436d2c9b0b",
+      "bytes": 491
+    },
+    "parquet/native.parquet": {
+      "sha256": "aec0fe6d2c55c527e6be35decf2fedf219d2d98f6faefe58bfe9481ba48c750d",
+      "bytes": 816
+    },
+    "parquet/observations.parquet": {
+      "sha256": "b0c54344322391bb17279b7483deb39d8941c2419134fd63f382a4f587936830",
+      "bytes": 4397
+    },
+    "parquet/policy.parquet": {
+      "sha256": "8c8116a520201f4b08c1c17847b90b078d79300f6d4a062bf40265aadb82121a",
+      "bytes": 1923
+    },
+    "parquet/upstream.parquet": {
+      "sha256": "970fed54dc92833ff155939c4a32929c9c58d9b16dc91d15489510e207133714",
+      "bytes": 780
+    },
+    "schema-instance.json": {
+      "sha256": "2151cba2203aab9f8b606a000f72fe6ccbc6dbb48c14c6cabc657b827fd78af7",
+      "bytes": 69916
+    },
+    "science/bi-2025-02-05-control.csv": {
+      "sha256": "7e07095a28fd4fb9ac77176cf11cf213ad4afaabc4699705948d1294178605ac",
+      "bytes": 98
+    },
+    "science/bi-2025-02-05-ordinary.csv": {
+      "sha256": "b68f1e563be9d70ca04e84fefccf48b25545155fa6b4744ed70d566c6e4f5229",
+      "bytes": 71
+    },
+    "science/bi-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/erc-2025-02-05-control.csv": {
+      "sha256": "c2d7fd35951a831d01efe7c030caff72574edc35a180816a9a807621475bb814",
+      "bytes": 98
+    },
+    "science/erc-2025-02-05-ordinary.csv": {
+      "sha256": "70f74b216f3cb9e89b54fd1c39ff509e73671382d2c6ef3c7d719f5b6d16404a",
+      "bytes": 72
+    },
+    "science/erc-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/etr-2025-02-05-control.csv": {
+      "sha256": "cb367657695e0b8b8afb06be9657bd876b5e6850cf384da471f883fdbfab6a1a",
+      "bytes": 102
+    },
+    "science/etr-2025-02-05-ordinary.csv": {
+      "sha256": "dd031f92251b386ab998fba6ef7ebaed01584dd6313aa29dd79e85d0d380e329",
+      "bytes": 74
+    },
+    "science/etr-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/fm100-2025-02-05-control.csv": {
+      "sha256": "e649e6e0775bdc65a989cd84203f099dabd05cd20d178c95e107f09dc9a2adbf",
+      "bytes": 104
+    },
+    "science/fm100-2025-02-05-ordinary.csv": {
+      "sha256": "c0315a29e859bbf9300c35d1ab0f2c95c778838947574646c6ff0e6d4d208656",
+      "bytes": 77
+    },
+    "science/fm100-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/fm1000-2025-02-05-control.csv": {
+      "sha256": "216a6b2d6999e91a78479304f97b5ce883a880b16fd41361b0e1a5e4f494e469",
+      "bytes": 104
+    },
+    "science/fm1000-2025-02-05-ordinary.csv": {
+      "sha256": "c9b850fe5fa554b59841393f84fc7c1bdc416760e1556a2cdb1047d9d33acaad",
+      "bytes": 78
+    },
+    "science/fm1000-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/pet-2025-02-05-control.csv": {
+      "sha256": "22bec329e497f96aa3b627f7a64dce3b26d70f3f952811895a7ce04cef1b2bc6",
+      "bytes": 102
+    },
+    "science/pet-2025-02-05-ordinary.csv": {
+      "sha256": "bc863ab7fc017f5590426c539d6cb24184eeb34e8c21b3d43d56cdfcd6abb8c0",
+      "bytes": 74
+    },
+    "science/pet-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/pr-2025-02-05-control.csv": {
+      "sha256": "ae0c76321b297e0378cb2377097efa5108c062fa761d4d8133453ae696d1924b",
+      "bytes": 94
+    },
+    "science/pr-2025-02-05-ordinary.csv": {
+      "sha256": "924496a64a39b22ced88fa9bb7e27816456bf197d329eae8d3a31022eda8b7af",
+      "bytes": 69
+    },
+    "science/pr-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/rmax-2025-02-05-control.csv": {
+      "sha256": "29b25e82d59d80e818b2f25e1f9119aa4c614773f7e9cf907165ab563cadf4a4",
+      "bytes": 104
+    },
+    "science/rmax-2025-02-05-ordinary.csv": {
+      "sha256": "3adb5d7a187afd8639cfe1d46159328cc26730563a4a6e14f56827d2753b35bb",
+      "bytes": 76
+    },
+    "science/rmax-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/rmin-2025-02-05-control.csv": {
+      "sha256": "4194cd4fb81c9c31de0b21495f2dcd03d73b49ff57692948bb0565ad16c240b8",
+      "bytes": 106
+    },
+    "science/rmin-2025-02-05-ordinary.csv": {
+      "sha256": "dfe346e3f64f25a087f4e978dbd77e7da272b7f88daa175b6e10c445100c1eb0",
+      "bytes": 77
+    },
+    "science/rmin-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/sph-2025-02-05-control.csv": {
+      "sha256": "eb1f81d0eeaea9bd6fd16a7f3d48f20c77ddd4abf6856415e85cf3a7eac286af",
+      "bytes": 118
+    },
+    "science/sph-2025-02-05-ordinary.csv": {
+      "sha256": "d0b1e4a8bf77f99768e4c544199b38f5a831f3257d19e806a09fb8fe4c202a59",
+      "bytes": 82
+    },
+    "science/sph-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/srad-2025-02-05-control.csv": {
+      "sha256": "017a74a8b98bcf27327e16f8c73a6f2df07ee804f6b5cb5f970783d78ab05381",
+      "bytes": 108
+    },
+    "science/srad-2025-02-05-ordinary.csv": {
+      "sha256": "c5954bbdee68bbaf5d1b9134e4c4ba6ac17415b60009b11b20d05303e0d90107",
+      "bytes": 78
+    },
+    "science/srad-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/th-2025-02-05-control.csv": {
+      "sha256": "1a4f01caf1cc9c1f988be9916607aaf056285e139108bd6024b1ff07ce73dde7",
+      "bytes": 100
+    },
+    "science/th-2025-02-05-ordinary.csv": {
+      "sha256": "b9e1f30bb036e83628f6191a2a395454785250ff46966e78f8cdf92e68eef7d4",
+      "bytes": 72
+    },
+    "science/th-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/tmmn-2025-02-05-control.csv": {
+      "sha256": "9c70d471dfc8983388a8c292ac03baeadbd5a841e0bbcbf12d3658a369d9a994",
+      "bytes": 110
+    },
+    "science/tmmn-2025-02-05-ordinary.csv": {
+      "sha256": "543d1d6ed42c57e88990f3d9e0e6b7a0a858397c789cded712f500b66fc814fd",
+      "bytes": 79
+    },
+    "science/tmmn-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/tmmx-2025-02-05-control.csv": {
+      "sha256": "1f9971091e6d87d7bae8f929ef289c88f72e040f3f52499d65225622c088486a",
+      "bytes": 110
+    },
+    "science/tmmx-2025-02-05-ordinary.csv": {
+      "sha256": "40fe1b2954f240b89249eb2631fe40dc2408cd8a80c00546f2d0f28d73f6492e",
+      "bytes": 79
+    },
+    "science/tmmx-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/vpd-2025-02-05-control.csv": {
+      "sha256": "29baa2534c02ddbc9c37ef548dbb2ec3147bba5bd2920e49516cc7cae1dcb873",
+      "bytes": 106
+    },
+    "science/vpd-2025-02-05-ordinary.csv": {
+      "sha256": "076e6dd3b3b8e2faf3e603d19aa504b95c6e3885b42affbfa38fc22fddc71ea1",
+      "bytes": 76
+    },
+    "science/vpd-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "science/vs-2025-02-05-control.csv": {
+      "sha256": "4e2493f2324cf5fc0b0475505deb28b6b0d615e60b45a591b1ea5f635208ecb9",
+      "bytes": 102
+    },
+    "science/vs-2025-02-05-ordinary.csv": {
+      "sha256": "c589bd40c51cb64be5f6b31b87a3320222e94aabc1c68980b6a14f08111e1592",
+      "bytes": 73
+    },
+    "science/vs-2025-02-05-raster.json": {
+      "sha256": "3b54a4cee121a50739cf248ca40218a0ed5e16f513541adb207ae54d6ecf8b31",
+      "bytes": 661
+    },
+    "source-index.csv": {
+      "sha256": "4134f401240aa3be2013ca6c294374b62c03b5bd42feff23a85c0ad25bd32ba3",
+      "bytes": 8864
+    },
+    "validation-results.json": {
+      "sha256": "621adf12c01e453cb132686232d0ce02245f7b8ed2950d6109736ee1ed8085c5",
+      "bytes": 4521
+    }
+  },
+  "scope": "Owned ordinary-output publication; external source bytes remain explicit"
+}

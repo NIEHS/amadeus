@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.1.0-prism-reuse-proposal",
+  "data_sources": [
+    {
+      "id": "amadeus:source/prism",
+      "name": "PRISM Climate Group",
+      "homepage": "https://prism.oregonstate.edu/",
+      "description": "Local reuse-test catalog curated from provider XML and official dataset documentation; producer approval pending."
+    }
+  ],
+  "products": [
+    {
+      "id": "amadeus:product/prism.daily",
+      "name": "PRISM daily Tmax",
+      "data_source": "amadeus:source/prism",
+      "spatial_support_type": "raster_grid_cell",
+      "temporal_resolution": "daily",
+      "temporal_coverage_start": "1981-01-01",
+      "crs": "EPSG:4269",
+      "description": "Native Cel, NAD83 grid; label is the ending day of a 12:00 UTC to 12:00 UTC interval. Source authority: accompanying hashed XML.",
+      "grid_definition": "amadeus:grid/prism.4km",
+      "day_boundary_convention": "ending_1200_gmt"
+    }
+  ],
+  "canonical_variables": [
+    {
+      "id": "amadeus:var/air_temperature_daily_maximum",
+      "name": "air_temperature_daily_maximum",
+      "label": "Daily Maximum Temperature (2m)",
+      "standard_name": "CF:air_temperature",
+      "standard_name_authority": "CF Standard Name Table",
+      "units_ucum": "Cel",
+      "value_data_type": "continuous_numeric",
+      "extensivity": "intensive",
+      "default_aggregation_method": "mean",
+      "description": "Source-specific daily statistic; time support is defined by Product."
+    }
+  ],
+  "product_variables": [
+    {
+      "id": "amadeus:pvar/prism.tmax",
+      "product": "amadeus:product/prism.daily",
+      "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+      "native_name": "Band1",
+      "native_units_ucum": "Cel",
+      "amadeus_variable_code": "tmax",
+      "aggregation_method": "maximum",
+      "aggregation_window_iso": "P1D",
+      "harmonization_note": "NetCDF lacks units; provider XML says Degrees C. Decode native values once; explicit harmonize event adds 273.15 for the shared K analysis profile."
+    }
+  ],
+  "assets": [],
+  "grid_definitions": [
+    {
+      "id": "amadeus:grid/prism.4km",
+      "crs": "EPSG:4269",
+      "resolution_x": 0.041666666666666664,
+      "resolution_y": 0.041666666666666664,
+      "resolution_unit": "deg",
+      "n_rows": 621,
+      "n_columns": 1405
+    }
+  ]
+}

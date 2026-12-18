@@ -1,0 +1,5 @@
+"site_id","observed_target_kelvin","original_parent_native_value","original_parent_native_unit","source_date_label","parent_valid_time_start_utc","parent_valid_time_end_utc","parent_normalized_kelvin","difference","parent_storage_type"
+"denver",298.1,298.1,"K",2025-02-05,2025-02-05 07:00:00,2025-02-06 07:00:00,298.1,0,"DOUBLE"
+"raleigh",281.3,281.3,"K",2025-02-05,2025-02-05 07:00:00,2025-02-06 07:00:00,281.3,0,"DOUBLE"
+"denver",298.1,298.1,"K",2025-02-05,2025-02-05 07:00:00,2025-02-06 07:00:00,298.1,0,"DOUBLE"
+"raleigh",281.3,281.3,"K",2025-02-05,2025-02-05 07:00:00,2025-02-06 07:00:00,281.3,0,"DOUBLE"

@@ -1,0 +1,5 @@
+"site_id","observed_target_kelvin","original_parent_native_value","original_parent_native_unit","source_date_label","parent_valid_time_start_utc","parent_valid_time_end_utc","parent_normalized_kelvin","difference","parent_storage_type"
+"denver",278.213299655914,5.06329965591431,"Cel",2025-02-05,2025-02-04 12:00:00,2025-02-05 12:00:00,278.213299655914,-2.8421709430404e-13,"DOUBLE"
+"raleigh",298.666300201416,25.516300201416,"Cel",2025-02-05,2025-02-04 12:00:00,2025-02-05 12:00:00,298.666300201416,0,"DOUBLE"
+"denver",278.213299655914,5.06329965591431,"Cel",2025-02-05,2025-02-04 12:00:00,2025-02-05 12:00:00,278.213299655914,-2.8421709430404e-13,"DOUBLE"
+"raleigh",298.666300201416,25.516300201416,"Cel",2025-02-05,2025-02-04 12:00:00,2025-02-05 12:00:00,298.666300201416,0,"DOUBLE"

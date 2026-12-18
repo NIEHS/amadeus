@@ -1,0 +1,328 @@
+{
+  "gridmet:pr": {
+    "dataset": "gridmet",
+    "variable": "pr",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "mm"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:rmax": {
+    "dataset": "gridmet",
+    "variable": "rmax",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:rmin": {
+    "dataset": "gridmet",
+    "variable": "rmin",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:sph": {
+    "dataset": "gridmet",
+    "variable": "sph",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "kg/kg"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:srad": {
+    "dataset": "gridmet",
+    "variable": "srad",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "W m-2"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:th": {
+    "dataset": "gridmet",
+    "variable": "th",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees Clockwise from north"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:tmmn": {
+    "dataset": "gridmet",
+    "variable": "tmmn",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "K"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:tmmx": {
+    "dataset": "gridmet",
+    "variable": "tmmx",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "K"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:vs": {
+    "dataset": "gridmet",
+    "variable": "vs",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "m/s"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:bi": {
+    "dataset": "gridmet",
+    "variable": "bi",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Unitless"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:fm100": {
+    "dataset": "gridmet",
+    "variable": "fm100",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:fm1000": {
+    "dataset": "gridmet",
+    "variable": "fm1000",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:erc": {
+    "dataset": "gridmet",
+    "variable": "erc",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Unitless"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:etr": {
+    "dataset": "gridmet",
+    "variable": "etr",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "mm"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:pet": {
+    "dataset": "gridmet",
+    "variable": "pet",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "mm"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "gridmet:vpd": {
+    "dataset": "gridmet",
+    "variable": "vpd",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "kPa"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_scope": "amadeus:product/gridmet",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "prism:ppt": {
+    "dataset": "prism",
+    "variable": "ppt",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Millimeters"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_scope": "amadeus:product/prism_ppt_daily_4km",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "prism:tmin": {
+    "dataset": "prism",
+    "variable": "tmin",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_scope": "amadeus:product/prism_tmin_daily_4km",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "prism:tmax": {
+    "dataset": "prism",
+    "variable": "tmax",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_scope": "amadeus:product/prism_tmax_daily_4km",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "prism:tmean": {
+    "dataset": "prism",
+    "variable": "tmean",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_scope": "amadeus:product/prism_tmean_daily_4km",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "prism:tdmean": {
+    "dataset": "prism",
+    "variable": "tdmean",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_scope": "amadeus:product/prism_tdmean_daily_4km",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "prism:vpdmin": {
+    "dataset": "prism",
+    "variable": "vpdmin",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "hPa"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_scope": "amadeus:product/prism_vpdmin_daily_4km",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  },
+  "prism:vpdmax": {
+    "dataset": "prism",
+    "variable": "vpdmax",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "hPa"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_scope": "amadeus:product/prism_vpdmax_daily_4km",
+    "policy_authority": "Inherited reviewed test policy; human scientific approval pending; not inferred from catalog prose"
+  }
+}

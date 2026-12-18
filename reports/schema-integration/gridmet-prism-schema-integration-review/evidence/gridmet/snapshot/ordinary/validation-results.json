@@ -1,0 +1,242 @@
+[
+  {
+    "phase": "staging",
+    "rule": "finite_values",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "complete_request_membership",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "unique_observation_ids",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "unique_observation_grain",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "catalog_unit_binding",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "location_binding",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "physical_interval",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "ordinary_asset_binding",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "ordinary_native_values",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "independent_source_control",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "unique_native_evidence",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "unique_control_evidence",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "source_lineage",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "unique_event_ids",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "event_intervals",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "event_assets",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "event_input_exists",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "upstream_exists",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "processing_lineage",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "staging",
+    "rule": "provenance_cycles",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "finite_values",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "complete_request_membership",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "unique_observation_ids",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "unique_observation_grain",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "catalog_unit_binding",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "location_binding",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "physical_interval",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "ordinary_asset_binding",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "ordinary_native_values",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "independent_source_control",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "unique_native_evidence",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "unique_control_evidence",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "source_lineage",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "unique_event_ids",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "event_intervals",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "event_assets",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "event_input_exists",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "upstream_exists",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "processing_lineage",
+    "violations": 0,
+    "passed": true
+  },
+  {
+    "phase": "persistent_reopen",
+    "rule": "provenance_cycles",
+    "violations": 0,
+    "passed": true
+  }
+]

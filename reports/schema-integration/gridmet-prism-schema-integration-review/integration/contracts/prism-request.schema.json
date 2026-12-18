@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "HeatMetric": {
+      "description": "",
+      "enum": [
+        "selected_prior_year",
+        "historical_average",
+        "percentile"
+      ],
+      "title": "HeatMetric",
+      "type": "string"
+    },
+    "PrismHeatProfile": {
+      "description": "",
+      "enum": [
+        "prism-tmax-reference-review-v1"
+      ],
+      "title": "PrismHeatProfile",
+      "type": "string"
+    }
+  },
+  "$id": "https://w3id.org/niehs/amadeus/gridmet/heat-metrics/PrismHeatExposureRequest",
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "additionalProperties": false,
+  "description": "PRISM daily Tmax specialization; native Cel and day-ending support are explicit profile facts.",
+  "metamodel_version": "1.12.0",
+  "properties": {
+    "historical_baseline_end_year": {
+      "description": "Inclusive last year; all years in the interval are used.",
+      "minimum": 1981,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "historical_baseline_start_year": {
+      "description": "Inclusive first year for the historical-average comparison only.",
+      "minimum": 1981,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/HeatMetric"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "profile": {
+      "$ref": "#/$defs/PrismHeatProfile"
+    },
+    "reference_year": {
+      "minimum": 1981,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sites_csv": {
+      "type": "string"
+    },
+    "target_date": {
+      "format": "date",
+      "type": "string"
+    }
+  },
+  "required": [
+    "profile",
+    "target_date",
+    "sites_csv",
+    "metrics"
+  ],
+  "title": "amadeus-schema",
+  "type": "object",
+  "version": "0.6.0-prism-full-baseline-review"
+}

@@ -1,0 +1,48 @@
+{
+  "sources": {
+    "gridmet": {
+      "catalog_path": "catalog/gridmet.json",
+      "catalog_sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275",
+      "schema_path": "catalog/catalog.schema.json",
+      "schema_sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+      "source_kind": "pinned_producer_snapshot",
+      "repository": "https://github.com/NIEHS/amadeus_schema",
+      "commit": "4885102cb86a56990a6b1f42446513dfc0d6f202",
+      "repository_catalog_path": "build/catalog/global_dataset_catalogs/gridmet.json",
+      "producer_authoring_model_bundle_status": "Source YAML modules and family metadata YAML retained from same authenticated checkout; producer generation not rerun",
+      "scientific_approved": false,
+      "structural_validation": true,
+      "catalog_reference_validation": true,
+      "product_variables": 48,
+      "selected_ordinary_variables": 16,
+      "producer_approved": false
+    },
+    "prism": {
+      "catalog_path": "catalog/prism.json",
+      "catalog_sha256": "2bbe0a7e85e54451a82cbf90f5edc84623f565d34ef42318ef01765f23785fa7",
+      "schema_path": "catalog/catalog.schema.json",
+      "schema_sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+      "source_kind": "pinned_producer_snapshot",
+      "repository": "https://github.com/NIEHS/amadeus_schema",
+      "commit": "4885102cb86a56990a6b1f42446513dfc0d6f202",
+      "repository_catalog_path": "build/catalog/global_dataset_catalogs/prism.json",
+      "producer_authoring_model_bundle_status": "Source YAML modules and family metadata YAML retained from same authenticated checkout; producer generation not rerun",
+      "scientific_approved": false,
+      "structural_validation": true,
+      "catalog_reference_validation": true,
+      "product_variables": 39,
+      "selected_ordinary_variables": 7,
+      "producer_approved": false
+    }
+  },
+  "input_configuration": {
+    "/ddn/gs1/home/gemechunb/amadeus_schema/reports/schema-integration/gridmet-prism-schema-integration-review/integration/dataset-workflow/catalog-build-inputs/sources.json": "cd2a9c073d54db8b470b5b5dc51084d922530618f8532d14fd457a944580e875",
+    "/ddn/gs1/home/gemechunb/amadeus_schema/reports/schema-integration/gridmet-prism-schema-integration-review/integration/dataset-workflow/catalog-build-inputs/execution-policy.json": "ccac3f976f505f2a4b72cdec7aa8b9db8f6e8eb1bc3441b2b0e15e69bffeec82"
+  },
+  "source_configuration": "/ddn/gs1/home/gemechunb/amadeus_schema/reports/schema-integration/gridmet-prism-schema-integration-review/integration/dataset-workflow/catalog-build-inputs/sources.json",
+  "policy_configuration": "/ddn/gs1/home/gemechunb/amadeus_schema/reports/schema-integration/gridmet-prism-schema-integration-review/integration/dataset-workflow/catalog-build-inputs/execution-policy.json",
+  "profiles_sha256": "1ef08f53167030857c956b0d52ce962eadaaa53e5fd5593b688ffd8cf4891d1d",
+  "scope": "Deterministic consumer projection; execution/scientific policy remains explicit",
+  "scientific_approved": false,
+  "production_approved": false
+}

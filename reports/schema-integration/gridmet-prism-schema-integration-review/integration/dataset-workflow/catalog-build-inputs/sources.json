@@ -1,0 +1,26 @@
+{
+  "gridmet": {
+    "catalog_path": "catalog/gridmet.json",
+    "catalog_sha256": "80da4a831d1160c1ab8476994860be13cabed55110cb9a1afd4ac26d45025275",
+    "schema_path": "catalog/catalog.schema.json",
+    "schema_sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+    "source_kind": "pinned_producer_snapshot",
+    "repository": "https://github.com/NIEHS/amadeus_schema",
+    "commit": "4885102cb86a56990a6b1f42446513dfc0d6f202",
+    "repository_catalog_path": "build/catalog/global_dataset_catalogs/gridmet.json",
+    "producer_authoring_model_bundle_status": "Source YAML modules and family metadata YAML retained from same authenticated checkout; producer generation not rerun",
+    "scientific_approved": false
+  },
+  "prism": {
+    "catalog_path": "catalog/prism.json",
+    "catalog_sha256": "2bbe0a7e85e54451a82cbf90f5edc84623f565d34ef42318ef01765f23785fa7",
+    "schema_path": "catalog/catalog.schema.json",
+    "schema_sha256": "d260c9500ae3b41235ba1369feaa28b7635365fe0715fd05816d851a9cf6eb52",
+    "source_kind": "pinned_producer_snapshot",
+    "repository": "https://github.com/NIEHS/amadeus_schema",
+    "commit": "4885102cb86a56990a6b1f42446513dfc0d6f202",
+    "repository_catalog_path": "build/catalog/global_dataset_catalogs/prism.json",
+    "producer_authoring_model_bundle_status": "Source YAML modules and family metadata YAML retained from same authenticated checkout; producer generation not rerun",
+    "scientific_approved": false
+  }
+}

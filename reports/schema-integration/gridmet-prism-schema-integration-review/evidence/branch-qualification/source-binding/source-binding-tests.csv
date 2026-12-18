@@ -1,0 +1,7 @@
+case,expected,exit_code,passed
+tmin_as_tmax,SOURCE_ELEMENT_BINDING,1,True
+wrong_xml_pair,PRISM_METADATA_PAIR_BINDING,1,True
+wrong_xml_element,SOURCE_ELEMENT_BINDING,1,True
+wrong_xml_unit,PRISM_UNIT_BINDING,1,True
+wrong_receipt_element,ACQUISITION_SOURCE_BINDING,1,True
+changed_receipt_bytes,ACQUISITION_RECEIPT_IDENTITY,1,True

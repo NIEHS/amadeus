@@ -1,0 +1,1317 @@
+{
+  "$defs": {
+    "Aggregation": {
+      "description": "",
+      "enum": [
+        "none",
+        "arithmetic_mean"
+      ],
+      "title": "Aggregation",
+      "type": "string"
+    },
+    "CalendarWindowDistribution": {
+      "description": "",
+      "enum": [
+        "pooled_calendar_window"
+      ],
+      "title": "CalendarWindowDistribution",
+      "type": "string"
+    },
+    "DeltaUnit": {
+      "description": "",
+      "enum": [
+        "K"
+      ],
+      "title": "DeltaUnit",
+      "type": "string"
+    },
+    "EvidencePathScope": {
+      "description": "",
+      "enum": [
+        "publication_relative",
+        "external_cached_source"
+      ],
+      "title": "EvidencePathScope",
+      "type": "string"
+    },
+    "HistoricalTemperatureDefinition": {
+      "additionalProperties": false,
+      "description": "",
+      "properties": {
+        "baseline_years": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "canonical_variable": {
+          "type": "string"
+        },
+        "day_start_utc": {
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$",
+          "type": "string"
+        },
+        "definition_note": {
+          "type": "string"
+        },
+        "difference_unit_ucum": {
+          "$ref": "#/$defs/DeltaUnit"
+        },
+        "id": {
+          "type": "string"
+        },
+        "leap_day_policy": {
+          "$ref": "#/$defs/LeapPolicy"
+        },
+        "missingness_policy": {
+          "$ref": "#/$defs/Missingness"
+        },
+        "normalized_input_unit": {
+          "$ref": "#/$defs/InputUnit"
+        },
+        "product_variable": {
+          "type": "string"
+        },
+        "reference_aggregation": {
+          "$ref": "#/$defs/Aggregation"
+        },
+        "reference_kind": {
+          "$ref": "#/$defs/ReferenceKind"
+        },
+        "reference_year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "requested_sites": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "scientific_review_status": {
+          "$ref": "#/$defs/Review"
+        },
+        "target_date": {
+          "format": "date",
+          "type": "string"
+        },
+        "temperature_statistic": {
+          "$ref": "#/$defs/Statistic"
+        }
+      },
+      "required": [
+        "id",
+        "definition_note",
+        "canonical_variable",
+        "product_variable",
+        "reference_kind",
+        "reference_aggregation",
+        "temperature_statistic",
+        "normalized_input_unit",
+        "difference_unit_ucum",
+        "missingness_policy",
+        "leap_day_policy",
+        "scientific_review_status",
+        "requested_sites",
+        "target_date",
+        "day_start_utc"
+      ],
+      "title": "HistoricalTemperatureDefinition",
+      "type": "object"
+    },
+    "InputUnit": {
+      "description": "",
+      "enum": [
+        "K",
+        "Cel"
+      ],
+      "title": "InputUnit",
+      "type": "string"
+    },
+    "LeapPolicy": {
+      "description": "",
+      "enum": [
+        "reject_february_29"
+      ],
+      "title": "LeapPolicy",
+      "type": "string"
+    },
+    "MaterializationModeEnum": {
+      "description": "How much of a source asset had to be brought local to answer a request. Taken verbatim from the modernization plan \u00a74.7.2 so \"streaming\" is a recorded, auditable property of a run rather than an ungoverned side path.",
+      "enum": [
+        "direct_remote_scan",
+        "server_side_subset",
+        "bounded_cache",
+        "full_materialization"
+      ],
+      "title": "MaterializationModeEnum",
+      "type": "string"
+    },
+    "Missingness": {
+      "description": "",
+      "enum": [
+        "reject_incomplete"
+      ],
+      "title": "Missingness",
+      "type": "string"
+    },
+    "MissingnessPolicy": {
+      "description": "",
+      "enum": [
+        "reject_incomplete"
+      ],
+      "title": "MissingnessPolicy",
+      "type": "string"
+    },
+    "NativeFormatEnum": {
+      "description": "The format the source actually ships.",
+      "enum": [
+        "netcdf4_cf",
+        "netcdf3",
+        "hdf4",
+        "hdf5",
+        "geotiff",
+        "cloud_optimized_geotiff",
+        "ascii_grid",
+        "grib1",
+        "grib2",
+        "bil",
+        "shapefile",
+        "geodatabase",
+        "kml",
+        "csv_station_observations",
+        "pipe_delimited_text",
+        "fixed_width_text",
+        "zarr",
+        "parquet",
+        "geoparquet"
+      ],
+      "title": "NativeFormatEnum",
+      "type": "string"
+    },
+    "PendingScientificReview": {
+      "description": "",
+      "enum": [
+        "pending"
+      ],
+      "title": "PendingScientificReview",
+      "type": "string"
+    },
+    "QuantileMethod": {
+      "description": "",
+      "enum": [
+        "continuous_linear_type7"
+      ],
+      "title": "QuantileMethod",
+      "type": "string"
+    },
+    "ReferenceKind": {
+      "description": "",
+      "enum": [
+        "selected_prior_year",
+        "historical_average"
+      ],
+      "title": "ReferenceKind",
+      "type": "string"
+    },
+    "Review": {
+      "description": "",
+      "enum": [
+        "pending"
+      ],
+      "title": "Review",
+      "type": "string"
+    },
+    "RunRoleEnum": {
+      "description": "Which amadeus verb a tool run represents. The three public verbs plus the database-era additions.",
+      "enum": [
+        "download",
+        "process",
+        "calculate",
+        "register",
+        "harmonize",
+        "import",
+        "export"
+      ],
+      "title": "RunRoleEnum",
+      "type": "string"
+    },
+    "RunStatusEnum": {
+      "description": "",
+      "enum": [
+        "succeeded",
+        "failed",
+        "partial",
+        "cancelled"
+      ],
+      "title": "RunStatusEnum",
+      "type": "string"
+    },
+    "Statistic": {
+      "description": "",
+      "enum": [
+        "daily_maximum",
+        "daily_minimum"
+      ],
+      "title": "Statistic",
+      "type": "string"
+    },
+    "TemperatureCatalogContext": {
+      "additionalProperties": false,
+      "description": "",
+      "properties": {
+        "database_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "instance_file": {
+          "type": "string"
+        },
+        "instance_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "original_publication_complete": {
+          "type": "boolean"
+        },
+        "runtime_bundle_complete": {
+          "type": "boolean"
+        },
+        "schema_file": {
+          "type": "string"
+        },
+        "schema_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "instance_file",
+        "instance_sha256",
+        "schema_file",
+        "schema_sha256",
+        "database_sha256",
+        "runtime_bundle_complete",
+        "original_publication_complete"
+      ],
+      "title": "TemperatureCatalogContext",
+      "type": "object"
+    },
+    "TemperatureEvidenceAsset": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "materialization_mode": {
+                "anyOf": [
+                  {
+                    "const": "bounded_cache"
+                  },
+                  {
+                    "const": "full_materialization"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "materialization_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "local_path": {},
+              "sha256": {}
+            },
+            "required": [
+              "local_path",
+              "sha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value_state": {
+                "const": "materialized"
+              }
+            },
+            "required": [
+              "value_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "produced_by_run": {}
+            },
+            "required": [
+              "produced_by_run"
+            ]
+          }
+        }
+      ],
+      "description": "Reuses source identity/materialization concepts. Evidence can be a retained file or an explicitly external cached annual source.",
+      "properties": {
+        "asset_key": {
+          "description": "STAC asset key or other within-item key.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bbox_wkt": {
+          "description": "Bounding geometry as WKT.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cache_expires_at": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "download_timestamp_utc": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_kind": {
+          "type": "string"
+        },
+        "id": {
+          "description": "Stable identifier for this entity within an AmadeusDB instance.",
+          "type": "string"
+        },
+        "local_path": {
+          "description": "Present only when bytes were actually written locally. Absent for `direct_remote_scan` and `server_side_subset`.",
+          "type": "string"
+        },
+        "materialization_mode": {
+          "$ref": "#/$defs/MaterializationModeEnum"
+        },
+        "media_type": {
+          "examples": [
+            "application/x-netcdf"
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "native_format": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NativeFormatEnum"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_scope": {
+          "$ref": "#/$defs/EvidencePathScope"
+        },
+        "produced_by_run": {
+          "description": "Identifier of the tool run that registered or materialised this asset. Typed as a string rather than an object reference to keep the catalog and provenance modules independently loadable; the FK is added by the SQL post-processor.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product": {
+          "type": "string"
+        },
+        "reference_time": {
+          "description": "Model initialisation / cycle time, distinct from valid time. Required for HRRR and any forecast product: \"valid versus reference time\" is called out explicitly in the P0 subdaily work.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "description": "SHA-256 of the byte stream, for integrity and idempotency.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": "integer"
+        },
+        "source_last_modified": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "srid": {
+          "description": "Numeric spatial reference identifier, derived from `crs`. Materialised because `ST_SetSRID` takes an integer and the geometry views need it without a lookup.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "stac_collection_id": {
+          "description": "STAC collection identifier, where the product is STAC-published.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stac_item_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "Where the bytes live upstream. Retained even after local caching so a result can be re-derived from source.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_time_end": {
+          "description": "Exclusive end of the validity interval.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_time_start": {
+          "description": "Inclusive start of the interval the value is valid for. Left-closed, right-open by default (`[start, end)`) \u2014 declared here once so no individual dataset has to litigate it.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value_state": {
+          "$ref": "#/$defs/ValueMaterializationEnum",
+          "description": "Whether rows for this asset exist in a value table. `registered_only` is the normal case for the asset-centric discovery path."
+        },
+        "variables_present": {
+          "description": "Which variables this asset actually contains. Lets a request skip assets that cannot satisfy it without opening them.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "vertical_levels_present": {
+          "items": {
+            "type": "number"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "evidence_kind",
+        "path_scope",
+        "id",
+        "product",
+        "local_path",
+        "size_bytes",
+        "sha256",
+        "materialization_mode",
+        "value_state"
+      ],
+      "title": "TemperatureEvidenceAsset",
+      "type": "object"
+    },
+    "TemperatureExecutionEvent": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "run_role": {
+                "anyOf": [
+                  {
+                    "const": "process"
+                  },
+                  {
+                    "const": "calculate"
+                  }
+                ]
+              },
+              "status": {
+                "const": "succeeded"
+              }
+            },
+            "required": [
+              "status",
+              "run_role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "output_row_count": {}
+            },
+            "required": [
+              "output_row_count"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "run_role": {
+                "anyOf": [
+                  {
+                    "const": "process"
+                  },
+                  {
+                    "const": "calculate"
+                  },
+                  {
+                    "const": "harmonize"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "run_role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "upstream_runs": {
+                "items": {},
+                "type": "array"
+              }
+            },
+            "required": [
+              "upstream_runs"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "log_excerpt": {}
+            },
+            "required": [
+              "log_excerpt"
+            ]
+          }
+        }
+      ],
+      "description": "Observed execution bracket. run_role=calculate covers the explicitly identified pipeline/query; no synthetic historical events.",
+      "properties": {
+        "bytes_transferred": {
+          "description": "Network bytes for this run. The benchmark plan's acceptance target is \"at least 75% fewer bytes transferred for a remote subset request where the upstream format/API supports pushdown\" \u2014 which requires this to be measured per run rather than estimated.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "capture_scope": {
+          "type": "string"
+        },
+        "container_image_digest": {
+          "description": "Immutable image digest, not a tag. Tags move; a digest is the only thing that makes \"the same container\" a checkable claim, and the plan requires digest references in run manifests.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "container_image_repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_utc": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "function_name": {
+          "description": "The specific amadeus function called (`download_narr`, `process_narr`, `calculate_narr`). More useful than `tool_name` alone, since one package version contains many operations with different failure modes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Stable identifier for this entity within an AmadeusDB instance.",
+          "type": "string"
+        },
+        "implementation_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "input_asset_ids": {
+          "description": "Assets consumed by this run.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "input_file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_row_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "log_excerpt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "materialization_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterializationModeEnum"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output_row_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "request_count": {
+          "description": "Number of HTTP or API requests issued, for rate-limit accounting.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "run_arguments": {
+          "description": "The call's arguments as a JSON object string. The single field that decides whether a result is reproducible. Kept opaque because the argument sets differ per function and per source; validating them is the `ExtractionRequest`'s job for the calculate path, and an adapter contract test's job for the download path.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "run_environment": {
+          "description": "Runtime environment as a JSON object string \u2014 R version, platform, key package versions (`terra`, `sf`, `exactextractr`), and the database engine and version. The engine matters: a SedonaDB result and a DuckDB result of the same request are not guaranteed identical, and the capability matrix the plan calls for is only auditable if each run says which engine ran it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_role": {
+          "$ref": "#/$defs/RunRoleEnum"
+        },
+        "run_timestamp_utc": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "started_utc": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatusEnum"
+        },
+        "tool_name": {
+          "type": "string"
+        },
+        "tool_version": {
+          "examples": [
+            "1.3.2.1"
+          ],
+          "type": "string"
+        },
+        "upstream_runs": {
+          "description": "Identifiers of the runs this one consumed. The DAG edge. Typed as strings rather than object references so the table is self-contained and loadable before its own foreign keys resolve \u2014 a run may be recorded before its parents are fully written.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "implementation_sha256",
+        "capture_scope",
+        "started_utc",
+        "finished_utc",
+        "id",
+        "run_role",
+        "tool_name",
+        "tool_version",
+        "run_timestamp_utc",
+        "status"
+      ],
+      "title": "TemperatureExecutionEvent",
+      "type": "object"
+    },
+    "TemperatureObservation": {
+      "additionalProperties": false,
+      "description": "Temperature observed in ordinary Amadeus output or a hash-verified provider subset. No claim of personal heat exposure.",
+      "properties": {
+        "canonical_variable": {
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "type": "string"
+        },
+        "extraction_method": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "producer_event": {
+          "type": "string"
+        },
+        "product_variable": {
+          "type": "string"
+        },
+        "site_id": {
+          "type": "string"
+        },
+        "source_asset": {
+          "type": "string"
+        },
+        "statistic": {
+          "$ref": "#/$defs/Statistic"
+        },
+        "unit": {
+          "$ref": "#/$defs/InputUnit"
+        },
+        "valid_time_end": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "valid_time_start": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "site_id",
+        "lon",
+        "lat",
+        "date",
+        "valid_time_start",
+        "valid_time_end",
+        "product_variable",
+        "canonical_variable",
+        "statistic",
+        "unit",
+        "value",
+        "extraction_method",
+        "source_asset",
+        "producer_event"
+      ],
+      "title": "TemperatureObservation",
+      "type": "object"
+    },
+    "TemperaturePercentileDefinition": {
+      "additionalProperties": false,
+      "description": "An explicitly parameterized seasonal percentile definition. It does not itself establish a health-warning threshold or a standard heatwave index.",
+      "properties": {
+        "baseline_end_year": {
+          "type": "integer"
+        },
+        "baseline_start_year": {
+          "type": "integer"
+        },
+        "canonical_variable": {
+          "type": "string"
+        },
+        "comparison_operator": {
+          "$ref": "#/$defs/ThresholdOperator"
+        },
+        "day_start_utc": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "input_unit": {
+          "$ref": "#/$defs/InputUnit"
+        },
+        "leap_day_policy": {
+          "type": "string"
+        },
+        "missingness_policy": {
+          "$ref": "#/$defs/MissingnessPolicy"
+        },
+        "probabilities": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "product_variable": {
+          "type": "string"
+        },
+        "quantile_method": {
+          "$ref": "#/$defs/QuantileMethod"
+        },
+        "reference_distribution": {
+          "$ref": "#/$defs/CalendarWindowDistribution"
+        },
+        "scientific_review_status": {
+          "$ref": "#/$defs/PendingScientificReview"
+        },
+        "sites": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "statistic": {
+          "$ref": "#/$defs/Statistic"
+        },
+        "target_date": {
+          "format": "date",
+          "type": "string"
+        },
+        "window_half_width_days": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "year_boundary_policy": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "target_date",
+        "sites",
+        "product_variable",
+        "canonical_variable",
+        "statistic",
+        "input_unit",
+        "baseline_start_year",
+        "baseline_end_year",
+        "window_half_width_days",
+        "probabilities",
+        "quantile_method",
+        "comparison_operator",
+        "reference_distribution",
+        "missingness_policy",
+        "day_start_utc",
+        "leap_day_policy",
+        "year_boundary_policy",
+        "scientific_review_status"
+      ],
+      "title": "TemperaturePercentileDefinition",
+      "type": "object"
+    },
+    "TemperaturePercentileReferenceMember": {
+      "additionalProperties": false,
+      "description": "",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "reference_set": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "reference_set",
+        "observation"
+      ],
+      "title": "TemperaturePercentileReferenceMember",
+      "type": "object"
+    },
+    "TemperaturePercentileReferenceSet": {
+      "additionalProperties": false,
+      "description": "",
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "observation_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "reference_year_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "site_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "definition",
+        "site_id",
+        "observation_count",
+        "reference_year_count"
+      ],
+      "title": "TemperaturePercentileReferenceSet",
+      "type": "object"
+    },
+    "TemperaturePercentileResult": {
+      "additionalProperties": false,
+      "description": "",
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "meets_or_exceeds": {
+          "type": "boolean"
+        },
+        "output_asset": {
+          "type": "string"
+        },
+        "probability": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "producer_event": {
+          "type": "string"
+        },
+        "reference_set": {
+          "type": "string"
+        },
+        "target_observation": {
+          "type": "string"
+        },
+        "threshold_temperature": {
+          "type": "number"
+        },
+        "threshold_unit": {
+          "$ref": "#/$defs/InputUnit"
+        }
+      },
+      "required": [
+        "id",
+        "definition",
+        "reference_set",
+        "target_observation",
+        "probability",
+        "threshold_temperature",
+        "threshold_unit",
+        "meets_or_exceeds",
+        "producer_event",
+        "output_asset"
+      ],
+      "title": "TemperaturePercentileResult",
+      "type": "object"
+    },
+    "TemperatureReferenceMember": {
+      "additionalProperties": false,
+      "description": "",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "result",
+        "observation"
+      ],
+      "title": "TemperatureReferenceMember",
+      "type": "object"
+    },
+    "TemperatureReferenceRequest": {
+      "additionalProperties": false,
+      "description": "",
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "selected_years": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "sites": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_date": {
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "definition",
+        "target_date",
+        "sites",
+        "selected_years",
+        "scope"
+      ],
+      "title": "TemperatureReferenceRequest",
+      "type": "object"
+    },
+    "TemperatureResult": {
+      "additionalProperties": false,
+      "description": "A temperature difference, not an absolute temperature or a health-risk classification.",
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "difference_unit_ucum": {
+          "$ref": "#/$defs/DeltaUnit"
+        },
+        "id": {
+          "type": "string"
+        },
+        "output_asset": {
+          "type": "string"
+        },
+        "producer_event": {
+          "type": "string"
+        },
+        "reference_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "reference_temperature": {
+          "type": "number"
+        },
+        "request": {
+          "type": "string"
+        },
+        "site_id": {
+          "type": "string"
+        },
+        "target_observation": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "definition",
+        "request",
+        "site_id",
+        "target_observation",
+        "reference_temperature",
+        "reference_count",
+        "value",
+        "difference_unit_ucum",
+        "producer_event",
+        "output_asset"
+      ],
+      "title": "TemperatureResult",
+      "type": "object"
+    },
+    "ThresholdOperator": {
+      "description": "",
+      "enum": [
+        "greater_than_or_equal"
+      ],
+      "title": "ThresholdOperator",
+      "type": "string"
+    },
+    "ValueMaterializationEnum": {
+      "description": "Whether an asset's values exist as rows in a value table, or the asset is catalogued for discovery only.\n**This was a boolean and had to stop being one.** LinkML's only equality construct in a rule precondition is `equals_string`, which generates `{\"const\": \"true\"}` \u2014 the JSON *string* `\"true\"` \u2014 and therefore never matches the JSON boolean `true`. A rule keyed on a boolean silently never fires. Verified 2026-09-18 on linkml 1.9.x; see REPORT.md.",
+      "enum": [
+        "registered_only",
+        "materialized"
+      ],
+      "title": "ValueMaterializationEnum",
+      "type": "string"
+    }
+  },
+  "$id": "https://w3id.org/niehs/amadeus/gridmet/heat-metrics/TemperaturePercentilePublication",
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "additionalProperties": false,
+  "description": "",
+  "metamodel_version": "1.12.0",
+  "properties": {
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/TemperatureEvidenceAsset"
+      },
+      "type": "array"
+    },
+    "catalog_context": {
+      "$ref": "#/$defs/TemperatureCatalogContext"
+    },
+    "definitions": {
+      "items": {
+        "$ref": "#/$defs/HistoricalTemperatureDefinition"
+      },
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/TemperatureExecutionEvent"
+      },
+      "type": "array"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/TemperatureObservation"
+      },
+      "type": "array"
+    },
+    "percentile_definitions": {
+      "items": {
+        "$ref": "#/$defs/TemperaturePercentileDefinition"
+      },
+      "type": "array"
+    },
+    "percentile_parent_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "percentile_reference_members": {
+      "items": {
+        "$ref": "#/$defs/TemperaturePercentileReferenceMember"
+      },
+      "type": "array"
+    },
+    "percentile_reference_sets": {
+      "items": {
+        "$ref": "#/$defs/TemperaturePercentileReferenceSet"
+      },
+      "type": "array"
+    },
+    "percentile_results": {
+      "items": {
+        "$ref": "#/$defs/TemperaturePercentileResult"
+      },
+      "type": "array"
+    },
+    "reference_members": {
+      "items": {
+        "$ref": "#/$defs/TemperatureReferenceMember"
+      },
+      "type": "array"
+    },
+    "requests": {
+      "items": {
+        "$ref": "#/$defs/TemperatureReferenceRequest"
+      },
+      "type": "array"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/TemperatureResult"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "scientific_review_status": {
+      "$ref": "#/$defs/PendingScientificReview"
+    }
+  },
+  "required": [
+    "percentile_definitions",
+    "percentile_reference_sets",
+    "percentile_reference_members",
+    "percentile_results",
+    "percentile_parent_manifest_sha256",
+    "schema_version",
+    "scientific_review_status",
+    "catalog_context",
+    "definitions",
+    "requests",
+    "observations",
+    "results",
+    "reference_members",
+    "events",
+    "assets"
+  ],
+  "title": "amadeus-schema",
+  "type": "object",
+  "version": "0.6.0-prism-full-baseline-review"
+}

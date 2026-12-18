@@ -1,0 +1,21 @@
+file,role,stage,scope
+R/adapters/gridmet.R,Native Tmax target/prior work and bounded reference decoding,dataset adapter,R runtime; external to Amadeus namespace
+R/adapters/prism.R,Native Tmax daily calls; original acquisition identity separate from current processing,dataset adapter,R runtime; external to Amadeus namespace
+R/common.R,"Shared hashes, event/assets, observations and serialization",support,R runtime; external to Amadeus namespace
+R/import_observations.R,Guard accepted targets/references; retain original history and record reuse,post-calculation derivation,R runtime; external to Amadeus namespace
+R/metrics.R,Execute the three shared DuckDB metric SQL calculations,derivation,R runtime; external to Amadeus namespace
+R/normalization.R,Explicit temperature normalization and evidence,normalization,R runtime; external to Amadeus namespace
+R/query_store.R,Guard and query accepted heat publication,query,R runtime; external to Amadeus namespace
+R/reference_policy.R,Resolve paired historical-average years and independent percentile period,request policy,R runtime; external to Amadeus namespace
+R/run_request.R,Heat orchestration; native or accepted-observation mode,request/source/derivation/acceptance,R runtime; external to Amadeus namespace
+R/science.R,Small dispatch to native heat adapters when extraction is requested,native dispatch,R runtime; external to Amadeus namespace
+R/storage_boundary.R,Heat JSON/37-rule/Parquet/database acceptance,storage boundary,R runtime; external to Amadeus namespace
+dataset-workflow/R/common.R,"Ordinary hashes, pin/path checks, serialization and table frames",support,R runtime; external to Amadeus namespace
+dataset-workflow/R/link_metrics.R,Additional accepted ordinary/heat target consistency audit,publication link,R runtime; external to Amadeus namespace
+dataset-workflow/R/query.R,Guard and query ordinary values/lineage,query,R runtime; external to Amadeus namespace
+dataset-workflow/R/run.R,General native daily source/extraction path for both datasets,request/source/native,R runtime; external to Amadeus namespace
+dataset-workflow/R/run_workflow.R,One user entry point for ordinary data and optional heat extension,coordinator,R runtime; external to Amadeus namespace
+dataset-workflow/R/storage.R,Ordinary JSON/20-rule/Parquet/database acceptance,storage boundary,R runtime; external to Amadeus namespace
+dataset-workflow/tools/import_catalogs.py,Pinned producer catalog import and derived field view,build,maintainer only; no Python runtime service
+tools/build_runtime.py,Generate heat contracts and fingerprint their inputs,build,maintainer only; no Python runtime service
+dataset-workflow/tools/build.py,Recheck mapping; generate ordinary contracts and combined fingerprints,build,maintainer only; no Python runtime service
