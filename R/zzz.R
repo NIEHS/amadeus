@@ -77,7 +77,6 @@
 #' @seealso [.amadeus], [download_merra2()]
 #' @keywords internal
 .onLoad <- function(libname, pkgname) {
-  .amadeus$list_merra2 <- metadata_merra2()
-  .amadeus$df_merra2 <- metadata_merra2(list = FALSE)
+  .amadeus$metadata <- amadeus:::read_metadata()
   .amadeus$df_hrrr <- metadata_hrrr()
 }

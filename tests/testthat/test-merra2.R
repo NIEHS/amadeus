@@ -7,27 +7,38 @@ merra2_cmr_base <- paste0(
 )
 
 make_merra2_cmr_response <- function(
-  req, granules, hits = length(granules), cursor = NULL
+  req,
+  granules,
+  hits = length(granules),
+  cursor = NULL
 ) {
-  entries <- vapply(granules, function(urls) {
-    links <- sprintf(
-      '{"href":"%s","rel":"http://esipfed.org/ns/fedsearch/1.1/%s#"}',
-      urls,
-      ifelse(endsWith(urls, ".xml"), "metadata", "data")
-    )
-    paste0('{"links":[', paste(links, collapse = ","), ']}')
-  }, character(1))
+  entries <- vapply(
+    granules,
+    function(urls) {
+      links <- sprintf(
+        '{"href":"%s","rel":"http://esipfed.org/ns/fedsearch/1.1/%s#"}',
+        urls,
+        ifelse(endsWith(urls, ".xml"), "metadata", "data")
+      )
+      paste0('{"links":[', paste(links, collapse = ","), ']}')
+    },
+    character(1)
+  )
   headers <- list(
     "Content-Type" = "application/json",
     "CMR-Hits" = as.character(hits)
   )
-  if (!is.null(cursor)) headers[["CMR-Search-After"]] <- cursor
+  if (!is.null(cursor)) {
+    headers[["CMR-Search-After"]] <- cursor
+  }
   httr2::response(
     status_code = 200L,
     url = req$url,
     headers = headers,
     body = charToRaw(paste0(
-      '{"feed":{"entry":[', paste(entries, collapse = ","), ']}}'
+      '{"feed":{"entry":[',
+      paste(entries, collapse = ","),
+      ']}}'
     ))
   )
 }
@@ -120,7 +131,8 @@ testthat::test_that("process_merra2_time supports FWI daily timestamps", {
 
   testthat::expect_equal(
     process_merra2_time(
-      collection = "globalfwi_merra2_corrected_daily", from = fwi_raster
+      collection = "globalfwi_merra2_corrected_daily",
+      from = fwi_raster
     ),
     "000000"
   )
@@ -166,10 +178,13 @@ testthat::test_that("download_merra2 (no errors)", {
 testthat::test_that("download_merra2 deprecation warning with download=FALSE", {
   testthat::local_mocked_bindings(
     req_perform = function(req, ...) {
-      make_merra2_cmr_response(req, list(paste0(
-        "https://example.org/data/",
-        "MERRA2_400.inst1_2d_asm_Nx.20230214.nc4"
-      )))
+      make_merra2_cmr_response(
+        req,
+        list(paste0(
+          "https://example.org/data/",
+          "MERRA2_400.inst1_2d_asm_Nx.20230214.nc4"
+        ))
+      )
     },
     .package = "httr2"
   )
@@ -430,7 +445,9 @@ testthat::test_that("download_merra2 FWI builds GlobalFWI URLs", {
     testthat::expect_equal(captured$urls, expected_urls)
     testthat::expect_equal(basename(captured$destfiles), expected_files)
     testthat::expect_true(all(grepl(
-      "/globalfwi_merra2_corrected_daily/", captured$destfiles, fixed = TRUE
+      "/globalfwi_merra2_corrected_daily/",
+      captured$destfiles,
+      fixed = TRUE
     )))
   })
 })
@@ -1170,9 +1187,13 @@ testthat::test_that("download_merra2 actual download path via httr2 mock", {
   fake_xml <- "MERRA2_400.inst1_2d_asm_Nx.20220214.nc4.xml"
   testthat::local_mocked_bindings(
     req_perform = function(req, path = NULL, ...) {
-      make_merra2_cmr_response(req, list(paste0(
-        "https://example.org/data/", c(fake_nc4, fake_xml)
-      )))
+      make_merra2_cmr_response(
+        req,
+        list(paste0(
+          "https://example.org/data/",
+          c(fake_nc4, fake_xml)
+        ))
+      )
     },
     .package = "httr2"
   )
@@ -1251,9 +1272,13 @@ testthat::test_that("download_merra2 download=FALSE returns url list", {
   fake_nc4 <- "MERRA2_400.inst1_2d_asm_Nx.20220214.nc4"
   testthat::local_mocked_bindings(
     req_perform = function(req, path = NULL, ...) {
-      make_merra2_cmr_response(req, list(paste0(
-        "https://example.org/data/", fake_nc4
-      )))
+      make_merra2_cmr_response(
+        req,
+        list(paste0(
+          "https://example.org/data/",
+          fake_nc4
+        ))
+      )
     },
     .package = "httr2"
   )
@@ -1419,7 +1444,8 @@ testthat::test_that("discover_merra2(base): rejects non-CMR URLs", {
     df <- data.frame(base = base, date = "20200101", vdir = "data/")
     testthat::expect_error(
       amadeus:::discover_merra2(df, collection = "inst1_2d_asm_Nx"),
-      "Assertion on 'chr_base' failed", fixed = TRUE
+      "Assertion on 'chr_base' failed",
+      fixed = TRUE
     )
   }
 })
@@ -1433,11 +1459,14 @@ testthat::test_that("discover_merra2(date): rejects invalid dates", {
   # Both formatting errors and impossible calendar dates fail before HTTP.
   for (date in c("2020-01-01", "20200230", "20201301")) {
     df <- data.frame(
-      base = merra2_cmr_base, date = date, vdir = "data/"
+      base = merra2_cmr_base,
+      date = date,
+      vdir = "data/"
     )
     testthat::expect_error(
       amadeus:::discover_merra2(df, collection = "inst1_2d_asm_Nx"),
-      "Dates must be valid YYYYMMDD strings.", fixed = TRUE
+      "Dates must be valid YYYYMMDD strings.",
+      fixed = TRUE
     )
   }
 })
@@ -1448,14 +1477,16 @@ testthat::test_that("discover_merra2(df): rejects conflicting destinations", {
     .package = "httr2"
   )
   df <- data.frame(
-    base = merra2_cmr_base, date = "20200101",
+    base = merra2_cmr_base,
+    date = "20200101",
     vdir = c("first/", "second/")
   )
   # ----------------------------------------------------------------------------
   # One base/date pair cannot identify two different destinations.
   testthat::expect_error(
     amadeus:::discover_merra2(df, collection = "inst1_2d_asm_Nx"),
-    "Each base/date pair must identify exactly one input row.", fixed = TRUE
+    "Each base/date pair must identify exactly one input row.",
+    fixed = TRUE
   )
 })
 
@@ -1464,25 +1495,31 @@ testthat::test_that("discover_merra2(): requires data for every date", {
   testthat::local_mocked_bindings(
     req_perform = function(req, ...) {
       calls <<- calls + 1L
-      make_merra2_cmr_response(req, as.list(paste0(
-        "https://example.org/data/",
-        c(
-          "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4",
-          "MERRA2_400.inst1_2d_asm_Nx.20200102.nc4.xml"
-        )
-      )))
+      make_merra2_cmr_response(
+        req,
+        as.list(paste0(
+          "https://example.org/data/",
+          c(
+            "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4",
+            "MERRA2_400.inst1_2d_asm_Nx.20200102.nc4.xml"
+          )
+        ))
+      )
     },
     .package = "httr2"
   )
   df <- data.frame(
     base = merra2_cmr_base,
-    date = c("20200101", "20200102"), vdir = "data/"
+    date = c("20200101", "20200102"),
+    vdir = "data/"
   )
   # ----------------------------------------------------------------------------
   # Metadata alone cannot satisfy the requested day's required .nc4 file.
   testthat::expect_error(
     amadeus:::discover_merra2(
-      df, collection = "inst1_2d_asm_Nx", rate_limit = 0
+      df,
+      collection = "inst1_2d_asm_Nx",
+      rate_limit = 0
     ),
     paste0("Missing MERRA-2 data for 20200102 in: ", merra2_cmr_base),
     fixed = TRUE
@@ -1495,21 +1532,29 @@ testthat::test_that("discover_merra2(): rejects conflicting filenames", {
   testthat::local_mocked_bindings(
     req_perform = function(req, ...) {
       calls <<- calls + 1L
-      make_merra2_cmr_response(req, list(paste0(
-        "https://example.org/data/", c("first/", "second/"),
-        "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4"
-      )))
+      make_merra2_cmr_response(
+        req,
+        list(paste0(
+          "https://example.org/data/",
+          c("first/", "second/"),
+          "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4"
+        ))
+      )
     },
     .package = "httr2"
   )
   df <- data.frame(
-    base = merra2_cmr_base, date = "20200101", vdir = "data/"
+    base = merra2_cmr_base,
+    date = "20200101",
+    vdir = "data/"
   )
   # ----------------------------------------------------------------------------
   # Different remote paths must not silently overwrite the same local file.
   testthat::expect_error(
     amadeus:::discover_merra2(
-      df, collection = "inst1_2d_asm_Nx", rate_limit = 0
+      df,
+      collection = "inst1_2d_asm_Nx",
+      rate_limit = 0
     ),
     paste0("Multiple URLs map to the same file name in: ", merra2_cmr_base),
     fixed = TRUE
@@ -1523,18 +1568,23 @@ testthat::test_that("discover_merra2(collection=mismatch): rejects inputs before
     .package = "httr2"
   )
   df <- data.frame(
-    base = merra2_cmr_base, date = "20200101", vdir = "data/",
+    base = merra2_cmr_base,
+    date = "20200101",
+    vdir = "data/",
     collection = "inst1_2d_int_Nx"
   )
   testthat::expect_error(
     amadeus:::discover_merra2(df, collection = "inst1_2d_asm_Nx"),
-    "Input collection must match the requested collection.", fixed = TRUE
+    "Input collection must match the requested collection.",
+    fixed = TRUE
   )
 })
 
 testthat::test_that("discover_merra2(dates=nonconsecutive): follows cursors and retains exact days", {
-  dates <- format(seq(as.Date("2019-01-01"), by = "day", length.out = 2001L),
-                  "%Y%m%d")
+  dates <- format(
+    seq(as.Date("2019-01-01"), by = "day", length.out = 2001L),
+    "%Y%m%d"
+  )
   files <- paste0("MERRA2_400.inst1_2d_asm_Nx.", dates, ".nc4")
   urls <- paste0("https://example.org/data/", files)
   requests <- list()
@@ -1543,31 +1593,45 @@ testthat::test_that("discover_merra2(dates=nonconsecutive): follows cursors and 
     req_perform = function(req, ...) {
       requests[[length(requests) + 1L]] <<- req
       page <- length(requests)
-      if (page > 2L) stop("Unexpected additional CMR request.")
+      if (page > 2L) {
+        stop("Unexpected additional CMR request.")
+      }
       ids <- if (page == 1L) seq_len(2000L) else 2001L
       make_merra2_cmr_response(
-        req, as.list(urls[ids]), hits = 2001L, cursor = cursor
+        req,
+        as.list(urls[ids]),
+        hits = 2001L,
+        cursor = cursor
       )
     },
     .package = "httr2"
   )
   wanted <- c(1L, 2001L)
   df <- data.frame(
-    base = merra2_cmr_base, date = dates[wanted], vdir = "data/"
+    base = merra2_cmr_base,
+    date = dates[wanted],
+    vdir = "data/"
   )
   result <- amadeus:::discover_merra2(
-    df, collection = "inst1_2d_asm_Nx", rate_limit = 0
+    df,
+    collection = "inst1_2d_asm_Nx",
+    rate_limit = 0
   )
   testthat::expect_length(requests, 2L)
   testthat::expect_identical(
-    requests[[2]]$headers[["CMR-Search-After"]], cursor
+    requests[[2]]$headers[["CMR-Search-After"]],
+    cursor
   )
   temporal <- paste0(
     "temporal=2019-01-01T00:00:00Z,",
-    format(as.Date(dates[2001L], "%Y%m%d"), "%Y-%m-%d"), "T23:59:59Z"
+    format(as.Date(dates[2001L], "%Y%m%d"), "%Y-%m-%d"),
+    "T23:59:59Z"
   )
-  testthat::expect_match(utils::URLdecode(requests[[1]]$url), temporal,
-                         fixed = TRUE)
+  testthat::expect_match(
+    utils::URLdecode(requests[[1]]$url),
+    temporal,
+    fixed = TRUE
+  )
   testthat::expect_identical(result$date, dates[wanted])
   testthat::expect_identical(result$file, files[wanted])
   testthat::expect_identical(result$url, urls[wanted])
@@ -1577,17 +1641,26 @@ testthat::test_that("discover_merra2(dates=nonconsecutive): follows cursors and 
 testthat::test_that("discover_merra2(CMR-Hits=incomplete): rejects truncated results", {
   testthat::local_mocked_bindings(
     req_perform = function(req, ...) {
-      make_merra2_cmr_response(req, list(paste0(
-        "https://example.org/data/",
-        "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4"
-      )), hits = 2L)
+      make_merra2_cmr_response(
+        req,
+        list(paste0(
+          "https://example.org/data/",
+          "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4"
+        )),
+        hits = 2L
+      )
     },
     .package = "httr2"
   )
   df <- data.frame(base = merra2_cmr_base, date = "20200101", vdir = "data/")
   testthat::expect_error(
-    amadeus:::discover_merra2(df, collection = "inst1_2d_asm_Nx", rate_limit = 0),
-    "CMR pagination is incomplete.", fixed = TRUE
+    amadeus:::discover_merra2(
+      df,
+      collection = "inst1_2d_asm_Nx",
+      rate_limit = 0
+    ),
+    "CMR pagination is incomplete.",
+    fixed = TRUE
   )
 })
 
@@ -1596,18 +1669,32 @@ testthat::test_that("discover_merra2(CMR-Search-After=missing): rejects unfinish
   testthat::local_mocked_bindings(
     req_perform = function(req, ...) {
       calls <<- calls + 1L
-      if (calls > 1L) stop("Unexpected request without a cursor.")
-      make_merra2_cmr_response(req, rep(list(paste0(
-        "https://example.org/data/",
-        "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4"
-      )), 2000L), hits = 2001L)
+      if (calls > 1L) {
+        stop("Unexpected request without a cursor.")
+      }
+      make_merra2_cmr_response(
+        req,
+        rep(
+          list(paste0(
+            "https://example.org/data/",
+            "MERRA2_400.inst1_2d_asm_Nx.20200101.nc4"
+          )),
+          2000L
+        ),
+        hits = 2001L
+      )
     },
     .package = "httr2"
   )
   df <- data.frame(base = merra2_cmr_base, date = "20200101", vdir = "data/")
   testthat::expect_error(
-    amadeus:::discover_merra2(df, collection = "inst1_2d_asm_Nx", rate_limit = 0),
-    "chr_cursor", fixed = TRUE
+    amadeus:::discover_merra2(
+      df,
+      collection = "inst1_2d_asm_Nx",
+      rate_limit = 0
+    ),
+    "chr_cursor",
+    fixed = TRUE
   )
   testthat::expect_identical(calls, 1L)
 })
@@ -1615,12 +1702,13 @@ testthat::test_that("discover_merra2(CMR-Search-After=missing): rejects unfinish
 testthat::test_that("download_merra2(collection=FWI, schema=fixture): constructs daily URLs", {
   # Exercise URL construction with explicit test metadata. Tests using the real
   # schema remain unchanged and continue to expose its missing FWI start date.
-  metadata <- rlang::env_clone(amadeus:::.amadeus)
-  row <- metadata$df_merra2$name == "globalfwi_merra2_corrected_daily"
-  metadata$df_merra2$temporal_coverage_start[row] <- "2020-01-01"
+  env_amadeus <- rlang::env_clone(amadeus:::.amadeus)
+  row <- env_amadeus$metadata$merra2$df$name ==
+    "globalfwi_merra2_corrected_daily"
+  env_amadeus$metadata$merra2$df$temporal_coverage_start[row] <- "2020-01-01"
   captured <- new.env(parent = emptyenv())
   testthat::local_mocked_bindings(
-    .amadeus = metadata,
+    .amadeus = env_amadeus,
     download_run_method = function(urls, destfiles, token, ...) {
       captured$urls <- urls
       captured$destfiles <- destfiles
@@ -1641,15 +1729,27 @@ testthat::test_that("download_merra2(collection=FWI, schema=fixture): constructs
     acknowledgement = TRUE
   ))
   files <- paste0(
-    "FWI.MERRA2.CORRECTED.Daily.Default.", c("20231231", "20240101"), ".nc"
+    "FWI.MERRA2.CORRECTED.Daily.Default.",
+    c("20231231", "20240101"),
+    ".nc"
   )
   testthat::expect_equal(result$success, 2)
   testthat::expect_null(captured$token)
-  testthat::expect_identical(captured$urls, paste0(
-    "https://portal.nccs.nasa.gov/datashare/GlobalFWI/v2.0/",
-    "fwiCalcs.MERRA2/Default/MERRA2.CORRECTED/", c("2023/", "2024/"), files
-  ))
-  testthat::expect_identical(captured$destfiles, file.path(
-    directory, "globalfwi_merra2_corrected_daily", files
-  ))
+  testthat::expect_identical(
+    captured$urls,
+    paste0(
+      "https://portal.nccs.nasa.gov/datashare/GlobalFWI/v2.0/",
+      "fwiCalcs.MERRA2/Default/MERRA2.CORRECTED/",
+      c("2023/", "2024/"),
+      files
+    )
+  )
+  testthat::expect_identical(
+    captured$destfiles,
+    file.path(
+      directory,
+      "globalfwi_merra2_corrected_daily",
+      files
+    )
+  )
 })

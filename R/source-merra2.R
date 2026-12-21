@@ -4,148 +4,6 @@
 ################################################################################
 
 ################################################################################
-# {metadata} tier
-################################################################################
-#' Read MERRA-2 schema metadata
-#' @description
-#' Read the installed `extdata/schema/merra2.json` file and return either the
-#' complete parsed schema or a product lookup table. The schema includes native
-#' MERRA-2 products and derived Global Fire Weather Index (FWI) products.
-#' @param list logical(1). If `TRUE` (default), return the complete schema as a
-#'   nested list. If `FALSE`, return a data frame with one row per product in
-#'   schema order.
-#' @details
-#' Each call reads the installed JSON file. Product identifiers, references,
-#' URLs, and descriptive values are retained as stored in the schema. The
-#' returned catalog includes products whose download or processing routes may
-#' not yet be implemented by the package.
-#'
-#' In the data frame, absent or JSON-null optional character fields become
-#' `NA_character_`. Dates remain character strings and CRS values remain schema
-#' identifiers. Authentication requirements are resolved by matching each
-#' product's `data_source` reference to a `data_sources$id` entry and reading
-#' its `requires_authentication` value. A missing source match or missing
-#' authentication value produces logical `NA`.
-#'
-#' File extensions are derived from `format_details$filename_pattern` and
-#' include the leading period. An absent pattern or a pattern without an
-#' extension produces `NA_character_`.
-#' @return
-#' With `list = TRUE`, a nested list containing the complete parsed schema,
-#' including its version, sources, products, grids, canonical variables,
-#' product-variable mappings, and privacy profiles.
-#'
-#' With `list = FALSE`, a data frame with the following columns. All columns
-#' are character except the logical `requires_token` column.
-#' \describe{
-#'   \item{name}{Product name from the schema.}
-#'   \item{doi}{Product Digital Object Identifier, when provided.}
-#'   \item{crs}{Product coordinate reference system identifier.}
-#'   \item{temporal_coverage_start}{Earliest date recorded for the product.}
-#'   \item{access_url}{Product access URL, which may identify a catalog page
-#'     or a download directory.}
-#'   \item{product_version}{Product version recorded in the schema.}
-#'   \item{requires_token}{Whether the product's data source requires
-#'     authentication.}
-#'   \item{extension}{File extension derived from the filename pattern.}
-#'   \item{id}{Product identifier used by schema references.}
-#'   \item{data_source}{Reference to a record in `data_sources`.}
-#'   \item{grid_definition}{Reference to a record in `grid_definitions`.}
-#'   \item{temporal_resolution}{Temporal resolution category.}
-#'   \item{temporal_resolution_iso}{ISO 8601 duration describing temporal
-#'     resolution, when applicable.}
-#'   \item{temporal_alignment}{Position of timestamps within their observation
-#'     or aggregation intervals, when specified.}
-#'   \item{day_boundary_convention}{Convention used to define daily periods.}
-#'   \item{filename_pattern}{Product filename pattern from `format_details`.}
-#' }
-#' @seealso [.onLoad()], [download_merra2()], [jsonlite::read_json()]
-#' @examples
-#' schema <- amadeus:::metadata_merra2()
-#' names(schema)
-#'
-#' products <- amadeus:::metadata_merra2(list = FALSE)
-#' head(products[c("name", "temporal_resolution", "requires_token")])
-#' @keywords internal
-metadata_merra2 <- function(list = TRUE) {
-  # ----------------------------------------------------------------------------
-  checkmate::assert_flag(list)
-  # ----------------------------------------------------------------------------
-  # Import MERRA2 schema .json.
-  list_merra2 <- jsonlite::read_json(
-    system.file(
-      "extdata",
-      "schema",
-      "merra2.json",
-      package = "amadeus",
-      mustWork = TRUE
-    )
-  )
-  # ----------------------------------------------------------------------------
-  # Return the complete schema without requiring a tabular representation.
-  if (list) {
-    return(list_merra2)
-  }
-  # ----------------------------------------------------------------------------
-  # Preserve absent optional character fields as missing values.
-  chr_or_na <- function(x) if (is.null(x)) NA_character_ else x
-  # ----------------------------------------------------------------------------
-  # Resolve authentication requirements from each product's source reference.
-  lgl_auth <- stats::setNames(
-    vapply(
-      list_merra2$data_sources,
-      function(x) {
-        if (is.null(x$requires_authentication)) {
-          NA
-        } else {
-          x$requires_authentication
-        }
-      },
-      logical(1)
-    ),
-    vapply(list_merra2$data_sources, function(x) x$id, character(1))
-  )
-  # ----------------------------------------------------------------------------
-  # Extract metadata for each product; store as data.frame.
-  df_merra2 <- do.call(
-    rbind,
-    lapply(
-      list_merra2$products,
-      function(x) {
-        chr_pattern <- chr_or_na(x$format_details$filename_pattern)
-        chr_extension <- tools::file_ext(chr_pattern)
-        data.frame(
-          name = x$name,
-          doi = chr_or_na(x$doi),
-          crs = chr_or_na(x$crs),
-          temporal_coverage_start = chr_or_na(x$temporal_coverage_start),
-          access_url = chr_or_na(x$access_url),
-          product_version = chr_or_na(x$product_version),
-          requires_token = unname(lgl_auth[x$data_source]),
-          extension = if (is.na(chr_extension) || !nzchar(chr_extension)) {
-            NA_character_
-          } else {
-            paste0(".", chr_extension)
-          },
-          id = x$id,
-          data_source = x$data_source,
-          grid_definition = chr_or_na(x$grid_definition),
-          temporal_resolution = chr_or_na(x$temporal_resolution),
-          temporal_resolution_iso = chr_or_na(x$temporal_resolution_iso),
-          temporal_alignment = chr_or_na(x$temporal_alignment),
-          day_boundary_convention = chr_or_na(x$day_boundary_convention),
-          filename_pattern = chr_pattern,
-          stringsAsFactors = FALSE
-        )
-      }
-    )
-  )
-  # ----------------------------------------------------------------------------
-  # Return one row per schema product.
-  return(df_merra2)
-}
-
-################################################################################
 # {download} tier
 ################################################################################
 # nolint start
@@ -258,7 +116,7 @@ metadata_merra2 <- function(list = TRUE) {
 #' @export
 # nolint end
 download_merra2 <- function(
-  collection = .amadeus$df_merra2$name,
+  collection = .amadeus$metadata$merra2$df$name,
   nasa_earth_data_token = NULL,
   date = c("2018-01-01", "2018-01-01"),
   directory_to_save = NULL,
@@ -270,6 +128,9 @@ download_merra2 <- function(
   max_tries = 20,
   rate_limit = 2
 ) {
+  # ----------------------------------------------------------------------------
+  # Import source-specific metadata.
+  df_merra2 <- .amadeus$metadata$merra2$df
   # ----------------------------------------------------------------------------
   # Check common arguments.
   download_check(
@@ -288,12 +149,10 @@ download_merra2 <- function(
   # ----------------------------------------------------------------------------
   # Check source-specific arguments.
   checkmate::assert_character(collection, min.char = 1L)
-  checkmate::assert_subset(collection, .amadeus$df_merra2$name)
+  checkmate::assert_subset(collection, df_merra2$name)
   # ----------------------------------------------------------------------------
   # Extract schema metadata.
-  df_metadata <- .amadeus$df_merra2[
-    match(collection, .amadeus$df_merra2$name),
-  ]
+  df_metadata <- df_merra2[match(collection, df_merra2$name), ]
   # ----------------------------------------------------------------------------
   # Check NASA EarthData token.
   chr_nasatoken <- NULL

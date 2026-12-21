@@ -5,7 +5,7 @@
 \title{Download meteorological and atmospheric data}
 \usage{
 download_merra2(
-  collection = .amadeus$df_merra2$name,
+  collection = .amadeus$metadata$merra2$df$name,
   nasa_earth_data_token = NULL,
   date = c("2018-01-01", "2018-01-01"),
   directory_to_save = NULL,
