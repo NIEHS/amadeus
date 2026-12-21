@@ -1,0 +1,29 @@
+order,item,file,what_to_show
+01,Overview,README.md,"Purpose, scope and package map"
+02,Two workflow options,workflow-options.html,Implemented external runner and proposed package route; same four checkpoints
+03,Connected record walkthrough,RECORD-WALKTHROUGH.md,One record per dataset across four checkpoints and an expected rejection
+04,Four checkpoints,VALIDATION-PROTOCOL.md,"Input, script, rule, output and evidence per checkpoint"
+05,Producer catalog gridMET,integration/catalog/gridmet.json,Unmodified producer dataset metadata
+06,Producer catalog PRISM,integration/catalog/prism.json,Unmodified producer metadata; replaces local proposal
+07,Mapping and support,integration/dataset-workflow/catalog-build/field-mapping.csv,Producer fields to executable profile facts
+08,Ordinary model,integration/dataset-workflow/model/amadeus_ordinary.yaml,"Shared request, observation and publication definitions"
+09,Generated contract,integration/dataset-workflow/contracts/publication.schema.json,Build-generated structure used against actual instance
+10,Runner,integration/dataset-workflow/R/run_workflow.R,Coordinates native ordinary execution and optional heat
+11,Ordinary boundary,integration/dataset-workflow/R/storage.R,"Schema, SQL, Parquet readback and acceptance"
+12,Heat boundary,integration/R/storage_boundary.R,"Shared metric policy, storage rules and acceptance"
+13,gridMET instance,evidence/gridmet/snapshot/ordinary/schema-instance.json,Actual accepted ordinary instance
+14,PRISM instance,evidence/prism/snapshot/ordinary/schema-instance.json,Same structure applied to second dataset
+15,Heat results gridMET,evidence/gridmet/snapshot/heat/query-original-comparisons.csv,Mean and selected-year heat differences
+16,Heat results PRISM,evidence/prism/snapshot/heat/query-results.csv,Percentile thresholds using shared calculation
+17,Rejection coverage,evidence/branch-qualification/ordinary-boundary/boundary-tests.csv,Positive and deliberate invalid ordinary cases
+18,Heat rejection coverage,evidence/branch-qualification/prism/qualification/negative-rules.csv,All 37 heat rules independently exercised
+19,Fresh branch equality,evidence/branch-qualification/value-regression.csv,Current branch native outputs compared to prior evidence
+20,Saved replay,evidence/branch-qualification/saved-replay/replay-summary.csv,"Portable owned-publication guards, SQL and query evidence"
+21,Limits and next decisions,GAPS-AND-DECISIONS.csv,Traceable actions and needed evidence
+22,User testing,USER-TESTING.md,Saved and provisioned native execution instructions
+23,Saved replay quick start,QUICK-START.md,"Prerequisites, replay command and expected outcomes"
+24,Heat request inputs,METRIC-INPUTS.md,"User-selected fields, defaults and profile-controlled settings"
+25,Execution report,TEST-REPORT-TEMPLATE.md,Template linking checkpoint outcomes to test evidence
+26,Implementation directory layout,DIRECTORY-LAYOUT.md,Current directories and historical publication compatibility
+27,Automated user testing,tools/user_test.R,"Preparation, saved/native execution, rejection demonstrations and diagnostics"
+28,Amadeus workflow integration,AMADEUS-WORKFLOW-INTEGRATION.md,Available testing paths and proposed installed package implementation gates

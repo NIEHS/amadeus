@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "passed": true,
+  "cases": 11,
+  "testing_helper_sha256": "7d50c157bd8f5e4cdb7e62ddb50ea7f4d124cb32a64b6b1525f55901d43649d9",
+  "runtime_contract_sha256": "cb36d9b790a875b8ba034283ea90a94a785ebc107d8d83862521a0b773fd675f",
+  "scientific_implementation_changed": false,
+  "new_runtime_dependencies": false,
+  "native_sources": "Verified cached sources; no provider downloads in this qualification",
+  "reference_observations": "Accepted historical observations reused for optional heat",
+  "scope": "Maintainer automated tests on Linux/R 4.3.2; missing dependency simulated using a temporary process-local R profile",
+  "independent_user_testing_completed": false,
+  "scientific_approved": false,
+  "production_approved": false
+}

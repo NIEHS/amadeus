@@ -1,0 +1,7 @@
+dataset,table,rows,maximum_absolute_difference,tolerance,passed
+gridmet,ordinary-values.csv,32,0.0,1e-07,True
+gridmet,query-original-comparisons.csv,4,0.0,1e-07,True
+gridmet,query-results.csv,4,0.0,1e-07,True
+prism,ordinary-values.csv,14,0.0,1e-07,True
+prism,query-original-comparisons.csv,4,0.0,1e-07,True
+prism,query-results.csv,4,0.0,1e-07,True

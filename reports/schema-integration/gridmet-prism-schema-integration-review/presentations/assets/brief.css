@@ -1,0 +1,10 @@
+/* Brief-deck-only spacing; the comprehensive deck is unchanged. */
+.reveal .brief-checkpoint .objective{margin-bottom:18px;padding:11px 20px}
+.reveal .brief-checkpoint .objective p{font-size:27px}
+.reveal .brief-checkpoint .checkpoint-grid{margin-top:18px;gap:55px}
+.reveal .brief-checkpoint .checkpoint-grid p{font-size:25px;line-height:1.32;margin:9px 0}
+.reveal .brief-checkpoint .checkpoint-grid .scripts{font-size:21px;line-height:1.4}
+.reveal .brief-checkpoint .arrow{margin:8px 0;font-size:28px}
+.reveal .brief-checkpoint .stats{margin-top:20px;padding-top:16px}
+.reveal .brief-checkpoint .stats b{font-size:37px}
+.reveal .brief-checkpoint .stats span{font-size:22px}

@@ -1,0 +1,397 @@
+{
+  "gridmet:pr": {
+    "dataset": "gridmet",
+    "variable": "pr",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "mm"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.pr",
+    "canonical_variable": "amadeus:var/precipitation_daily_amount",
+    "native_name": "precipitation_amount",
+    "unit": "mm",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:rmax": {
+    "dataset": "gridmet",
+    "variable": "rmax",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.rmax",
+    "canonical_variable": "amadeus:var/relative_humidity_daily_maximum",
+    "native_name": "relative_humidity",
+    "unit": "%",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:rmin": {
+    "dataset": "gridmet",
+    "variable": "rmin",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.rmin",
+    "canonical_variable": "amadeus:var/relative_humidity_daily_minimum",
+    "native_name": "relative_humidity",
+    "unit": "%",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:sph": {
+    "dataset": "gridmet",
+    "variable": "sph",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "kg/kg"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.sph",
+    "canonical_variable": "amadeus:var/specific_humidity_daily_mean",
+    "native_name": "specific_humidity",
+    "unit": "kg/kg",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:srad": {
+    "dataset": "gridmet",
+    "variable": "srad",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "W m-2"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.srad",
+    "canonical_variable": "amadeus:var/surface_downwelling_shortwave_flux_daily_mean",
+    "native_name": "surface_downwelling_shortwave_flux_in_air",
+    "unit": "W/m2",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:th": {
+    "dataset": "gridmet",
+    "variable": "th",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees Clockwise from north"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.th",
+    "canonical_variable": "amadeus:var/wind_direction_10m_daily_mean",
+    "native_name": "wind_from_direction",
+    "unit": "deg",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:tmmn": {
+    "dataset": "gridmet",
+    "variable": "tmmn",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "K"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.tmmn",
+    "canonical_variable": "amadeus:var/air_temperature_daily_minimum",
+    "native_name": "air_temperature",
+    "unit": "K",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:tmmx": {
+    "dataset": "gridmet",
+    "variable": "tmmx",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "K"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.tmmx",
+    "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+    "native_name": "air_temperature",
+    "unit": "K",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:vs": {
+    "dataset": "gridmet",
+    "variable": "vs",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "m/s"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.vs",
+    "canonical_variable": "amadeus:var/wind_speed_10m_daily_mean",
+    "native_name": "wind_speed",
+    "unit": "m/s",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:bi": {
+    "dataset": "gridmet",
+    "variable": "bi",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Unitless"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.bi",
+    "canonical_variable": "amadeus:var/burning_index_fuel_model_g",
+    "native_name": "burning_index_g",
+    "unit": "1",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:fm100": {
+    "dataset": "gridmet",
+    "variable": "fm100",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.fm100",
+    "canonical_variable": "amadeus:var/dead_fuel_moisture_100hr",
+    "native_name": "dead_fuel_moisture_100hr",
+    "unit": "%",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:fm1000": {
+    "dataset": "gridmet",
+    "variable": "fm1000",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "%",
+      "Percent"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.fm1000",
+    "canonical_variable": "amadeus:var/dead_fuel_moisture_1000hr",
+    "native_name": "dead_fuel_moisture_1000hr",
+    "unit": "%",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:erc": {
+    "dataset": "gridmet",
+    "variable": "erc",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Unitless"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.erc",
+    "canonical_variable": "amadeus:var/energy_release_component_fuel_model_g",
+    "native_name": "energy_release_component-g",
+    "unit": "1",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:etr": {
+    "dataset": "gridmet",
+    "variable": "etr",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "mm"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.etr",
+    "canonical_variable": "amadeus:var/alfalfa_reference_evapotranspiration_daily_amount",
+    "native_name": "potential_evapotranspiration",
+    "unit": "mm",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:pet": {
+    "dataset": "gridmet",
+    "variable": "pet",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "mm"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.pet",
+    "canonical_variable": "amadeus:var/grass_reference_evapotranspiration_daily_amount",
+    "native_name": "potential_evapotranspiration",
+    "unit": "mm",
+    "catalog": "catalog/gridmet.json"
+  },
+  "gridmet:vpd": {
+    "dataset": "gridmet",
+    "variable": "vpd",
+    "label_offset_seconds": 25200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "kPa"
+    ],
+    "unit_label_authority": "Observed native metadata plus inherited catalog unit; explicit spelling reconciliation; scientific sign-off pending",
+    "product_variable": "amadeus:pvar/gridmet.vpd",
+    "canonical_variable": "amadeus:var/vapor_pressure_deficit_daily_mean",
+    "native_name": "mean_vapor_pressure_deficit",
+    "unit": "kPa",
+    "catalog": "catalog/gridmet.json"
+  },
+  "prism:ppt": {
+    "dataset": "prism",
+    "variable": "ppt",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Millimeters"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_variable": "amadeus:pvar/prism_ppt_daily_4km.ppt",
+    "canonical_variable": "amadeus:var/precipitation_daily_amount",
+    "native_name": "Band1",
+    "unit": "mm",
+    "catalog": "catalog/prism.json"
+  },
+  "prism:tmin": {
+    "dataset": "prism",
+    "variable": "tmin",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_variable": "amadeus:pvar/prism_tmin_daily_4km.tmin",
+    "canonical_variable": "amadeus:var/air_temperature_daily_minimum",
+    "native_name": "Band1",
+    "unit": "Cel",
+    "catalog": "catalog/prism.json"
+  },
+  "prism:tmax": {
+    "dataset": "prism",
+    "variable": "tmax",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_variable": "amadeus:pvar/prism_tmax_daily_4km.tmax",
+    "canonical_variable": "amadeus:var/air_temperature_daily_maximum",
+    "native_name": "Band1",
+    "unit": "Cel",
+    "catalog": "catalog/prism.json"
+  },
+  "prism:tmean": {
+    "dataset": "prism",
+    "variable": "tmean",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_variable": "amadeus:pvar/prism_tmean_daily_4km.tmean",
+    "canonical_variable": "amadeus:var/prism_tmean_extrema_midpoint",
+    "native_name": "Band1",
+    "unit": "Cel",
+    "catalog": "catalog/prism.json"
+  },
+  "prism:tdmean": {
+    "dataset": "prism",
+    "variable": "tdmean",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "Degrees C"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_variable": "amadeus:pvar/prism_tdmean_daily_4km.tdmean",
+    "canonical_variable": "amadeus:var/prism_dew_point_temperature_daily_mean",
+    "native_name": "Band1",
+    "unit": "Cel",
+    "catalog": "catalog/prism.json"
+  },
+  "prism:vpdmin": {
+    "dataset": "prism",
+    "variable": "vpdmin",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "hPa"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_variable": "amadeus:pvar/prism_vpdmin_daily_4km.vpdmin",
+    "canonical_variable": "amadeus:var/prism_vapor_pressure_deficit_daily_minimum",
+    "native_name": "Band1",
+    "unit": "hPa",
+    "catalog": "catalog/prism.json"
+  },
+  "prism:vpdmax": {
+    "dataset": "prism",
+    "variable": "vpdmax",
+    "label_offset_seconds": -43200,
+    "duration_seconds": 86400,
+    "native_format_scope": "daily point outputs only",
+    "authority_status": "inherited review metadata; scientific approval pending",
+    "source_unit_labels": [
+      "hPa"
+    ],
+    "unit_label_authority": "Producer native unit plus provider XML spelling; verified against sampled downloaded metadata during qualification",
+    "product_variable": "amadeus:pvar/prism_vpdmax_daily_4km.vpdmax",
+    "canonical_variable": "amadeus:var/prism_vapor_pressure_deficit_daily_maximum",
+    "native_name": "Band1",
+    "unit": "hPa",
+    "catalog": "catalog/prism.json"
+  }
+}

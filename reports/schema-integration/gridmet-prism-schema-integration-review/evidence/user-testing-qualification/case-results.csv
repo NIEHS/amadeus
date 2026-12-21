@@ -1,0 +1,12 @@
+case,expected,observed,passed
+prepare_gridmet,one-variable request and empty source-index template,prepared; no source rows or accepted data,True
+prepare_prism,one-variable request and empty source-index template,prepared; no source rows or accepted data,True
+saved_both_datasets_output_path_with_spaces,32/14 ordinary rows; 4+4 metric rows each; four detected invalid cases,all expected outcomes passed,True
+native_prism_precipitation,two native observations; two detected invalid cases,all expected outcomes passed; verified cached sources; no provider download,True
+native_gridmet_with_heat,two native observations; two detected invalid cases; four comparison + four percentile results,all expected outcomes passed; verified cached sources; no provider download,True
+missing-config,nonzero exit; failed stage and diagnostic report; no acceptance,configuration check: failure captured,True
+empty-index,nonzero exit; failed stage and diagnostic report; no acceptance,native dataset workflow: failure captured,True
+simulated_missing_jsonlite,nonzero exit; base-R diagnostics survive unavailable JSON writer,dependency failure captured in CSV/text; no JSON receipt fabricated,True
+existing_output_preserved,OUTPUT_EXISTS; existing receipt/log/summary unchanged,OUTPUT_EXISTS; checked files unchanged,True
+compact_diagnostic_archives,"selected reports/logs only; no grids, DB or mutation copies",archive contents verified for saved/native/dependency-failure runs,True
+scientific_contract_unchanged,all 70 shared/daily and 51 heat pins unchanged,all existing pins match,True

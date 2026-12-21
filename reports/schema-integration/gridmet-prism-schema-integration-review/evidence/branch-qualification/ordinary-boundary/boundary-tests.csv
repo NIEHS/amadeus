@@ -1,0 +1,34 @@
+"case","expected","observed","passed"
+"valid","accept","accept",TRUE
+"text_in_numeric_value","","1 error validating json:
+	- /observations/0/value (#/$defs/OrdinaryObservation/properties/value/type): must be number",TRUE
+"missing_numeric_value","","1 error validating json:
+	- /observations/0 (#/$defs/OrdinaryObservation/required): must have required property 'value'",TRUE
+"nonfinite_numeric_value","","1 error validating json:
+	- /observations/0/value (#/$defs/OrdinaryObservation/properties/value/type): must be number",TRUE
+"missing_request_field","","1 error validating json:
+	- /request (#/$defs/OrdinaryDatasetRequest/required): must have required property 'dataset'",TRUE
+"heat_field_in_ordinary_request","","1 error validating json:
+	- /request (#/$defs/OrdinaryDatasetRequest/additionalProperties): must NOT have additional properties",TRUE
+"wrong_unit","catalog_unit_binding","SEMANTIC_RULE:catalog_unit_binding",TRUE
+"wrong_variable_binding","catalog_unit_binding","SEMANTIC_RULE:catalog_unit_binding",TRUE
+"changed_value","ordinary_native_values","SEMANTIC_RULE:ordinary_native_values",TRUE
+"missing_observation","OBSERVATIONS_REQUIRED","OBSERVATIONS_REQUIRED",TRUE
+"duplicated_observation","complete_request_membership","SEMANTIC_RULE:complete_request_membership",TRUE
+"wrong_site","complete_request_membership","SEMANTIC_RULE:complete_request_membership",TRUE
+"wrong_coordinate","location_binding","SEMANTIC_RULE:location_binding",TRUE
+"wrong_date","complete_request_membership","SEMANTIC_RULE:complete_request_membership",TRUE
+"wrong_interval","physical_interval","SEMANTIC_RULE:physical_interval",TRUE
+"dangling_source","source_lineage","SEMANTIC_RULE:source_lineage",TRUE
+"dangling_producer","ordinary_asset_binding","SEMANTIC_RULE:ordinary_asset_binding",TRUE
+"wrong_function","ordinary_asset_binding","SEMANTIC_RULE:ordinary_asset_binding",TRUE
+"missing_input","source_lineage","SEMANTIC_RULE:source_lineage",TRUE
+"missing_process_link","processing_lineage","SEMANTIC_RULE:processing_lineage",TRUE
+"reversed_event","event_intervals","SEMANTIC_RULE:event_intervals",TRUE
+"provenance_cycle","provenance_cycles","SEMANTIC_RULE:provenance_cycles",TRUE
+"contract_drift","PUBLICATION_CONTRACT_BINDING","PUBLICATION_CONTRACT_BINDING",TRUE
+"asset_hash","ASSET_IDENTITY","ASSET_IDENTITY",TRUE
+"unsafe_path","UNSAFE_ARTIFACT_PATH","UNSAFE_ARTIFACT_PATH",TRUE
+"unknown_profile","PROFILE_NOT_IMPLEMENTED","PROFILE_NOT_IMPLEMENTED",TRUE
+"guarded_query","accept","0",TRUE
+"tampered_parquet","reject","1",TRUE

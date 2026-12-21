@@ -1,0 +1,21 @@
+{
+  "technical_checks_passed": true,
+  "started_utc": "2026-12-16T16:10:11.859290Z",
+  "finished_utc": "2026-12-16T16:10:58.015335Z",
+  "implementation_sha256": "aaf288b3383cfb3ddde5b4b78994988ace6cb8a9c3cfd56f5d7f5350ab6b02fc",
+  "input_instance_sha256": "728d70816cb2f7937a78ed93e15b99ed487800ccda58f02e3adb6e29515696b3",
+  "scope": "Native post-calculation JSON/SQL, Parquet and database operation",
+  "json_schema": true,
+  "named_sql_rules": 37,
+  "native_sql_mutations": 0,
+  "full_column_parquet_readback": true,
+  "persistent_reopen": true,
+  "results": 4,
+  "reference_members": 42,
+  "sql_engine": "DuckDB",
+  "database_sha256": "e27c91bc2725e6ee84e528ecb0bc513ded5c5d3d5b7ff865dfb5de02b47d5b08",
+  "scientific_approved": false,
+  "production_approved": false,
+  "parent_runtime_bundle_complete": true,
+  "parent_original_publication_complete": true
+}

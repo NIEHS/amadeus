@@ -1,0 +1,229 @@
+---
+title: Shared schema, two datasets
+subtitle: gridMET first · PRISM reuse · optional heat exposure · 15-slide briefing
+author: Technical review · 15 December 2026
+format:
+  revealjs:
+    output-file: amadeus-schema-integration-brief-15.html
+    theme: default
+    css:
+    - assets/editorial.css
+    - assets/heat-metrics.css
+    - assets/producer-integration.css
+    - assets/brief.css
+    width: 1600
+    height: 900
+    margin: 0.055
+    center: false
+    slide-level: 2
+    slide-number: c/t
+    controls: true
+    transition: none
+    background-transition: none
+    progress: true
+    hash: true
+    embed-resources: true
+    code-overflow: wrap
+    highlight-style: github
+    include-after-body: assets/navigation.html
+    title-slide-attributes:
+      data-notes: Explain general gridMET integration first, then PRISM reuse. Both
+        producer catalogs are pinned. Ordinary outputs stand alone; heat exposure
+        is an optional direct extension. The daily point scope is tested; other products
+        and human approval remain pending. Slides display evidence and do not execute
+        scientific code.
+execute:
+  enabled: false
+---
+
+## General dataset integration; metrics as an extension {data-chapter="Overview"}
+
+<div class="eyebrow">BACKGROUND AND OBJECTIVE</div><div class="hero compact">Make ordinary outputs<br><em>traceable and checkable.</em></div><div class="cards"><div class="card"><span class="label">GENERAL DATA</span><h3>Useful without heat metrics</h3><p>Metadata, request, native values, actual history and accepted storage.</p></div><div class="card"><span class="label">SHARED FRAMEWORK</span><h3>Establish gridMET; reuse for PRISM</h3><p>One ordinary model and boundary, with explicit dataset-specific source handling.</p></div><div class="card"><span class="label">OPTIONAL EXTENSION</span><h3>Derive heat exposure measures</h3><p>Consume accepted temperature observations and validated references.</p></div></div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · README.md · dataset-workflow/README.md</span></div>
+
+::: {.notes}
+Start with ordinary data, including precipitation and wind. Heat metrics are an additional demonstration. The integration is external to the Amadeus package and preserves native scientific function implementations. Sources under prototypes/general-dataset-producer-integration/: README.md, dataset-workflow/README.md.
+:::
+
+## What changed since the temperature-only review? {data-chapter="Updates" .four-cards}
+
+<div class="cards"><div class="card"><span class="label">PRODUCER INPUTS</span><h3>PRISM now uses its real catalog</h3><p>39 producer bindings replace the local one-variable proposal as active input.</p></div><div class="card"><span class="label">GENERAL WORKFLOW</span><h3>Ordinary data stand alone</h3><p>All 16 gridMET daily fields and seven PRISM daily fields pass the shared path.</p></div><div class="card"><span class="label">DIRECT CONNECTION</span><h3>Heat consumes accepted targets</h3><p>Reference history is retained; final derivations repeat no native extraction.</p></div><div class="card"><span class="label">STRONGER SOURCE CHECKS</span><h3>Band1 is not enough</h3><p>Filename, XML element/unit/date and acquisition evidence must agree.</p></div></div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · reports/IMPLEMENTATION-REVIEW.md</span></div>
+
+::: {.notes}
+The previous slides focused on daily Tmax and a proposed producer route. The current implementation imports both producer catalogs, qualifies ordinary outputs, and connects metrics directly to accepted observations. The producer generation workflow itself was not rerun. Sources under prototypes/general-dataset-producer-integration/: reports/IMPLEMENTATION-REVIEW.md.
+:::
+
+## One connected workflow, four checkpoints {data-chapter="Architecture" .flow}
+
+<div class="pipeline"><div><span>01</span><h3>Build + pin</h3><p>Producer catalog → shared contracts + profiles.</p></div><div><span>02</span><h3>Execute + record</h3><p>Request/source checks → ordinary native outputs.</p></div><div><span>03</span><h3>Accept + extend</h3><p>Ordinary boundary → optional heat derivation.</p></div><div><span>04</span><h3>Verify + query</h3><p>Guard accepted artifacts → values and lineage.</p></div></div><div class="provenance-band"><strong>PROVENANCE</strong> Record actual operations; preserve history when accepted observations are reused.</div><div class="takeaway">Demonstrate gridMET first. Repeat the same checkpoints for PRISM; add metrics only when requested.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · ordinary/workflow.mmd · dataset-workflow/README.md</span></div>
+
+::: {.notes}
+Build-time definitions cannot validate future source cells. Request and source checks occur when inputs exist. Ordinary and derived publications have post-calculation acceptance boundaries. Saved queries verify publication integrity before use. Sources under prototypes/general-dataset-producer-integration/: ordinary/workflow.mmd, dataset-workflow/README.md.
+:::
+
+## Generated contracts and pinned identities {data-chapter="01 Build"}
+
+
+:::: {.two-col}
+
+::: {}
+
+
+```bash
+python3 dataset-workflow/tools/import_catalogs.py   --sources dataset-workflow/catalog-build-inputs/sources.json   --policy dataset-workflow/catalog-build-inputs/execution-policy.json   --output /new/catalog-build
+python3 tools/build_runtime.py
+python3 dataset-workflow/tools/build.py --catalog-build /new/catalog-build
+```
+
+
+:::
+
+::: {}
+
+<table><thead><tr><th>Artifact</th><th>Purpose</th></tr></thead><tbody><tr><td>2 ordinary schemas</td><td>General request + publication.</td></tr><tr><td>3 heat schemas</td><td>Two dataset requests + shared publication.</td></tr><tr><td>70-input combined manifest</td><td>Pins runtime, metadata, models and build inputs.</td></tr><tr><td>Producer companion schema</td><td>Supplied input; validates producer catalog structure.</td></tr></tbody></table>
+
+:::
+
+::::
+<div class="takeaway">Python/LinkML are build tools. The R replay uses the generated artifacts; it does not call Python or AI.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · dataset-workflow/tools/build.py · tools/build_runtime.py · dataset-workflow/runtime-contract.json</span></div>
+
+::: {.notes}
+These are maintainer commands; a tool-library option is available when selecting an existing developer installation. Do not rebuild simply to suppress a drift error. Semantic SQL is authored and tested separately, not all generated from YAML. Sources under prototypes/general-dataset-producer-integration/: dataset-workflow/tools/build.py, tools/build_runtime.py, dataset-workflow/runtime-contract.json.
+:::
+
+## Follow one precipitation observation {data-chapter="02 Execute"}
+
+
+:::: {.two-col}
+
+::: {}
+
+
+```json
+{
+  "dataset": "gridmet",
+  "variable": "pr",
+  "site_id": "raleigh",
+  "date": "2025-02-05",
+  "unit": "mm",
+  "value": 0,
+  "product_variable": "amadeus:pvar/gridmet.pr",
+  "source_asset": "asset:25",
+  "producer_event": "calculate:pr-2025-02-05"
+}
+```
+
+
+:::
+
+::: {}
+
+<table><thead><tr><th>Connection</th><th>Meaning</th></tr></thead><tbody><tr><td>Request</td><td>This variable/site/date was requested.</td></tr><tr><td>Catalog</td><td>Product-variable and unit match the bound metadata.</td></tr><tr><td>Source asset</td><td>Recorded source bytes.</td></tr><tr><td>Producer event</td><td>Actual native calculation.</td></tr><tr><td>Physical interval</td><td>Retained separately from the date label.</td></tr></tbody></table>
+
+:::
+
+::::
+<div class="takeaway">This ordinary schema instance is useful without any temperature metric.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · gridMET ordinary/schema-instance.json</span></div>
+
+::: {.notes}
+Use this non-temperature example to make the purpose clear. Trace the source_asset and producer_event identifiers in the instance. Those relationships are checked; a number with a column label alone is not the deliverable. Sources under prototypes/general-dataset-producer-integration/: reports/final-gridmet-workflow/ordinary/schema-instance.json.
+:::
+
+## What PRISM reuses—and what it supplies {data-chapter="PRISM reuse" .compact}
+
+<table><thead><tr><th>Layer</th><th>Reused framework</th><th>PRISM-specific input</th></tr></thead><tbody><tr><td>Build</td><td>Same importer, shared model and contract generation</td><td>Producer product/variable identifiers and metadata.</td></tr><tr><td>Ordinary data</td><td>Same instance structure and 20-rule boundary</td><td>Native PRISM calls, XML/filename/receipt interpretation.</td></tr><tr><td>Heat exposure</td><td>Same definitions, SQL and 37-rule boundary</td><td>Tmax binding, Cel → K and compatible references.</td></tr><tr><td>Storage/query</td><td>Same Parquet readback, reopen, manifests and guards</td><td>Actual PRISM observations and events.</td></tr></tbody></table><div class="takeaway">PRISM reuses the metric SQL and storage rules; source-specific facts remain explicit.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · docs/PRISM-REUSE-FROM-GRIDMET.md · dataset-workflow/contracts/rules.json · contracts/rules.json</span></div>
+
+::: {.notes}
+This is the central reuse message. Dataset adapters are needed because formats and scientific support differ. Shared structures and rules are retained; source-specific facts are not hardcoded into a second validation framework. Sources under prototypes/general-dataset-producer-integration/: docs/PRISM-REUSE-FROM-GRIDMET.md, dataset-workflow/contracts/rules.json, contracts/rules.json.
+:::
+
+## Producer PRISM: seven daily variables qualified {data-chapter="PRISM reuse" .compact}
+
+<table><thead><tr><th>Variable</th><th>Native unit</th><th>Meaning retained</th></tr></thead><tbody><tr><td>ppt</td><td>mm</td><td>precipitation daily amount</td></tr><tr><td>tmin</td><td>Cel</td><td>air temperature daily minimum</td></tr><tr><td>tmax</td><td>Cel</td><td>air temperature daily maximum</td></tr><tr><td>tmean</td><td>Cel</td><td>prism tmean extrema midpoint</td></tr><tr><td>tdmean</td><td>Cel</td><td>prism dew point temperature daily mean</td></tr><tr><td>vpdmin</td><td>hPa</td><td>prism vapor pressure deficit daily minimum</td></tr><tr><td>vpdmax</td><td>hPa</td><td>prism vapor pressure deficit daily maximum</td></tr></tbody></table><div class="caution">39 total PRISM bindings include monthly/annual/normals products. Those additional routes are not qualified by the seven daily cases.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · catalog/prism.json · reports/coverage.csv</span></div>
+
+::: {.notes}
+These are actual producer daily bindings. Native variable names are all Band1. tmean is the producer’s extrema-midpoint concept, not silently a true within-day mean. VPD units remain hPa; no implicit conversion to gridMET kPa is applied. Sources under prototypes/general-dataset-producer-integration/: catalog/prism.json, reports/coverage.csv.
+:::
+
+## 02 · Check actual inputs before trusting outputs {data-chapter="02 Execute" .compact}
+
+<table><thead><tr><th>Check</th><th>Against what?</th></tr></thead><tbody><tr><td>Request and locations</td><td>Generated request contract; supported profiles; unique valid site coordinates.</td></tr><tr><td>Source selection and identity</td><td>Exactly selected variable/date files and recorded SHA256.</td></tr><tr><td>Variable, unit, date and support</td><td>Source metadata and the bound catalog/profile.</td></tr><tr><td>Point values</td><td>Independent source-cell reads versus ordinary calculated output.</td></tr><tr><td>PRISM element identity</td><td>Provider filename, XML element/date/unit and supplied acquisition receipt.</td></tr></tbody></table><div class="takeaway">Stable definitions belong at build time. Actual files and requests must be checked when they exist.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · dataset-workflow/R/run.R · source-binding-tests-final/source-binding-tests.csv</span></div>
+
+::: {.notes}
+Ordinary operational checks remain. The runner adds explicit source/context checks and records evidence. It does not modify native scientific functions. Rejecting a bad source at this stage prevents meaningless records reaching the storage boundary. Sources under prototypes/general-dataset-producer-integration/: dataset-workflow/R/run.R, reports/source-binding-tests-final/source-binding-tests.csv.
+:::
+
+## Parquet has a role; it is not the whole validator {data-chapter="03 Enforce"}
+
+<div class="cards"><div class="card"><span class="label">PHYSICAL</span><h3>Typed persistent representation</h3><p>Store numeric values, identifiers, timestamps and linked metadata tables.</p></div><div class="card"><span class="label">READBACK</span><h3>Check the saved handoff</h3><p>Compare tables and Parquet in both directions; reload; reopen the database.</p></div><div class="card"><span class="label">SEMANTIC</span><h3>Schema + SQL + source checks</h3><p>Units, reference membership, lineage and request meaning require explicit rules.</p></div></div><div class="takeaway">Provenance is linked through JSON/relational/Parquet records and manifests—not a custom-footer semantic validator.</div><div class="caution">Staged files can exist before semantic checks finish. Only successful completion creates acceptance.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · dataset-workflow/R/storage.R · R/storage_boundary.R · reports/IMPLEMENTATION-REVIEW.md</span></div>
+
+::: {.notes}
+Parquet typing prevents some representation errors, not all scientific mistakes. This implementation uses DuckDB for Parquet operations and boundary SQL; it does not require Arrow or nanoparquet as additional runtime packages. Sources under prototypes/general-dataset-producer-integration/: dataset-workflow/R/storage.R, R/storage_boundary.R, reports/IMPLEMENTATION-REVIEW.md.
+:::
+
+## Three heat exposure metrics; one shared SQL layer {data-chapter="Heat extension" .compact}
+
+<table><thead><tr><th>Metric</th><th>Calculation</th><th>SQL implementation</th></tr></thead><tbody><tr><td>Selected-year difference</td><td>Target − same-date selected-year value</td><td>target-minus-single-year.sql</td></tr><tr><td>Selected-period historical anomaly</td><td>Target − mean of same-date values in selected years</td><td>target-minus-reference.sql</td></tr><tr><td>Percentile exceedance</td><td>Target ≥ P90 / P95 of the reference distribution</td><td>percentile-threshold.sql</td></tr></tbody></table><div class="takeaway">Schema defines the meaning and required evidence. DuckDB SQL performs the arithmetic; the boundary verifies it.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · R/metrics.R · contracts/target-minus-reference.sql · contracts/percentile-threshold.sql</span></div>
+
+::: {.notes}
+These measures answer different questions. They are ambient-temperature reference measures, not complete personal exposure or clinical-risk estimates. Scientific thresholds, reference and missingness policies remain pending approval. Sources under prototypes/general-dataset-producer-integration/: R/metrics.R, contracts/target-minus-reference.sql, contracts/percentile-threshold.sql.
+:::
+
+## Optional heat extension: consume accepted observations {data-chapter="Heat extension"}
+
+<div class="metric-chain"><div>Accepted ordinary<br>temperature target</div><b>→</b><div>Guarded import<br>+ exact references</div><b>→</b><div>Shared SQL<br>derivations</div><b>→</b><div>37-rule boundary<br>+ accepted queries</div></div><div class="cards"><div class="card"><span class="label">DIRECT TARGET</span><h3>Parent acceptance hash is retained</h3><p>The target comes from this workflow’s accepted ordinary publication.</p></div><div class="card"><span class="label">REFERENCE REUSE</span><h3>Original history stays intact</h3><p>Imports do not claim new downloads or native calculations.</p></div></div><div class="takeaway">The final heat stages repeat no native target or reference extraction.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · R/import_observations.R · gridMET heat/import-ordinary_target.json · PRISM heat/configuration.json</span></div>
+
+::: {.notes}
+This is now a direct observation-to-derivation connection, not only a post-hoc comparison of separate outputs. Import receipts and parent identities show what was consumed. The initial PRISM producer reference publication was regenerated natively before being reused. Sources under prototypes/general-dataset-producer-integration/: R/import_observations.R, reports/final-gridmet-workflow/heat/run-20261215T181926Z-file6ec42702ff7/science/import-ordinary_target.json, reports/final-prism-workflow/heat/run-20261215T181817Z-file6ec73744432/inputs/configuration.json.
+:::
+
+## Current evidence: ordinary data and optional heat {data-chapter="Evidence" .compact}
+
+<table><thead><tr><th>Layer</th><th>Recorded evidence</th></tr></thead><tbody><tr><td>Native daily case</td><td>gridMET: 16 variables / 32 records; PRISM: 7 / 14. Two sites, 5 February 2025.</td></tr><tr><td>Producer build</td><td>87 catalog bindings; 12 targeted build tests.</td></tr><tr><td>Ordinary / source checks</td><td>28 ordinary boundary/query outcomes and 6 PRISM source mismatch cases.</td></tr><tr><td>Each heat publication</td><td>37 positive rules + 37 mutations; context, quantile, tie and integrity checks.</td></tr></tbody></table><div class="caution">Bounded technical evidence. The other 64 bindings and independent user testing remain unqualified.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · reports/end-to-end-summary.csv · reports/VERIFICATION.json</span></div>
+
+::: {.notes}
+The same general framework accepts non-temperature and temperature outputs. The table separates catalog coverage, native execution and metric qualification. Do not describe these counts as all-product coverage or human scientific approval. Sources under prototypes/general-dataset-producer-integration/: reports/end-to-end-summary.csv, reports/VERIFICATION.json.
+:::
+
+## Qualified daily scope is not every catalog product {data-chapter="Decisions"}
+
+<div class="cards"><div class="card"><span class="label">DEMONSTRATED</span><h3>23 daily variables + heat extension</h3><p>Two sites, one target date; source identity, records, acceptance and queries.</p></div><div class="card"><span class="label">NOT YET QUALIFIED</span><h3>64 additional bindings</h3><p>Drought/categories, monthly/annual/normals and broader geometry/calendar cases.</p></div><div class="card"><span class="label">ADOPTION WORK</span><h3>Independent and operational qualification</h3><p>Independent testing, scientific approval, scale, other engines, recovery and governance.</p></div></div><div class="caution">Point parity and recorded CRS do not prove full grid-definition conformance. Finite-only missingness is a bounded policy.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · reports/coverage.csv · reports/IMPLEMENTATION-REVIEW.md</span></div>
+
+::: {.notes}
+Use the precise statement that both datasets are onboarded for tested daily point workflows. Avoid saying every product is fully onboarded. Producer metadata questions, including VPD aggregation labels and precise daily semantics, remain for review. Sources under prototypes/general-dataset-producer-integration/: reports/coverage.csv, reports/IMPLEMENTATION-REVIEW.md.
+:::
+
+## Present gridMET first; then demonstrate PRISM reuse {data-chapter="Demo and next steps"}
+
+<div class="cards"><div class="card"><span class="label">1 · GRIDMET</span><h3>Follow a precipitation record</h3><p>Catalog → build → request → native output → accepted storage → query.</p></div><div class="card"><span class="label">2 · EXTEND + REUSE</span><h3>Show direct heat derivation, then PRISM</h3><p>Same contracts and rules; seven PRISM variables with explicit source differences.</p></div><div class="card"><span class="label">3 · REVIEW</span><h3>Rejections, scope and independent user testing</h3><p>Use actual files and receipts; document interventions and remaining approvals.</p></div></div><div class="takeaway">Use the numbered demo-file index. The slides orient the discussion; records and executable queries substantiate it.</div>
+
+<div class="evidence"><span>RECORDED IMPLEMENTATION / EVIDENCE · reports/DEMO-FILES-IN-ORDER.csv · docs/DEMO-INDEX.md · USER-TESTING.md</span></div>
+
+::: {.notes}
+The recommended next action is a reviewed release bundle and an independent user testing with authorized sources. Prefer a small ordinary case first, then the heat extension when complete references are provisioned. Do not imply that the local candidate has already been pushed. Sources under prototypes/general-dataset-producer-integration/: reports/DEMO-FILES-IN-ORDER.csv, docs/DEMO-INDEX.md, USER-TESTING.md.
+:::

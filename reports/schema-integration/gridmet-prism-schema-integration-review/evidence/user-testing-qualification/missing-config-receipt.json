@@ -1,0 +1,30 @@
+{
+  "completed": false,
+  "mode": "workflow",
+  "tester_id": "maintainer-self-test",
+  "started_utc": "2026-12-16T20:22:11Z",
+  "finished_utc": "2026-12-16T20:22:18Z",
+  "failed_stage": "configuration check",
+  "error": "path[1]=\"/tmp/nonexistent-user-test-config.json\": No such file or directory",
+  "scope": "Native ordinary workflow and optional heat derivation using the declared input configuration",
+  "command_arguments": [
+    "workflow",
+    "/tmp/nonexistent-user-test-config.json",
+    "/tmp/amadeus-user-testing-qa-missing-config-20261216",
+    "maintainer-self-test"
+  ],
+  "working_directory": "/ddn/gs1/home/gemechunb/amadeus_schema",
+  "repository": {
+    "commit": "5914923820f89a1a70b30aef3775e5c779c94436",
+    "package_tracked_in_commit": false,
+    "working_tree_changes": [
+      "?? reports/schema-integration/gridmet-prism-schema-integration-review/"
+    ]
+  },
+  "independent_user_testing_established_automatically": false,
+  "scientific_approved": false,
+  "production_approved": false,
+  "runtime_contract_sha256": "cb36d9b790a875b8ba034283ea90a94a785ebc107d8d83862521a0b773fd675f",
+  "packet_manifest_sha256": "af96843f2df018d0b48a4de25b7803aabeb112a1972975bef146a828cdbb55e8",
+  "testing_helper_sha256": "7d50c157bd8f5e4cdb7e62ddb50ea7f4d124cb32a64b6b1525f55901d43649d9"
+}

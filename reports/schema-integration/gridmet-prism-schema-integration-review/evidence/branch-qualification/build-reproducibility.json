@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "scope": "Fresh consumer catalog import and LinkML ordinary schema generation in a relocated maintainer workspace. Producer generation and heat schema generation were not repeated.",
+  "identical_outputs": [
+    {
+      "file": "ordinary/profiles.json",
+      "identical": true,
+      "sha256": "1ef08f53167030857c956b0d52ce962eadaaa53e5fd5593b688ffd8cf4891d1d"
+    },
+    {
+      "file": "ordinary/contracts/request.schema.json",
+      "identical": true,
+      "sha256": "e1d045b6b9dc94e2b10fc30cb673ba5245bff6f6ba4a3a00afbeb350e08da878"
+    },
+    {
+      "file": "ordinary/contracts/publication.schema.json",
+      "identical": true,
+      "sha256": "fd9e83bf1086e8b80750f15640ba967f871870989cffb2b379ab591b268eaf90"
+    },
+    {
+      "file": "ordinary/catalog-build/field-mapping.csv",
+      "identical": true,
+      "sha256": "0ff755cc8874aba4f1e354ba60a74bb78edd84d5e9c64340dd28fe989abe2604"
+    },
+    {
+      "file": "ordinary/catalog-build/binding-inventory.csv",
+      "identical": true,
+      "sha256": "ab34f7050389dff3f1e578fcc1d47330350e7e99b3e44d4f7e41fbf86c480737"
+    }
+  ],
+  "intake_receipt_paths_change_with_workspace": true,
+  "new_build_contract_requalified_as_release": false,
+  "note": "A fresh intake receipt records its new source configuration paths, so its newly generated pin registry intentionally differs. The reviewed runtime/artifacts retain the original tested registry."
+}

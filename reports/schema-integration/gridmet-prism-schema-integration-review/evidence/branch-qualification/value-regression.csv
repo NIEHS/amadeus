@@ -1,0 +1,7 @@
+dataset,comparison,rows,maximum_absolute_difference,tolerance,passed,previous_package,target_branch_package
+gridmet,ordinary-values.csv,32,0.0,1e-07,True,2.0.4,2.1.2
+gridmet,query-original-comparisons.csv,4,0.0,1e-07,True,2.0.4,2.1.2
+gridmet,query-results.csv,4,0.0,1e-07,True,2.0.4,2.1.2
+prism,ordinary-values.csv,14,0.0,1e-07,True,2.0.4,2.1.2
+prism,query-original-comparisons.csv,4,0.0,1e-07,True,2.0.4,2.1.2
+prism,query-results.csv,4,0.0,1e-07,True,2.0.4,2.1.2

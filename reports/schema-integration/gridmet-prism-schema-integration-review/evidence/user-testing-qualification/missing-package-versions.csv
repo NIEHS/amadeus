@@ -1,0 +1,5 @@
+"package","available","version","path"
+"jsonlite",FALSE,NA,NA
+"digest",TRUE,"0.6.33","/ddn/gs1/biotools/R/lib64/R/library/digest"
+"DBI",TRUE,"1.3.0","/ddn/gs1/home/gemechunb/R/x86_64-pc-linux-gnu-library/4.3/DBI"
+"duckdb",TRUE,"1.1.3","/ddn/gs1/biotools/R/lib64/R/library/duckdb"

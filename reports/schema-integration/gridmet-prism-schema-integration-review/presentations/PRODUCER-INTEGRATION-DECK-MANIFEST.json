@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-15",
+  "slides": {
+    "comprehensive": 43,
+    "brief": 15
+  },
+  "source_root": "prototypes/general-dataset-producer-integration",
+  "producer_commit": "4885102cb86a56990a6b1f42446513dfc0d6f202",
+  "runtime_contract_sha256": "fb16a5f65730fcbd232a8a4b9c313f744ecc4e39fcd603fd431049e98ed76333",
+  "source_files": 72,
+  "scientific_code_executed": false,
+  "provider_downloads": false,
+  "scientific_approved": false,
+  "production_approved": false,
+  "terminology_revision": {
+    "date": "2026-12-16",
+    "guide": "../USER-TESTING.md",
+    "scientific_content_changed": false
+  },
+  "layout_revision": {
+    "date": "2026-12-16",
+    "catalog_sources": "integration/catalog-source/",
+    "daily_workflow": "integration/dataset-workflow/",
+    "scientific_content_changed": false
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amadeus schema integration: two workflow options</title>
+<style>
+:root{--ink:#173443;--muted:#506675;--teal:#007f85;--line:#d7e3e7;--pale:#f3f7f8;--green:#17634d;--amber:#8b5300}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:1320px;margin:auto;padding:34px 28px 48px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}h1{font-size:34px;line-height:1.15;max-width:1000px;margin:12px 0}h2{font-size:24px;line-height:1.2;margin:12px 0 8px}h3{font-size:17px;line-height:1.3;margin:0 0 8px}p{margin:8px 0}.intro{max-width:1050px;color:var(--muted)}.options{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.panel-head{padding:22px 24px;border-bottom:1px solid var(--line);min-height:206px}.badge{display:inline-block;border-radius:5px;padding:4px 9px;font-size:12px;font-weight:800;letter-spacing:.04em}.implemented{background:#e6f3ed;color:var(--green)}.proposed{background:#fff0d9;color:var(--amber)}.sub{color:var(--muted);font-size:14px}.flow{padding:20px 22px}.node{border:1px solid var(--line);border-left:5px solid var(--teal);padding:16px 17px;background:#fff;border-radius:7px}.node.build{background:#eff7fb;border-left-color:#3d7795}.node.proposal{border-left-color:#b87a24}.phase{font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--muted);margin-bottom:5px}.node ul{padding-left:19px;margin:8px 0 0}.node li{margin:4px 0}.arrow{text-align:center;color:var(--teal);font-size:24px;line-height:1;padding:8px 0}.arrow small{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:5px}.input{background:#f7f9fa;padding:9px 11px;margin:8px 0 11px;border-radius:5px;font-size:14px}.heat{margin-top:12px;background:#edf6f3;padding:10px 12px;font-size:14px;border-radius:5px}.foot{border-top:1px solid var(--line);padding:16px 24px;font-size:13px;color:var(--muted)}code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.notes{background:white;border:1px solid var(--line);border-radius:9px;padding:20px 24px;margin-top:24px}.notes h2{font-size:21px;margin-top:0}.notes ul{margin-bottom:0;padding-left:21px}.notes li{margin:7px 0}a{color:#006d77}nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px;font-size:14px}.bottom{font-size:12px;color:var(--muted);margin-top:24px}
+@media(max-width:850px){main{padding:22px 16px}.options{grid-template-columns:1fr}.panel-head{min-height:0}h1{font-size:28px}}
+@media print{body{background:white}main{max-width:none;padding:8px}.options{gap:14px}.panel-head{min-height:0}.panel,.node{break-inside:avoid}.notes{break-inside:avoid}nav{display:none}h1{font-size:28px}.flow{padding:12px}.node{padding:10px 12px}body{font-size:12px}.sub,.input,.heat{font-size:11px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Amadeus / schema integration</div>
+<h1>One contract foundation, two workflow options</h1>
+<p class="intro">The external runner is implemented for scoped user testing. An installed Amadeus workflow is proposed. Both are intended to use the same model/catalog authority and acceptance requirements; the package route needs a shared callable refactor and its own qualification.</p>
+<div class="options">
+<section class="panel" aria-labelledby="external-title">
+<header class="panel-head"><span class="badge implemented">IMPLEMENTED · BOUNDED TECHNICAL EVIDENCE</span><h2 id="external-title">1. External workflow runner</h2><p class="sub">User invokes repository scripts. Existing Amadeus scientific functions are called by the coordinator.</p><code>integration/dataset-workflow/R/run_workflow.R</code></header>
+<div class="flow">
+<div class="node build"><div class="phase">Checkpoint 1 · Build time</div><h3>Build/pin the contract</h3><p>Shared YAML model + pinned catalogs + explicit policies.</p><p>Generate schemas/profiles; retain reviewed SQL and artifact identities.</p></div>
+<div class="arrow">↓<small>Pinned contract read at checkpoints 2 and 3<br>Metadata bindings, schemas, rules and versions</small></div>
+<div class="node"><div class="phase">Checkpoint 2 · Execution</div><h3>Bind inputs and run Amadeus</h3><div class="input"><strong>User supplies:</strong> request JSON, sites, source index and accessible source files. Acquisition is an explicit preparation step.</div><p>Check request/source identity and meaning. Run native <strong>process → calculate</strong>.</p><p>Observe successful calls and asset links; preserve declared cache/reuse history.</p></div>
+<div class="arrow">↓<small>Actual results + recorded context → schema instance</small></div>
+<div class="node"><div class="phase">Checkpoint 3 · After calculation</div><h3>Apply the shared storage boundary</h3><p>JSON Schema + <strong>20 semantic SQL rules</strong> in staging DuckDB.</p><p>Typed Parquet write/readback → persisted database verification → manifest and technical acceptance.</p><div class="heat"><strong>Optional heat branch:</strong> accepted Tmax + compatible references → shared metric SQL → heat instance, 37-rule checks and separate acceptance.</div></div>
+<div class="arrow">↓<small>Accepted publication and linked receipts</small></div>
+<div class="node"><div class="phase">Checkpoint 4 · Query</div><h3>Verify publication and inspect evidence</h3><p>Guard required owned files and database identity before querying values and lineage.</p><p>The user-testing helper adds dependency checks, invalid-copy demonstrations and diagnostic reports.</p></div>
+</div>
+<footer class="foot">Current evidence: daily point workflows for 16 gridMET and seven PRISM variables; optional heat. Failed publications receive no technical acceptance. Ordinary and heat child acceptance is separate.</footer>
+</section>
+<section class="panel" aria-labelledby="integrated-title">
+<header class="panel-head"><span class="badge proposed">PROPOSED · NOT IMPLEMENTED OR QUALIFIED HERE</span><h2 id="integrated-title">2. Workflow within Amadeus</h2><p class="sub">User selects an opt-in package workflow. Public entry point and return/receipt interface require agreement.</p><code>Proposed package R/ modules + inst/schema/ resources</code></header>
+<div class="flow">
+<div class="node build"><div class="phase">Checkpoint 1 · Build and installation</div><h3>Install the pinned contract</h3><p>Same source/model authority and explicit policies.</p><p>Ship compiled catalogs, profiles, schemas, SQL and manifest as installed resources.</p></div>
+<div class="arrow">↓<small>Pinned contract read at checkpoints 2 and 3<br>No runtime LinkML/Python build</small></div>
+<div class="node proposal"><div class="phase">Checkpoint 2 · Proposed execution</div><h3>Create context and run native functions</h3><div class="input"><strong>User supplies:</strong> familiar scientific selections, integration option and output location. Package constructs request/source context.</div><p>Acquire/register → process → calculate.</p><p>Record actual operations and bindings throughout execution, including failure and reuse scope.</p></div>
+<div class="arrow">↓<small>Actual results + observed context → schema instance</small></div>
+<div class="node proposal"><div class="phase">Checkpoint 3 · Proposed automatic invocation</div><h3>Reuse one callable storage boundary</h3><p>Apply the shared schema and semantic rules automatically after completed calculation.</p><p>Staging SQL → Parquet readback → persisted database checks → explicit acceptance/failure.</p><div class="heat"><strong>Optional heat branch:</strong> reuse the same metric definitions, SQL and heat acceptance implementation. Requires package-route parity tests.</div></div>
+<div class="arrow">↓<small>Accepted publication and agreed result/receipt interface</small></div>
+<div class="node proposal"><div class="phase">Checkpoint 4 · Proposed user access</div><h3>Expose guarded results and evidence</h3><p>Provide inspectable instance, validation results, Parquet/database artifacts and receipts.</p><p>Qualify equivalent value/lineage queries through the package interface.</p></div>
+</div>
+<footer class="foot">Requires refactoring, installed resource lookup, explicit context, API/help/dependency decisions and package tests. Existing independent Amadeus calls do not automatically activate this proposed feature.</footer>
+</section>
+</div>
+<section class="notes"><h2>What the arrows and evidence mean</h2><ul>
+<li><strong>Build → execution:</strong> prepared requirements and identities are consumed by validators. Future observations have not already been validated.</li>
+<li><strong>Instance:</strong> actual request, observations, events and assets linked to a contract. SQL stays in the contract and executes against tables; it is not inserted into the instance.</li>
+<li><strong>Acceptance:</strong> the implemented technical checks passed for a named publication. It does not grant scientific or production approval.</li>
+<li><strong>Comparison gate:</strong> identical inputs must produce equivalent scientific results, bindings, lineage meaning, rejection behavior and storage/query evidence in both routes.</li>
+<li><strong>Current limits:</strong> 64 other catalog bindings remain metadata-only. Independent user, scientific, producer and production approvals remain pending. DuckDB is the qualified storage/query engine in this evidence.</li>
+<li><strong>AI:</strong> development/review/documentation assistance only; no AI service participates in runtime acceptance.</li>
+</ul></section>
+<nav aria-label="Supporting documents"><a href="WORKFLOW-OPTIONS.md">Comparison and decision gates</a><a href="USER-TESTING.md">User Testing Guide</a><a href="AMADEUS-WORKFLOW-INTEGRATION.md">Package implementation guide</a><a href="workflow-external.mmd">External Mermaid source</a><a href="workflow-amadeus-proposed.mmd">Proposed Mermaid source</a></nav>
+<p class="bottom">Workflow documentation · 21 December 2026 · Scientific implementation unchanged · The proposed route is a design, not an available API.</p>
+</main></body></html>

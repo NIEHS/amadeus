@@ -1,0 +1,19 @@
+flowchart TB
+    A["Authoring/build: same catalog/model authority and explicit policies"]
+    A --> B["CP1 · Proposed installed contract: catalogs + profiles + generated schemas + reviewed SQL + manifest in inst/schema/"]
+    U["User: familiar dataset/variable/site/date inputs + explicit integration selection + output location"]
+    U --> C["Proposed package entry point: construct request and scoped per-run context"]
+    B -. "Pinned contract: metadata bindings, schemas, rules and versions" .-> C
+    C --> N["CP2 · Acquire or register sources → process → calculate using existing scientific functions"]
+    E["Record actual stage success/failure and input/output bindings throughout execution; declare cache/reuse scope"] -.-> N
+    N --> I["Construct actual instance from completed results and observed context"]
+    I --> V["CP3 · Invoke the shared callable boundary: schema + staging SQL + Parquet readback + persisted DB checks"]
+    B -. "Same contract requirements" .-> V
+    V --> R["Manifest + technical acceptance; explicit failure and partial-publication behavior"]
+    R --> Q["CP4 · Guarded queries + agreed user-facing results/receipt interface"]
+    R --> H["Optional shared heat derivation and acceptance"]
+    HR["Optional user-selected heat metrics and reference inputs/policy"] --> H
+    H --> Q
+    V -->|"Failure"| F["No acceptance for failed publication; scoped diagnostics and original error behavior"]
+    X["PROPOSED · Requires refactoring, installed resources, public API/help and package qualification"] -.-> C
+    S["Existing independent Amadeus calls remain outside this feature unless explicitly integrated and qualified"] -.-> X
