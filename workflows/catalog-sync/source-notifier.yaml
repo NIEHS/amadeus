@@ -1,0 +1,67 @@
+name: Notify Amadeus of catalog artifact changes
+
+on:
+  workflow_run:
+    workflows: [Validate published catalogs]
+    branches: [validated_global_dataset_catalogs]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       (github.event.workflow_run.event == 'push' ||
+        github.event.workflow_run.event == 'workflow_dispatch'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Request catalog synchronization in Amadeus
+        env:
+          AMADEUS_CATALOG_DISPATCH_TOKEN: ${{ secrets.AMADEUS_CATALOG_DISPATCH_TOKEN }}
+          PUBLICATION_BRANCH: validated_global_dataset_catalogs
+        run: |
+          python - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          branch = os.environ['PUBLICATION_BRANCH']
+          source_sha = os.environ['GITHUB_SHA']
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_run':
+              event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+              source_sha = event['workflow_run']['head_sha']
+          elif os.environ['GITHUB_REF'] != 'refs/heads/' + branch:
+              raise SystemExit('Select ' + branch + ' when manually requesting synchronization')
+          token = os.environ.get('AMADEUS_CATALOG_DISPATCH_TOKEN', '')
+          if not token:
+              raise SystemExit('Missing AMADEUS_CATALOG_DISPATCH_TOKEN: configure a fine-grained token with Contents: write on NIEHS/amadeus')
+          payload = {
+              'source_repository': os.environ['GITHUB_REPOSITORY'],
+              'source_branch': branch,
+              'source_sha': source_sha,
+              'source_event': 'push'
+          }
+          body = json.dumps({'event_type': 'schema-catalogs-changed',
+                             'client_payload': payload}).encode()
+          url = os.environ.get('GITHUB_API_URL', 'https://api.github.com').rstrip('/')
+          request = Request(url + '/repos/NIEHS/amadeus/dispatches', data=body,
+                            headers={'Authorization': 'Bearer ' + token,
+                                     'Accept': 'application/vnd.github+json',
+                                     'Content-Type': 'application/json',
+                                     'X-GitHub-Api-Version': '2022-11-28'}, method='POST')
+          try:
+              with urlopen(request, timeout=30) as response:
+                  if response.status != 204:
+                      raise SystemExit('GitHub did not accept the catalog dispatch: HTTP ' + str(response.status))
+          except HTTPError as error:
+              raise SystemExit('Catalog dispatch rejected: HTTP ' + str(error.code) + '; check destination token scope and repository access') from None
+          print('Requested Amadeus catalog synchronization for ' + payload['source_sha'])
+          PYTHON
