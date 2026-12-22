@@ -412,6 +412,65 @@ testthat::test_that("get_tri_info include_na keeps all-missing rows", {
 
 ################################################################################
 ##### process_tri
+testthat::test_that(
+  "process_tri(path=mixed schemas): preserves values across annual CSV layouts",
+  {
+    path_tri <- withr::local_tempdir()
+    for (year in 2018:2020) {
+      df <- data.frame(
+        YEAR = year,
+        LONGITUDE = -78.8,
+        LATITUDE = 35.9,
+        TRI_CHEMICAL_COMPOUND_ID = 100L,
+        UNIT_OF_MEASURE = "Pounds",
+        STACK_AIR = 10 * (year - 2017),
+        CHEMICAL = "BENZENE",
+        CAS = "71-43-2"
+      )
+      if (year == 2019L) {
+        df <- df[, rev(names(df))]
+      } else if (year == 2020L) {
+        df <- cbind(PFAS = "NO", df, WATER = 7)
+      }
+      # Raw TRI headers include column numbers and release section numbers.
+      headers <- gsub("_", " ", names(df))
+      headers[headers == "STACK AIR"] <- "5.2 - STACK AIR"
+      names(df) <- paste0(seq_along(headers), ". ", headers)
+      data.table::fwrite(df, file.path(path_tri, paste0(year, ".csv")))
+    }
+
+    raw <- tri_read_raw(path_tri)
+    testthat::expect_s3_class(raw, "data.frame")
+    testthat::expect_named(raw, c(
+      "YEAR", "LONGITUDE", "LATITUDE", "TRI_CHEMICAL_COMPOUND_ID",
+      "UNIT_OF_MEASURE", "STACK_AIR", "CHEMICAL", "CAS", "PFAS", "WATER"
+    ))
+    testthat::expect_equal(raw$YEAR, 2018:2020)
+    testthat::expect_equal(raw$STACK_AIR, c(10, 20, 30))
+    testthat::expect_equal(raw$PFAS, c(NA, NA, "NO"))
+    testthat::expect_equal(raw$WATER, c(NA, NA, 7))
+
+    for (year in 2018:2020) {
+      tri <- process_tri(path = path_tri, year = year)
+      testthat::expect_s4_class(tri, "SpatVector")
+      values <- as.data.frame(tri)
+      testthat::expect_equal(values$YEAR, year)
+      testthat::expect_equal(values$LONGITUDE, -78.8)
+      testthat::expect_equal(values$LATITUDE, 35.9)
+      testthat::expect_equal(
+        values$STACK_AIR_100,
+        10 * (year - 2017) * 0.453592
+      )
+      testthat::expect_identical(attr(tri, "tri_variables"), "STACK_AIR")
+    }
+
+    chemicals <- get_tri_info(path = path_tri, year = 2020L)
+    testthat::expect_equal(chemicals$TRI_CHEMICAL_COMPOUND_ID, "100")
+    testthat::expect_equal(chemicals$CHEMICAL, "BENZENE")
+    testthat::expect_equal(chemicals$CASN, "71-43-2")
+  }
+)
+
 testthat::test_that("process_tri", {
   withr::local_package("terra")
   path_tri <- testthat::test_path("..", "testdata", "tri_small")

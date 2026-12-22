@@ -22,13 +22,14 @@ download_gmted(
 )
 }
 \arguments{
-\item{statistic}{character(1). One of \code{"Breakline Emphasis"} (default),
+\item{statistic}{character vector. One or more of \code{"Breakline Emphasis"},
 \code{"Systematic Subsample"}, \code{"Median Statistic"}, \code{"Minimum Statistic"},
 \code{"Mean Statistic"}, \code{"Maximum Statistic"}, or
-\code{"Standard Deviation Statistic"}.}
+\code{"Standard Deviation Statistic"}. Defaults to all seven statistics.}
 
-\item{resolution}{character(1). One of \code{"7.5 arc-seconds"} (default),
-\code{"15 arc-seconds"}, or \code{"30 arc-seconds"}.}
+\item{resolution}{character vector. One or more of \code{"7.5 arc-seconds"},
+\code{"15 arc-seconds"}, or \code{"30 arc-seconds"}. Defaults to all three
+resolutions.}
 
 \item{directory_to_save}{character(1). Directory to save data.}
 
@@ -79,9 +80,18 @@ Multi-resolution Terrain Elevation Data (GMTED2010) from U.S. Geological
 Survey.
 }
 \details{
-\code{statistic} and \code{resolution} each select one value. Matching is
-case-sensitive, and unambiguous abbreviations are accepted. If omitted,
-each argument uses its first listed choice.
+Every selected statistic is combined with every selected resolution.
+Repeated selections are removed after matching, so each distinct
+statistic-resolution combination is requested once. For example, two
+statistics and three resolutions produce six archive requests. Omitting
+both arguments requests all 21 combinations; specify both arguments to
+request a single archive.
+
+Matching uses \code{match.arg(..., several.ok = TRUE)}: it is case-sensitive,
+and unambiguous abbreviations are accepted. Unmatched or ambiguous entries
+are discarded when at least one entry in that argument matches; an error
+is raised when none match. Different abbreviations that resolve to the
+same choice are treated as repeated selections.
 }
 \note{
 GMTED data does not require authentication.
@@ -113,10 +123,21 @@ download_gmted(
   directory_to_save = tempdir(),
   acknowledgement = TRUE
 )
+
+# Download four archives: each statistic at each resolution.
+download_gmted(
+  statistic = c("Mean Statistic", "Maximum Statistic"),
+  resolution = c("15 arc-seconds", "30 arc-seconds"),
+  directory_to_save = tempdir(),
+  acknowledgement = TRUE
+)
 }
 }
 \references{
 \insertRef{danielson_global_2011}{amadeus}
+}
+\seealso{
+\code{\link[=process_gmted]{process_gmted()}}, \code{\link[=calculate_gmted]{calculate_gmted()}}
 }
 \author{
 Mitchell Manware, Insang Song

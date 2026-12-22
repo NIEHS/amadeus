@@ -73,6 +73,13 @@ a \code{SpatVector} object (points) in \code{year}
 This function imports and cleans raw toxic release data,
 returning a single \code{SpatVector} (points) object for the selected \code{year}.
 }
+\details{
+All CSV files in \code{path} are read and combined before year filtering.
+Annual files may differ in column count, column order, or numeric header
+prefixes. Each file's column names are normalized before shared fields are
+combined by name. Fields absent from a file are filled with \code{NA} in the
+combined raw data.
+}
 \note{
 Use \code{\link[=get_tri_info]{get_tri_info()}} to inspect
 available TRI chemical IDs/names/CAS numbers and industry sector codes in
