@@ -47,3 +47,29 @@ testthat::test_that(
     testthat::expect_equal(monthly$total.PM, 10)
   }
 )
+
+testthat::test_that(
+  "calculate_liu(locs=polygons): weights available ZCTA predictions by intersection area",
+  {
+    path <- file.path(withr::local_tempdir(), "pred_2007001_zip.rds")
+    saveRDS(data.frame(ZCTA5 = c(1001L, 1002L), smoke.PM = c(2, 6)), path)
+    from <- amadeus::process_liu(path, "2007-01-01")
+    boundaries <- terra::vect(
+      c("POLYGON ((0 0, 1000 0, 1000 1000, 0 1000, 0 0))",
+        "POLYGON ((1000 0, 2000 0, 2000 1000, 1000 1000, 1000 0))",
+        "POLYGON ((2000 0, 3000 0, 3000 1000, 2000 1000, 2000 0))"),
+      crs = "EPSG:5070"
+    )
+    boundaries$ZCTA5 <- c("01001", "01002", "01003")
+    tracts <- terra::vect(
+      c("POLYGON ((500 0, 3000 0, 3000 1000, 500 1000, 500 0))",
+        "POLYGON ((4000 0, 5000 0, 5000 1000, 4000 1000, 4000 0))"),
+      crs = "EPSG:5070"
+    )
+    tracts$site_id <- c("covered", "outside")
+    result <- amadeus::calculate_liu(from, tracts, boundaries = boundaries, geom = "sf")
+    testthat::expect_s3_class(result, "sf")
+    testthat::expect_equal(result$smoke.PM, c((2 * 500 + 6 * 1000) / 1500, NA),
+                           tolerance = 1e-4)
+  }
+)

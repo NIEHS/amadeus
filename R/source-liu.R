@@ -148,12 +148,13 @@ process_liu <- function(path, date, variables = "smoke.PM", zcta = NULL) {
 
 #' Calculate Yang Liu lab ZCTA PM2.5 covariates
 #'
-#' Match locations to daily ZCTA predictions, using a ZCTA column or a
-#' point-in-polygon lookup with a supplied boundary layer.
+#' Match locations to daily ZCTA predictions using a ZCTA column or a supplied
+#' boundary layer. For polygon locations, calculate area-weighted means over
+#' the parts that intersect ZCTAs with available predictions.
 #' @param from data.frame. Output of [process_liu()].
 #' @param locs data.frame, sf, or SpatVector. Locations with ZCTA identifiers,
-#'   or points to match to `boundaries`. A point data frame uses `lon` and
-#'   `lat`.
+#'   or points or polygons to match to `boundaries`. A point data frame uses
+#'   `lon` and `lat`.
 #' @param locs_id character(1). Location identifier column.
 #' @param zcta_col character(1). ZCTA identifier column in `locs`.
 #' @param boundaries character(1), sf, SpatVector, or NULL. ZCTA polygons
@@ -186,6 +187,7 @@ calculate_liu <- function(
   }
   coordinates <- data.frame(as.data.frame(locs)[locs_id])
   crs <- "EPSG:4326"
+  overlaps <- NULL
   if (zcta_col %in% names(locs)) {
     ids <- liu_zcta(as.data.frame(locs)[[zcta_col]])
     if (!identical(geom, FALSE)) {
@@ -207,22 +209,55 @@ calculate_liu <- function(
     sites <- calc_prepare_locs(boundaries, locs, locs_id, radius = 0, geom = geom)
     locations <- sites[[1L]]
     coordinates <- sites[[2L]]
-    if (terra::geomtype(locations) != "points") {
-      stop("ZCTA boundary matching requires point locations.")
+    boundary_ids <- liu_zcta(as.data.frame(boundaries)[[boundary_id]])
+    geometry_type <- terra::geomtype(locations)
+    if (geometry_type == "points") {
+      joined <- terra::relate(locations, boundaries, "intersects", pairs = TRUE)
+      joined <- joined[!duplicated(joined[, 1L]), , drop = FALSE]
+      ids <- rep(NA_character_, nrow(locations))
+      ids[joined[, 1L]] <- boundary_ids[joined[, 2L]]
+    } else if (geometry_type == "polygons") {
+      locations$.liu_site <- seq_len(nrow(locations))
+      boundaries$.liu_zcta <- boundary_ids
+      joined <- terra::intersect(
+        locations[, ".liu_site"], boundaries[, ".liu_zcta"]
+      )
+      overlaps <- data.frame(
+        site = joined$.liu_site,
+        zcta = joined$.liu_zcta,
+        area = terra::expanse(joined, unit = "m")
+      )
+      overlaps <- overlaps[
+        is.finite(overlaps$area) & overlaps$area > 0 & !is.na(overlaps$zcta), ,
+        drop = FALSE
+      ]
+    } else {
+      stop("ZCTA boundary matching requires point or polygon locations.")
     }
-    joined <- terra::relate(locations, boundaries, "intersects", pairs = TRUE)
-    joined <- joined[!duplicated(joined[, 1L]), , drop = FALSE]
-    ids <- rep(NA_character_, nrow(locations))
-    ids[joined[, 1L]] <- liu_zcta(as.data.frame(boundaries)[[boundary_id]])[
-      joined[, 2L]
-    ]
   }
 
   variables <- setdiff(names(from), c("ZCTA5", "time"))
   predictions <- split(from, factor(from$time, levels = dates))
   out <- lapply(seq_along(dates), function(i) {
     day <- predictions[[i]]
-    values <- day[match(ids, day$ZCTA5), variables, drop = FALSE]
+    if (is.null(overlaps)) {
+      values <- day[match(ids, day$ZCTA5), variables, drop = FALSE]
+    } else {
+      zcta_values <- day[match(overlaps$zcta, day$ZCTA5), variables, drop = FALSE]
+      values <- lapply(zcta_values, function(value) {
+        present <- !is.na(value)
+        means <- rep(NA_real_, nrow(coordinates))
+        if (any(present)) {
+          area <- overlaps$area[present]
+          sums <- rowsum(
+            cbind(value[present] * area, area), overlaps$site[present]
+          )
+          means[as.integer(rownames(sums))] <- sums[, 1L] / sums[, 2L]
+        }
+        means
+      })
+      values <- as.data.frame(values)
+    }
     result <- coordinates
     result$time <- rep(as.POSIXct(dates[i], tz = "UTC"), nrow(result))
     cbind(result, values)

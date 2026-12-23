@@ -19,8 +19,8 @@ calculate_liu(
 \item{from}{data.frame. Output of \code{\link[=process_liu]{process_liu()}}.}
 
 \item{locs}{data.frame, sf, or SpatVector. Locations with ZCTA identifiers,
-or points to match to \code{boundaries}. A point data frame uses \code{lon} and
-\code{lat}.}
+or points or polygons to match to \code{boundaries}. A point data frame uses
+\code{lon} and \code{lat}.}
 
 \item{locs_id}{character(1). Location identifier column.}
 
@@ -41,8 +41,9 @@ A data.frame, sf, or SpatVector with one row per location and
 period. Unmatched predictions are \code{NA}.
 }
 \description{
-Match locations to daily ZCTA predictions, using a ZCTA column or a
-point-in-polygon lookup with a supplied boundary layer.
+Match locations to daily ZCTA predictions using a ZCTA column or a supplied
+boundary layer. For polygon locations, calculate area-weighted means over
+the parts that intersect ZCTAs with available predictions.
 }
 \examples{
 \dontrun{
