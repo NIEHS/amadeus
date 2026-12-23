@@ -71,6 +71,10 @@ navbar:
           href: articles/tri_workflow.html
 
 reference:
+- subtitle: Metadata
+  desc: Data source Metadata
+- contents:
+  - starts_with("metadata_")
 - subtitle: Download
   desc: Functions which download data from URLs
 - contents:
@@ -80,7 +84,7 @@ reference:
   - -download_permit
   - -download_remove_command
   - -download_remove_zips
-  - -download_run
+  - -download_run_legacy
   - -download_run_method
   - -download_sanitize_path
   - -download_setup_dir

@@ -45,7 +45,7 @@ testthat::test_that(
         basename(result$destfiles),
         "prediction_maps.parquet"
       )
-      testthat::expect_identical(result$n_files, 1)
+      testthat::expect_identical(result$n_files, 1L)
     })
   }
 )
@@ -83,6 +83,25 @@ testthat::test_that(
       basename(captured$destfiles),
       "prediction_maps.parquet"
     )
+  }
+)
+
+testthat::test_that(
+  "download_xis(download=TRUE): skips an existing Parquet file",
+  {
+    path <- withr::local_tempdir()
+    write_xis_fixture(path)
+
+    result <- withVisible(amadeus::download_data(
+      dataset_name = "xis",
+      directory_to_save = path,
+      acknowledgement = TRUE
+    ))
+
+    testthat::expect_false(result$visible)
+    testthat::expect_identical(result$value$skipped, 1L)
+    testthat::expect_identical(result$value$failed_urls, character(0))
+    testthat::expect_identical(result$value$failed_files, character(0))
   }
 )
 

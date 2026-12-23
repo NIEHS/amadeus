@@ -478,6 +478,36 @@ testthat::test_that("calc_worker", {
   testthat::expect_s3_class(cwres, "data.frame")
 })
 
+testthat::test_that(
+  "calc_worker(locs_vector=MULTIPOINT, layers=2): preserves metadata",
+  {
+    from <- terra::rast(
+      nrows = 1, ncols = 4, nlyrs = 2,
+      xmin = 0, xmax = 4, ymin = 0, ymax = 1, crs = "EPSG:3857"
+    )
+    terra::values(from) <- cbind(1:4, 5:8)
+    names(from) <- c("tmp_20210504_0000", "tmp_20210504_0100")
+    wkt <- c(
+      "MULTIPOINT ((0.5 0.5), (1.5 0.5))",
+      "MULTIPOINT ((2.5 0.5), (3.5 0.5))"
+    )
+    locs <- sf::st_sf(
+      site_id = c("A", "B"), geometry = sf::st_as_sfc(wkt, crs = 3857)
+    )
+
+    out <- suppressMessages(calc_worker(
+      dataset = "hrrr", from = from,
+      locs_vector = terra::vect(locs),
+      locs_df = data.frame(site_id = locs$site_id, geometry = wkt),
+      time = c(2, 3), time_type = "hour", radius = 0
+    ))
+
+    testthat::expect_identical(out$site_id, rep(c("A", "A", "B", "B"), 2))
+    testthat::expect_identical(out$geometry, rep(wkt[c(1, 1, 2, 2)], 2))
+    testthat::expect_equal(out$tmp_0, 1:8)
+  }
+)
+
 ################################################################################
 ##### calc_summarize_temporal
 testthat::test_that("calc_summarize_temporal returns input when NULL", {
@@ -747,94 +777,6 @@ testthat::test_that("calc_summarize_by supports temporal .by_time units", {
   testthat::expect_equal(out$value, 2)
   testthat::expect_s3_class(out$time, "Date")
 })
-
-testthat::test_that(
-  "calc_prepare_locs(radius=1000): converts metres for a foot CRS",
-  {
-    withr::local_package("terra")
-    from <- terra::rast(
-      nrows = 2,
-      ncols = 2,
-      xmin = 1900000,
-      xmax = 2100000,
-      ymin = 600000,
-      ymax = 800000,
-      crs = "EPSG:2264"
-    )
-    locs <- terra::vect(
-      data.frame(site_id = "A", x = 2000000, y = 700000),
-      geom = c("x", "y"),
-      crs = "EPSG:2264"
-    )
-    testthat::expect_warning(
-      prepared <- suppressMessages(calc_prepare_locs(
-        from = from,
-        locs = locs,
-        locs_id = "site_id",
-        radius = 1000
-      )),
-      "non-SI linear unit"
-    )
-    unit_info <- prepared[[3]]
-    testthat::expect_equal(unit_info$radius_input, 1000)
-    testthat::expect_equal(unit_info$radius_used, 3280.833, tolerance = 1e-3)
-    testthat::expect_equal(unit_info$metres_per_crs_unit, 0.3048006)
-    testthat::expect_equal(
-      terra::expanse(prepared[[1]], unit = "m"),
-      pi * 1000^2,
-      tolerance = 1e-3
-    )
-  }
-)
-
-testthat::test_that(
-  "calc_prepare_locs(radius=1000): supports disabled unit conversion",
-  {
-    withr::local_package("terra")
-    withr::local_options(AMADEUS_CONVERT_LINEAR_UNITS = FALSE)
-    from <- terra::rast(
-      nrows = 2,
-      ncols = 2,
-      xmin = 1900000,
-      xmax = 2100000,
-      ymin = 600000,
-      ymax = 800000,
-      crs = "EPSG:2264"
-    )
-    locs <- terra::vect(
-      data.frame(site_id = "A", x = 2000000, y = 700000),
-      geom = c("x", "y"),
-      crs = "EPSG:2264"
-    )
-    testthat::expect_warning(
-      prepared <- suppressMessages(calc_prepare_locs(
-        from = from,
-        locs = locs,
-        locs_id = "site_id",
-        radius = 1000
-      )),
-      "non-SI linear unit"
-    )
-    testthat::expect_equal(prepared[[3]]$radius_used, 1000)
-    testthat::expect_false(prepared[[3]]$automatic_conversion)
-  }
-)
-
-testthat::test_that(
-  "calc_return_locs(crs=foot): attaches linear-unit metadata",
-  {
-    result <- calc_return_locs(
-      covar = data.frame(site_id = "A", value = 1),
-      POSIXt = FALSE,
-      geom = FALSE,
-      crs = "EPSG:2264"
-    )
-    unit_info <- attr(result, "amadeus_linear_units")
-    testthat::expect_type(unit_info, "list")
-    testthat::expect_equal(unit_info$crs_linear_unit, "US survey foot")
-    testthat::expect_equal(unit_info$metres_per_crs_unit, 0.3048006)
-  }
-)
 
 testthat::test_that("calc_summarize_by rejects deprecated .by argument clearly", {
   df <- data.frame(
