@@ -89,6 +89,7 @@
 #' * \code{\link{download_xis}}: `"xis"`
 #' * \code{\link{download_childs}}: `"childs"`
 #' * \code{\link{download_di_pm25}}: `"di_pm25"`
+#' * \code{\link{download_liu}}: `"liu"`
 #' @return
 #' The selected downloader's return value, with its visibility preserved:
 #' * With `download = FALSE`, an invisible preview list containing `urls`,
@@ -151,7 +152,8 @@ download_data <- function(
     "hrrr",
     "xis",
     "childs",
-    "di_pm25"
+    "di_pm25",
+    "liu"
   ),
   directory_to_save = NULL,
   acknowledgement = FALSE,
@@ -206,7 +208,8 @@ download_data <- function(
     hrrr = amadeus::download_hrrr,
     xis = amadeus::download_xis,
     childs = amadeus::download_childs,
-    di_pm25 = amadeus::download_di_pm25
+    di_pm25 = amadeus::download_di_pm25,
+    liu = amadeus::download_liu
   )
   # ----------------------------------------------------------------------------
   # Forward shared controls together with the source-specific arguments.

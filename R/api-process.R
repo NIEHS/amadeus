@@ -44,6 +44,7 @@
 #' * \code{\link{process_xis}}: "xis"
 #' * \code{\link{process_childs}}: "childs"
 #' * \code{\link{process_di_pm25}}: "di_pm25"
+#' * \code{\link{process_liu}}: "liu"
 #' @return `SpatVector`, `SpatRaster`, `sf`, `data.table`, or `character` depending on
 #' covariate type and selections.
 #' @author Insang Song
@@ -108,7 +109,8 @@ process_covariates <-
       "usdm",
       "xis",
       "childs",
-      "di_pm25"
+      "di_pm25",
+      "liu"
     ),
     path = NULL,
     ...
@@ -167,7 +169,8 @@ process_covariates <-
       },
       xis = process_xis,
       childs = process_childs,
-      di_pm25 = process_di_pm25
+      di_pm25 = process_di_pm25,
+      liu = process_liu
     )
 
     res_covariate <-

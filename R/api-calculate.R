@@ -56,6 +56,7 @@
 #' * \code{\link{calculate_xis}}: "xis"
 #' * \code{\link{calculate_childs}}: "childs"
 #' * \code{\link{calculate_di_pm25}}: "di_pm25"
+#' * \code{\link{calculate_liu}}: "liu"
 #' @return Calculated covariates as a data.frame or SpatVector object
 #' @author Insang Song
 #' @examples
@@ -118,7 +119,8 @@ calculate_covariates <-
       "usdm",
       "xis",
       "childs",
-      "di_pm25"
+      "di_pm25",
+      "liu"
     ),
     from,
     locs,
@@ -174,7 +176,8 @@ calculate_covariates <-
       usdm = amadeus::calculate_drought,
       xis = amadeus::calculate_xis,
       childs = amadeus::calculate_childs,
-      di_pm25 = amadeus::calculate_di_pm25
+      di_pm25 = amadeus::calculate_di_pm25,
+      liu = amadeus::calculate_liu
     )
 
     res_covariate <-
