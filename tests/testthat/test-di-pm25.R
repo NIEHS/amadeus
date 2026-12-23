@@ -1,4 +1,20 @@
 testthat::test_that(
+  "process_di_pm25(path=GeoTIFF): orders dated raster layers",
+  {
+    directory <- withr::local_tempdir()
+    raster <- terra::rast(nrows = 2, ncols = 2, xmin = -79, xmax = -77,
+                          ymin = 35, ymax = 37, crs = "EPSG:4326")
+    terra::values(raster) <- 1:4
+    files <- file.path(directory, c("20161102.tif", "20161101.tif"))
+    terra::writeRaster(raster + 1, files[1])
+    terra::writeRaster(raster, files[2])
+    result <- amadeus::process_di_pm25(files)
+    testthat::expect_equal(terra::time(result), as.Date(c("2016-11-01", "2016-11-02")))
+    testthat::expect_equal(as.numeric(terra::values(result)[1, ]), c(1, 2))
+  }
+)
+
+testthat::test_that(
   "download_di_pm25(download=TRUE,files=grid): selects the requested archive path",
   {
     token_file <- withr::local_tempfile(lines = "fixture-token")

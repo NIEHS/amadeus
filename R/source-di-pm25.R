@@ -39,10 +39,10 @@ download_di_pm25 <- function(
 #' Join prediction tables to the regular prediction grid using a cell ID.
 #' Supply one row per cell and time period, using the same temporal resolution
 #' across the selected files. Missing predictions remain `NA`.
-#' @param path character. Paths to CSV, delimited text, RDS, or ZIP files.
+#' @param path character. Paths to CSV, delimited text, RDS, GeoTIFF, or ZIP files.
 #'   Each ZIP must contain one prediction table.
-#' @param grid character(1). Path to a GeoPackage with cell geometries or a
-#'   CSV with cell-centre coordinates in longitude and latitude.
+#' @param grid character(1) or NULL. Path to a GeoPackage with cell geometries
+#'   or a CSV with cell-centre coordinates. GeoTIFF files include their grid.
 #' @param date character(1 or 2) or NULL. Optional inclusive date selection
 #'   in YYYY-MM-DD format.
 #' @param grid_id_col character(1). ID column in the grid.
@@ -64,13 +64,39 @@ download_di_pm25 <- function(
 #' }
 #' @export
 process_di_pm25 <- function(
-  path, grid, date = NULL, grid_id_col = "grid_id",
+  path, grid = NULL, date = NULL, grid_id_col = "grid_id",
   prediction_id_col = "grid_id", date_col = "date", value_col = "pm25",
   lon_col = "longitude", lat_col = "latitude", extent = NULL
 ) {
   checkmate::assert_character(path, min.len = 1L, any.missing = FALSE)
   checkmate::assert_character(date, min.len = 1L, max.len = 2L, null.ok = TRUE)
   date_range <- sort(dataverse_dates(date))
+  if (all(grepl("\\.tiff?$", path, ignore.case = TRUE))) {
+    dates <- dataverse_dates(sub("\\.tiff?$", "", basename(path), ignore.case = TRUE))
+    selected <- if (length(date_range)) {
+      dates >= date_range[1L] & dates <= tail(date_range, 1L)
+    } else {
+      rep(TRUE, length(dates))
+    }
+    if (!any(selected) || anyDuplicated(dates[selected])) {
+      stop("Select GeoTIFFs with distinct dates in the requested range.")
+    }
+    order_dates <- order(dates[selected])
+    rasters <- lapply(path[selected][order_dates], function(file) {
+      raster <- terra::rast(file)
+      if (terra::nlyr(raster) != 1L) {
+        stop("Expected one prediction layer in ", basename(file), ".")
+      }
+      if (!is.null(extent)) raster <- terra::crop(raster, terra::ext(extent))
+      raster
+    })
+    raster <- do.call(c, rasters)
+    dates <- dates[selected][order_dates]
+    names(raster) <- paste0("di.pm25_", format(dates, "%Y%m%d"))
+    terra::time(raster) <- dates
+    return(raster)
+  }
+  checkmate::assert_string(grid, min.chars = 1L)
   if (grepl("\\.csv$", grid, ignore.case = TRUE)) {
     coords <- data.table::fread(grid)
     if (!all(c(grid_id_col, lon_col, lat_col) %in% names(coords))) {

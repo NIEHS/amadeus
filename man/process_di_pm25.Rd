@@ -6,7 +6,7 @@
 \usage{
 process_di_pm25(
   path,
-  grid,
+  grid = NULL,
   date = NULL,
   grid_id_col = "grid_id",
   prediction_id_col = "grid_id",
@@ -18,11 +18,11 @@ process_di_pm25(
 )
 }
 \arguments{
-\item{path}{character. Paths to CSV, delimited text, RDS, or ZIP files.
+\item{path}{character. Paths to CSV, delimited text, RDS, GeoTIFF, or ZIP files.
 Each ZIP must contain one prediction table.}
 
-\item{grid}{character(1). Path to a GeoPackage with cell geometries or a
-CSV with cell-centre coordinates in longitude and latitude.}
+\item{grid}{character(1) or NULL. Path to a GeoPackage with cell geometries
+or a CSV with cell-centre coordinates. GeoTIFF files include their grid.}
 
 \item{date}{character(1 or 2) or NULL. Optional inclusive date selection
 in YYYY-MM-DD format.}
