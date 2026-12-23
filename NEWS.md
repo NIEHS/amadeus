@@ -1,3 +1,9 @@
+# amadeus 2.2.0
+
+* Add XIS, Childs, Di/Schwartz, Liu lab, and ACAG PM2.5 data workflows.
+* Support area-weighted Liu calculations for polygon locations and NASA SEDAC
+  GeoTIFF inputs for Di/Schwartz predictions.
+
 # amadeus 2.1.3
 
 ## TRI CSV compatibility

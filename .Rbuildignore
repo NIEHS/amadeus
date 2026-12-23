@@ -5,6 +5,7 @@
 ^output/
 ^\.github/
 ^\.git$
+^\.local-test-data$
 ^amadeus\.Rproj$
 ^\.Rproj\.user$
 ^\.github$
