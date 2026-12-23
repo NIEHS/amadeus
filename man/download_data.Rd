@@ -10,7 +10,7 @@ download_data(
     "sedac_groads", "sedac_population", "groads", "population", "hms", "smoke", "tri",
     "nei", "gridmet", "terraclimate", "huc", "cropscape", "cdl", "prism", "edgar",
     "improve", "drought", "spei", "eddi", "usdm", "hrrr", "xis", "childs", "di_pm25",
-    "liu"),
+    "liu", "acag"),
   directory_to_save = NULL,
   acknowledgement = FALSE,
   hash = FALSE,
@@ -141,6 +141,7 @@ Please refer to:
 \item \code{\link{download_childs}}: \code{"childs"}
 \item \code{\link{download_di_pm25}}: \code{"di_pm25"}
 \item \code{\link{download_liu}}: \code{"liu"}
+\item \code{\link{download_acag}}: \code{"acag"}
 }
 }
 \author{

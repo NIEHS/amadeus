@@ -11,7 +11,8 @@ process_covariates(
     "groads", "roads", "nlcd", "tri", "narr", "nei", "ecoregions", "ecoregion", "merra",
     "merra2", "gridmet", "terraclimate", "huc", "cropscape", "cdl", "prism", "edgar",
     "improve", "IMPROVE", "drought", "spei", "eddi", "usdm", "xis", "childs", "di_pm25",
-    "liu"),
+    "liu",
+     "acag"),
   path = NULL,
   ...
 )
@@ -78,6 +79,7 @@ process_covariates(
 \item \code{\link{process_childs}}: "childs"
 \item \code{\link{process_di_pm25}}: "di_pm25"
 \item \code{\link{process_liu}}: "liu"
+\item \code{\link{process_acag}}: "acag"
 }
 }
 \author{
