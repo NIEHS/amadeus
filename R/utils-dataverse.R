@@ -116,6 +116,12 @@ read_dataverse_table <- function(path, columns = NULL) {
 }
 
 dataverse_dates <- function(date) {
+  if (inherits(date, "Date")) {
+    if (anyNA(date)) {
+      stop("Dates must be valid ISO dates or YYYYMMDD/YYYYDDD codes.")
+    }
+    return(date)
+  }
   text <- as.character(date)
   formats <- c(
     "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" = "%Y-%m-%d",

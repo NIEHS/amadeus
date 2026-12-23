@@ -40,3 +40,14 @@ testthat::test_that(
     )
   }
 )
+
+testthat::test_that(
+  "dataverse_dates(date=Date): preserves dates already parsed in a prediction table",
+  {
+    dates <- as.Date(c("2016-11-01", "2016-11-30"))
+    testthat::expect_identical(amadeus:::dataverse_dates(dates), dates)
+    testthat::expect_error(
+      amadeus:::dataverse_dates(c(dates, NA)), "Dates must be valid"
+    )
+  }
+)
