@@ -87,6 +87,8 @@
 #' * \code{\link{download_usdm}}: `"usdm"`
 #' * \code{\link{download_hrrr}}: `"HRRR"`, `"hrrr"`
 #' * \code{\link{download_xis}}: `"xis"`
+#' * \code{\link{download_childs}}: `"childs"`
+#' * \code{\link{download_di_pm25}}: `"di_pm25"`
 #' @return
 #' The selected downloader's return value, with its visibility preserved:
 #' * With `download = FALSE`, an invisible preview list containing `urls`,
@@ -147,7 +149,9 @@ download_data <- function(
     "eddi",
     "usdm",
     "hrrr",
-    "xis"
+    "xis",
+    "childs",
+    "di_pm25"
   ),
   directory_to_save = NULL,
   acknowledgement = FALSE,
@@ -200,7 +204,9 @@ download_data <- function(
     eddi = amadeus::download_eddi,
     usdm = amadeus::download_usdm,
     hrrr = amadeus::download_hrrr,
-    xis = amadeus::download_xis
+    xis = amadeus::download_xis,
+    childs = amadeus::download_childs,
+    di_pm25 = amadeus::download_di_pm25
   )
   # ----------------------------------------------------------------------------
   # Forward shared controls together with the source-specific arguments.

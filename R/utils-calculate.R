@@ -1611,3 +1611,26 @@ calc_return_locs <- function(
   }
 }
 ################################################################################
+
+################################################################################
+# Extract dated PM2.5 rasters using the package's regular extraction workflow.
+calculate_pm25_raster <- function(
+  dataset, from, locs, locs_id, radius, fun, weights, .by_time, geom, max_cells
+) {
+  check_by_time(.by_time)
+  checkmate::assert_class(from, "SpatRaster")
+  checkmate::assert_number(radius, lower = 0, finite = TRUE)
+  sites <- calc_prepare_locs(from, locs, locs_id, radius, geom)
+  result <- calc_worker(
+    dataset = dataset, from = from, locs_vector = sites[[1L]],
+    locs_df = sites[[2L]], radius = radius, fun = fun,
+    time = 2, time_type = "date", max_cells = max_cells, weights = weights
+  )
+  if (!is.null(.by_time)) {
+    result <- calc_summarize_by(
+      result, locs_id = locs_id, .by_time = .by_time, fun_summary = fun
+    )
+  }
+  result$time <- as.POSIXct(result$time, tz = "UTC")
+  calc_return_locs(result, POSIXt = TRUE, geom = geom, crs = terra::crs(from))
+}

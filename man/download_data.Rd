@@ -9,7 +9,7 @@ download_data(
     "koppen", "koppengeiger", "merra2", "merra", "modis", "narr", "nlcd", "noaa",
     "sedac_groads", "sedac_population", "groads", "population", "hms", "smoke", "tri",
     "nei", "gridmet", "terraclimate", "huc", "cropscape", "cdl", "prism", "edgar",
-    "improve", "drought", "spei", "eddi", "usdm", "hrrr", "xis"),
+    "improve", "drought", "spei", "eddi", "usdm", "hrrr", "xis", "childs", "di_pm25"),
   directory_to_save = NULL,
   acknowledgement = FALSE,
   hash = FALSE,
@@ -137,6 +137,8 @@ Please refer to:
 \item \code{\link{download_usdm}}: \code{"usdm"}
 \item \code{\link{download_hrrr}}: \code{"HRRR"}, \code{"hrrr"}
 \item \code{\link{download_xis}}: \code{"xis"}
+\item \code{\link{download_childs}}: \code{"childs"}
+\item \code{\link{download_di_pm25}}: \code{"di_pm25"}
 }
 }
 \author{

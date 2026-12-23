@@ -54,6 +54,8 @@
 #' * \code{\link{calculate_edgar}}: "edgar"
 #' * \code{\link{calculate_drought}}: "drought", "spei", "eddi", "usdm"
 #' * \code{\link{calculate_xis}}: "xis"
+#' * \code{\link{calculate_childs}}: "childs"
+#' * \code{\link{calculate_di_pm25}}: "di_pm25"
 #' @return Calculated covariates as a data.frame or SpatVector object
 #' @author Insang Song
 #' @examples
@@ -114,7 +116,9 @@ calculate_covariates <-
       "spei",
       "eddi",
       "usdm",
-      "xis"
+      "xis",
+      "childs",
+      "di_pm25"
     ),
     from,
     locs,
@@ -168,7 +172,9 @@ calculate_covariates <-
       spei = amadeus::calculate_drought,
       eddi = amadeus::calculate_drought,
       usdm = amadeus::calculate_drought,
-      xis = amadeus::calculate_xis
+      xis = amadeus::calculate_xis,
+      childs = amadeus::calculate_childs,
+      di_pm25 = amadeus::calculate_di_pm25
     )
 
     res_covariate <-

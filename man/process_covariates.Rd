@@ -10,7 +10,7 @@ process_covariates(
     "gmted", "aqs", "hms", "smoke", "sedac_population", "population", "sedac_groads",
     "groads", "roads", "nlcd", "tri", "narr", "nei", "ecoregions", "ecoregion", "merra",
     "merra2", "gridmet", "terraclimate", "huc", "cropscape", "cdl", "prism", "edgar",
-    "improve", "IMPROVE", "drought", "spei", "eddi", "usdm", "xis"),
+    "improve", "IMPROVE", "drought", "spei", "eddi", "usdm", "xis", "childs", "di_pm25"),
   path = NULL,
   ...
 )
@@ -74,6 +74,8 @@ process_covariates(
 \item \code{\link{process_prism}}: "prism", "PRISM"
 \item \code{\link{process_drought}}: "drought", "spei", "eddi", "usdm"
 \item \code{\link{process_xis}}: "xis"
+\item \code{\link{process_childs}}: "childs"
+\item \code{\link{process_di_pm25}}: "di_pm25"
 }
 }
 \author{

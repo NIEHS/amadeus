@@ -10,7 +10,7 @@ calculate_covariates(
     "hms", "smoke", "gmted", "narr", "geos", "sedac_population", "population", "nlcd",
     "merra", "merra2", "gridmet", "terraclimate", "tri", "nei", "mcd14ml", "prism",
     "cropscape", "cdl", "huc", "edgar", "goes", "goes_adp", "GOES", "drought", "spei",
-    "eddi", "usdm", "xis"),
+    "eddi", "usdm", "xis", "childs", "di_pm25"),
   from,
   locs,
   locs_id = "site_id",
@@ -97,6 +97,8 @@ calculate_covariates(
 \item \code{\link{calculate_edgar}}: "edgar"
 \item \code{\link{calculate_drought}}: "drought", "spei", "eddi", "usdm"
 \item \code{\link{calculate_xis}}: "xis"
+\item \code{\link{calculate_childs}}: "childs"
+\item \code{\link{calculate_di_pm25}}: "di_pm25"
 }
 }
 \author{
