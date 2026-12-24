@@ -13,11 +13,11 @@ All paths below are relative to the root of the repository named in the heading.
 
 | Path | Change | Purpose |
 | --- | --- | --- |
-| `.github/workflows/catalog-sync.yaml` | Update | Checks upstream validation, retrieves the published build, and commits the copied files under `inst/schema-catalog/`. |
+| `.github/workflows/catalog-sync.yaml` | Update | Checks upstream validation, retrieves the published build, and commits the copied files under `inst/extdata/catalog/`. |
 | `workflows/catalog-sync/source-notifier.yaml` | Update | Template for notifying Amadeus after successful publication-branch validation. |
 | `workflows/catalog-sync/README_workflow_integration.md` | Update | Documents deployment and operation of the sync. |
 
-The sync workflow creates and commits `inst/schema-catalog/` on its first
+The sync workflow creates and commits `inst/extdata/catalog/` on its first
 successful run.
 
 ### `NIEHS/amadeus_schema` → `validated_global_dataset_catalogs`
@@ -26,7 +26,7 @@ successful run.
 | --- | --- | --- |
 | `build/catalog/amadeus_schema.schema.json` | With the initial validated build and whenever the schema changes | Provides the schema that ships with the catalog snapshot. |
 | `build/catalog/global_dataset_catalogs/*.json` | With the initial validated build and whenever the catalogs change | Provides the assembled `global_catalog.json` and the full per-dataset catalogs. Include deletions and renames in the same upstream update. |
-| `build/catalog/validated_catalog_handles/*.json` | When publishing or updating the companion catalog JSON | Provides the companion global catalog and the GOES discovery projection in the current build. |
+| `build/catalog/validated_catalog_handles/global_catalog.json` | Keep in sync with the full global catalog | Required by upstream validation. The handles directory stays in the schema repository. |
 
 ## Upstream validation and notifications
 
@@ -53,22 +53,24 @@ successful run.
 | `CATALOG_SOURCE_REPOSITORY` | `NIEHS/amadeus_schema` |
 | `CATALOG_SOURCE_BRANCH` | `validated_global_dataset_catalogs` |
 | Amadeus publication branch | The repository's default branch, `main` on `NIEHS/amadeus` |
-| Managed package directory | `inst/schema-catalog/` |
+| Managed package directory | `inst/extdata/catalog/` |
 
 Set the first two values as Actions repository variables to override the
 defaults. The configured source branch must contain the already-validated
-catalog build. The workflow copies the committed JSON files byte for byte and
-preserves their paths relative to `build/catalog/`. This includes
-`amadeus_schema.schema.json`, the full global and dataset catalogs, and any
-published discovery projections. YAML, RDS, and the upstream root reports
+catalog build. The workflow copies `build/catalog/amadeus_schema.schema.json`
+and the JSON files directly under `build/catalog/global_dataset_catalogs/`
+byte for byte into `inst/extdata/catalog/`. For example, the global catalog
+is installed as `extdata/catalog/global_catalog.json`. Duplicate filenames
+stop publication before the package directory is replaced.
+The `validated_catalog_handles/` directory, YAML, RDS, and the root reports
 `catalog_build_manifest.json`, `catalog_validation.json`, and
 `metadata_gap_report.json` stay upstream.
 
-The first sync creates `inst/schema-catalog/`. Later syncs replace its contents
+The first sync creates `inst/extdata/catalog/`. Later syncs replace its contents
 so upstream removals and renames are reflected and prior sync-generated
 validation receipts are removed. An identical snapshot produces no commit.
 Sync commits record the source repository and commit in the message and stage
-only `inst/schema-catalog/`. Publication is serialized and uses ordinary Git
+only `inst/extdata/catalog/`. Publication is serialized and uses ordinary Git
 pushes, with retries against the latest Amadeus default branch if a push fails.
 
 ## Run and configure the workflow
@@ -88,4 +90,4 @@ pushes, with retries against the latest Amadeus default branch if a push fails.
 Amadeus repository rules must allow the workflow's `GITHUB_TOKEN` to push to
 the default branch. If a push is rejected, check the publication step in the
 Actions run for the Git error. For the first successful run, verify that its
-commit adds `inst/schema-catalog/` and records the expected source revision.
+commit adds `inst/extdata/catalog/` and records the expected source revision.

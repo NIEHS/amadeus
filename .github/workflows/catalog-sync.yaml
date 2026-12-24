@@ -80,7 +80,7 @@ jobs:
             exit 1
           fi
 
-          destination=inst/schema-catalog
+          destination=inst/extdata/catalog
           staging=$(mktemp -d "$RUNNER_TEMP/catalog-sync.XXXXXX")
           trap 'rm -rf -- "$staging"' EXIT
           snapshot=$staging/snapshot
@@ -90,8 +90,9 @@ jobs:
           while IFS= read -r -d '' path; do
             relative_path=${path#build/catalog/}
             case "$relative_path" in
-              catalog_build_manifest.json|catalog_validation.json|metadata_gap_report.json) continue ;;
-              *.[jJ][sS][oO][nN]) ;;
+              amadeus_schema.schema.json) ;;
+              global_dataset_catalogs/*/*) continue ;;
+              global_dataset_catalogs/*.[jJ][sS][oO][nN]) ;;
               *) continue ;;
             esac
 
@@ -99,13 +100,16 @@ jobs:
               echo "::error::Expected a regular catalog file at $path"
               exit 1
             fi
-            target=$snapshot/$relative_path
-            mkdir -p -- "$(dirname -- "$target")"
+            target=$snapshot/${relative_path##*/}
+            if [[ -e "$target" ]]; then
+              echo "::error::Duplicate catalog filename at $path"
+              exit 1
+            fi
             git -C "$source_checkout" show "$source_commit:$path" > "$target"
           done < "$staging/paths"
 
           if [[ ! -f "$snapshot/amadeus_schema.schema.json" ||
-                -z "$(find "$snapshot" -type f -name global_catalog.json -print -quit)" ]]; then
+                ! -f "$snapshot/global_catalog.json" ]]; then
             echo "::error::The published build is missing its schema or global catalog."
             exit 1
           fi
@@ -117,8 +121,8 @@ jobs:
             git fetch --no-tags origin "refs/heads/$TARGET_BRANCH"
             git reset --hard FETCH_HEAD
 
-            if [[ -L inst ]]; then
-              echo "::error::Expected inst to be a package directory."
+            if [[ -L inst || -L inst/extdata ]]; then
+              echo "::error::Expected inst and inst/extdata to be real directories."
               exit 1
             fi
             rm -rf -- "$destination"
