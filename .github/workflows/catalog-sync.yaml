@@ -1,0 +1,164 @@
+name: Synchronize published schema-repository catalogs
+
+on:
+  # Recover missed notifications even if the cross-repository token expires.
+  schedule:
+    - cron: '37 5 * * 1'
+  push:
+    paths:
+      - '.github/workflows/catalog-sync.yaml'
+  repository_dispatch:
+    types: [schema-catalogs-changed]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated source snapshot to the Amadeus default branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # Dispatch metadata determines eligibility. The checkout always uses the
+    # configured repository and branch, even when notifications arrive late.
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'push' || github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_dispatch' && inputs.publish) ||
+        (github.event_name == 'repository_dispatch' &&
+         github.event.client_payload.source_event == 'push' &&
+         github.event.client_payload.source_repository == (vars.CATALOG_SOURCE_REPOSITORY || 'NIEHS/amadeus_schema') &&
+         github.event.client_payload.source_branch == (vars.CATALOG_SOURCE_BRANCH || 'validated_global_dataset_catalogs')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: schema-catalog-inst-publication
+      cancel-in-progress: false
+    steps:
+      - name: Check out the Amadeus default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: amadeus
+      - name: Retrieve the latest published catalog build
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.CATALOG_SOURCE_REPOSITORY || 'NIEHS/amadeus_schema' }}
+          ref: refs/heads/${{ vars.CATALOG_SOURCE_BRANCH || 'validated_global_dataset_catalogs' }}
+          path: schema-source
+          sparse-checkout: build/catalog
+          persist-credentials: false
+      - name: Copy and publish the catalog snapshot
+        shell: bash
+        working-directory: amadeus
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+          SOURCE_REPOSITORY: ${{ vars.CATALOG_SOURCE_REPOSITORY || 'NIEHS/amadeus_schema' }}
+          SOURCE_BRANCH: ${{ vars.CATALOG_SOURCE_BRANCH || 'validated_global_dataset_catalogs' }}
+        run: |
+          source_checkout=../schema-source
+          source_commit=$(git -C "$source_checkout" rev-parse HEAD)
+          source_url=$(git -C "$source_checkout" remote get-url origin)
+
+          # Only a successful validation of this exact publication commit can
+          # authorize copying. Dispatch metadata and PR checks cannot do so.
+          runs=$(curl --fail --silent --show-error --retry 3 --max-time 30 --get \
+            --header 'Accept: application/vnd.github+json' \
+            --data-urlencode "branch=$SOURCE_BRANCH" \
+            --data-urlencode "head_sha=$source_commit" \
+            --data-urlencode 'status=success' \
+            --data-urlencode 'per_page=100' \
+            "$GITHUB_API_URL/repos/$SOURCE_REPOSITORY/actions/workflows/validate-published-catalogs.yaml/runs")
+          if ! jq -e --arg sha "$source_commit" --arg branch "$SOURCE_BRANCH" '
+            any(.workflow_runs[];
+              .head_sha == $sha and .head_branch == $branch and
+              .status == "completed" and .conclusion == "success" and
+              (.event == "push" or .event == "workflow_dispatch"))
+          ' <<< "$runs" > /dev/null; then
+            echo "::error::No successful published-catalog validation for $SOURCE_REPOSITORY at $source_commit on $SOURCE_BRANCH."
+            exit 1
+          fi
+
+          destination=inst/extdata/catalog
+          staging=$(mktemp -d "$RUNNER_TEMP/catalog-sync.XXXXXX")
+          trap 'rm -rf -- "$staging"' EXIT
+          snapshot=$staging/snapshot
+          mkdir -p "$snapshot"
+
+          git -C "$source_checkout" ls-tree -r --name-only -z "$source_commit" -- build/catalog/ > "$staging/paths"
+          while IFS= read -r -d '' path; do
+            relative_path=${path#build/catalog/}
+            case "$relative_path" in
+              amadeus_schema.schema.json) ;;
+              global_dataset_catalogs/*/*) continue ;;
+              global_dataset_catalogs/*.[jJ][sS][oO][nN]) ;;
+              *) continue ;;
+            esac
+
+            if [[ ! -f "$source_checkout/$path" || -L "$source_checkout/$path" ]]; then
+              echo "::error::Expected a regular catalog file at $path"
+              exit 1
+            fi
+            target=$snapshot/${relative_path##*/}
+            if [[ -e "$target" ]]; then
+              echo "::error::Duplicate catalog filename at $path"
+              exit 1
+            fi
+            git -C "$source_checkout" show "$source_commit:$path" > "$target"
+          done < "$staging/paths"
+
+          if [[ ! -f "$snapshot/amadeus_schema.schema.json" ||
+                ! -f "$snapshot/global_catalog.json" ]]; then
+            echo "::error::The published build is missing its schema or global catalog."
+            exit 1
+          fi
+
+          # Recompute the inventory as well as each hash. Never interpret paths
+          # supplied by a remote checksum file as local filesystem arguments.
+          git -C "$source_checkout" show "$source_commit:build/catalog/SHA256SUMS" > "$staging/expected"
+          (
+            cd "$snapshot"
+            export LC_ALL=C
+            shopt -s dotglob
+            sha256sum -- *
+          ) > "$staging/actual"
+          if ! diff -u "$staging/expected" "$staging/actual"; then
+            echo "::error::Catalog contents differ from the published SHA256SUMS."
+            exit 1
+          fi
+
+          echo "Publishing catalog files from $source_url at $source_commit"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin "refs/heads/$TARGET_BRANCH"
+            git reset --hard FETCH_HEAD
+
+            if [[ -L inst || -L inst/extdata ]]; then
+              echo "::error::Expected inst and inst/extdata to be real directories."
+              exit 1
+            fi
+            rm -rf -- "$destination"
+            mkdir -p -- "$destination"
+            cp -R "$snapshot/." "$destination/"
+            git add -A -- "$destination"
+
+            if git diff --cached --quiet -- "$destination"; then
+              echo "The published catalog files are already current."
+              exit 0
+            fi
+            git commit -m "Synchronize published schema-repository catalogs" \
+              -m "Source: $source_url at $source_commit"
+            if git push origin "HEAD:refs/heads/$TARGET_BRANCH"; then
+              exit 0
+            fi
+            if [[ "$attempt" != 3 ]]; then
+              echo "Publication attempt $attempt failed. Retrying from the latest Amadeus branch."
+            fi
+          done
+          echo "::error::Catalog publication failed after three push attempts."
+          exit 1
