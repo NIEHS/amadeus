@@ -1,6 +1,9 @@
 name: Synchronize published schema-repository catalogs
 
 on:
+  # Recover missed notifications even if the cross-repository token expires.
+  schedule:
+    - cron: '37 5 * * 1'
   push:
     paths:
       - '.github/workflows/catalog-sync.yaml'
@@ -22,7 +25,7 @@ jobs:
     # configured repository and branch, even when notifications arrive late.
     if: >-
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      (github.event_name == 'push' ||
+      (github.event_name == 'push' || github.event_name == 'schedule' ||
         (github.event_name == 'workflow_dispatch' && inputs.publish) ||
         (github.event_name == 'repository_dispatch' &&
          github.event.client_payload.source_event == 'push' &&
@@ -111,6 +114,20 @@ jobs:
           if [[ ! -f "$snapshot/amadeus_schema.schema.json" ||
                 ! -f "$snapshot/global_catalog.json" ]]; then
             echo "::error::The published build is missing its schema or global catalog."
+            exit 1
+          fi
+
+          # Recompute the inventory as well as each hash. Never interpret paths
+          # supplied by a remote checksum file as local filesystem arguments.
+          git -C "$source_checkout" show "$source_commit:build/catalog/SHA256SUMS" > "$staging/expected"
+          (
+            cd "$snapshot"
+            export LC_ALL=C
+            shopt -s dotglob
+            sha256sum -- *
+          ) > "$staging/actual"
+          if ! diff -u "$staging/expected" "$staging/actual"; then
+            echo "::error::Catalog contents differ from the published SHA256SUMS."
             exit 1
           fi
 
